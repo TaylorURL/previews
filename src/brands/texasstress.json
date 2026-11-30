@@ -1,0 +1,448 @@
+{
+  "template": "industrial",
+  "preview": true,
+  "name": "Texas Stress, Inc.",
+  "shortName": "Texas Stress",
+  "summary": "We provide heat treating services, field services and equipment from La Porte, Corpus Christi and Beaumont, serving all of Texas.",
+  "phone": "(281) 475-8137",
+  "email": "sales@texasstress.com",
+  "address": "1304 Underwood Rd",
+  "town": "La Porte",
+  "state": "TX",
+  "zip": "77571",
+  "since": 1990,
+  "hours": [
+    [
+      "Mon – Sun",
+      "Open 24 hours"
+    ]
+  ],
+  "brand": {
+    "primary": "#86712d",
+    "primaryDeep": "#5e4f20",
+    "accent": "#d6c487",
+    "ink": "#1f2121",
+    "surface": "#fcfaf5",
+    "muted": "#5b6470",
+    "line": "#e0e0e0",
+    "heading": "'Roboto', system-ui, sans-serif",
+    "body": "'Poppins', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap",
+    "logo": "/brands/texasstress/logo.webp",
+    "logoMono": "/brands/texasstress/logo-mono.webp",
+    "logoWidth": 88,
+    "logoHeight": 84,
+    "logoRatio": 1.044,
+    "logoGround": "#ffffff",
+    "logoReads": [
+      0.41,
+      0.399,
+      0.381,
+      0.926,
+      0.904,
+      0.867,
+      0.628,
+      0.654,
+      0.686,
+      0.73,
+      0.991
+    ]
+  },
+  "heroStyle": "split",
+  "tone": "bold",
+  "emergency": {
+    "title": "24/7 on-call service",
+    "text": "Industrial schedules don't always follow business hours, so we offer 24/7 quality on-call availability for heat treatment support in the evenings, on weekends and at other nonstandard hours."
+  },
+  "hero": {
+    "eyebrow": "Heat treating · Texas",
+    "title": "Your trusted partner for heat treating",
+    "titleAccent": "since 1990.",
+    "lead": "Texas Stress, Inc. is a family-owned and woman-owned business bringing over three decades of heat treatment experience to customers across Texas and the United States, with 24/7 quality on-call service.",
+    "image": "/brands/texasstress/plant-piping",
+    "imageAlt": "Insulated process piping and valves inside an industrial plant"
+  },
+  "highlights": [
+    {
+      "title": "24/7 On-Call Service",
+      "text": "Quality on-call availability around the clock, seven days a week.",
+      "icon": "clock"
+    },
+    {
+      "title": "Free Quotes",
+      "text": "Tell us about the job and we will quote it at no cost.",
+      "icon": "clipboard"
+    },
+    {
+      "title": "Safe and On Time",
+      "text": "Safe, on-time service at competitive rates.",
+      "icon": "shield"
+    },
+    {
+      "title": "Family and Woman Owned",
+      "text": "A local, family-owned and woman-owned business founded in 1990.",
+      "icon": "family"
+    }
+  ],
+  "phones": [
+    {
+      "label": "La Porte Alternate",
+      "number": "(281) 930-0897"
+    },
+    {
+      "label": "Corpus Christi",
+      "number": "(361) 208-0757"
+    },
+    {
+      "label": "Corpus Christi Alternate",
+      "number": "(361) 445-9110"
+    },
+    {
+      "label": "Beaumont",
+      "number": "(409) 209-0237"
+    },
+    {
+      "label": "Beaumont Alternate",
+      "number": "(409) 840-4466"
+    }
+  ],
+  "groups": [
+    {
+      "slug": "heat-treating-services",
+      "title": "Heat Treating Services",
+      "icon": "flame",
+      "summary": "From stress relief to hardening and tempering, our heat treating services deliver reliable performance at competitive rates.",
+      "intro": "Texas Stress, Inc. delivers heat treating services that enhance the durability and performance of metal components across multiple industries. We complete this work using low-voltage electrical resistance equipment, internally heated high- or low-velocity combustion systems, or one of our many atmospheric furnaces, and we choose the approach based on the material, component, required temperature and specifications of each job.",
+      "services": [
+        {
+          "slug": "stress-relieving-pwht",
+          "title": "Stress Relieving and PWHT",
+          "icon": "flame",
+          "text": "Process annealing, also known as stress relieving or post-weld heat treating (PWHT), reduces residual stresses that can compromise structural integrity. We complete every job safely and on time with our skilled team, proven processes and specialized equipment."
+        },
+        {
+          "slug": "solution-annealing",
+          "title": "Solution Annealing",
+          "icon": "thermometer",
+          "text": "Our solution annealing services restore ductility and improve corrosion resistance in stainless steels and other alloys. We deliver precise heat treatment on-site, minimizing downtime and meeting the specifications your application requires."
+        },
+        {
+          "slug": "tempering",
+          "title": "Tempering",
+          "icon": "thermometer",
+          "text": "Tempering reduces the brittleness of hardened steels while maintaining desired strength levels. Our technicians carefully control time and temperature to reach the right balance of hardness, toughness and ductility for your components."
+        },
+        {
+          "slug": "stabilizations",
+          "title": "Stabilizations",
+          "icon": "gauge",
+          "text": "Stress relief stabilization treatments reduce residual stresses locked into metal parts during fabrication and machining. These controlled thermal cycles improve dimensional stability, minimize the risk of distortion during later processing and extend component service life."
+        },
+        {
+          "slug": "bake-outs",
+          "title": "Bake Outs",
+          "icon": "timer",
+          "text": "Bake out procedures remove hydrogen absorbed during plating, welding or cleaning operations that can lead to embrittlement. This treatment prevents delayed cracking and supports the long-term reliability of high-strength fasteners and structural components."
+        },
+        {
+          "slug": "hardness-testing",
+          "title": "Hardness Testing",
+          "icon": "gauge",
+          "text": "Hardness testing verifies that heat treatment processes achieve the mechanical properties specified in your engineering drawings.",
+          "points": [
+            "Rockwell hardness measurements",
+            "Brinell hardness measurements",
+            "Other standardized hardness measurements"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "alignments",
+      "title": "Alignments",
+      "icon": "ruler",
+      "summary": "Our alignment services correct distortions and warping in metal components caused by machining, welding or previous thermal treatments.",
+      "intro": "Metal components can lose their precise alignment due to stress, warping or manufacturing processes. We use controlled heating and cooling cycles to restore dimensional accuracy while maintaining the integrity of your materials, so parts function as intended.",
+      "services": [
+        {
+          "slug": "alignment-heat-treating",
+          "title": "Alignment Heat Treating",
+          "icon": "ruler",
+          "text": "Our licensed team provides alignment services for metalwork applications, serving Texas, the United States and global markets. You may need alignment heat treating for distorted parts from welding or machining, components that no longer fit properly, dimensional changes from residual stress, equipment requiring recalibration or quality control failures due to warping.",
+          "points": [
+            "Stress relief heat treating for dimensional stability",
+            "Thermal processing for warped components",
+            "Custom alignment solutions for industrial parts",
+            "Quality control throughout every process"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "furnace-services",
+      "title": "Furnace Services",
+      "icon": "factory",
+      "summary": "We operate a variety of atmospheric furnaces designed to process metals under controlled conditions.",
+      "intro": "Our atmospheric furnaces process metals under controlled environmental conditions. They prevent oxidation and decarburization, producing consistent results for components that need specific surface characteristics and mechanical properties.",
+      "services": [
+        {
+          "slug": "atmospheric-furnace-services",
+          "title": "Atmospheric Furnace Services",
+          "icon": "factory",
+          "text": "We operate a variety of atmospheric furnaces that prevent oxidation and decarburization, producing consistent results for components requiring specific surface characteristics and mechanical properties."
+        },
+        {
+          "slug": "coating-cures",
+          "title": "Coating Cures",
+          "icon": "thermometer",
+          "text": "Our coating cure services provide precise temperature control to properly bond protective finishes and specialty coatings to metal substrates. We handle powder coatings, epoxies and other applied finishes, ensuring complete cross-linking for adhesion and durability."
+        }
+      ]
+    },
+    {
+      "slug": "field-services",
+      "title": "Field Services",
+      "icon": "truck",
+      "summary": "On-site heat treatment when a project needs the work done at your location.",
+      "intro": "We provide on-site heat treatment when a project requires work to be completed at the customer's location. We evaluate the project requirements and determine the equipment, heating method, personnel and scheduling needed. On-site service helps when components are too large to transport or when the work is part of an active industrial project.",
+      "services": [
+        {
+          "slug": "on-site-heat-treating",
+          "title": "On-Site Heat Treating",
+          "icon": "truck",
+          "text": "Controlled heating at the job site, with generators, mobile rigs and direct fire equipment. We are known for working within refinery and industrial environments."
+        },
+        {
+          "slug": "pre-heating",
+          "title": "Pre-Heating",
+          "icon": "flame",
+          "text": "We provide pre-heating services to prepare your materials for welding and fabrication. Our team uses specialized equipment for temperature control and consistent results across your metalwork projects."
+        },
+        {
+          "slug": "refractory-dry-outs",
+          "title": "Refractory Dry Outs",
+          "icon": "thermometer",
+          "text": "Refractory dry outs are among the applications we handle where careful temperature management matters."
+        },
+        {
+          "slug": "line-thaws",
+          "title": "Line Thaws",
+          "icon": "snowflake",
+          "text": "Line thaws are among the services we complete with our electrical resistance and combustion heating equipment."
+        }
+      ]
+    },
+    {
+      "slug": "equipment",
+      "title": "Equipment",
+      "icon": "settings",
+      "summary": "We use a diverse range of equipment designed to handle projects of all sizes and complexities.",
+      "intro": "We use a diverse range of equipment designed to handle projects of all sizes and complexities. Having several heating methods lets us choose equipment for the needs of each application rather than relying on a single approach, and our investment in advanced technology means precise, consistent results that meet or exceed industry standards.",
+      "services": [
+        {
+          "slug": "electrical-resistance-equipment",
+          "title": "Electrical Resistance Equipment",
+          "icon": "zap",
+          "text": "Low-voltage electrical resistance equipment for heat treating in the shop or in the field."
+        },
+        {
+          "slug": "combustion-systems",
+          "title": "Combustion Systems",
+          "icon": "flame",
+          "text": "Internally heated high- and low-velocity combustion systems, along with direct fire equipment."
+        },
+        {
+          "slug": "atmospheric-furnaces",
+          "title": "Atmospheric Furnaces",
+          "icon": "factory",
+          "text": "Many atmospheric furnaces for processing metals under controlled conditions."
+        },
+        {
+          "slug": "generators-and-mobile-rigs",
+          "title": "Generators and Mobile Rigs",
+          "icon": "truck",
+          "text": "Generators and fully equipped mobile units that let us handle both large-scale and specialized jobs."
+        }
+      ]
+    }
+  ],
+  "industries": [
+    "Refinery environments",
+    "Industrial environments"
+  ],
+  "credentials": [
+    {
+      "label": "TUV SUC ISO 9001"
+    },
+    {
+      "label": "Licensed and insured",
+      "detail": "Fully licensed and insured for heat treatment services"
+    },
+    {
+      "label": "WBEA (Women's Business Enterprise Alliance)"
+    },
+    {
+      "label": "Women's Business Enterprise National Council",
+      "detail": "Member"
+    },
+    {
+      "label": "Best in Class 2023 Safety Excellence Award",
+      "detail": "Presented by HBR and HAFC"
+    },
+    {
+      "label": "2016 Business of the Year",
+      "detail": "La Porte-Bayshore Chamber of Commerce"
+    },
+    {
+      "label": "LaPorte-Bayshore Chamber of Commerce",
+      "detail": "Member"
+    },
+    {
+      "label": "Texas City-La Marque Chamber of Commerce",
+      "detail": "Member"
+    },
+    {
+      "label": "Deer Park Chamber of Commerce",
+      "detail": "Member"
+    },
+    {
+      "label": "Port Arthur Chamber of Commerce",
+      "detail": "Member"
+    }
+  ],
+  "statesServed": [
+    "Texas"
+  ],
+  "serviceArea": [
+    "La Porte",
+    "Corpus Christi",
+    "Beaumont",
+    "Southeast Texas"
+  ],
+  "steps": [
+    {
+      "title": "Request a quote",
+      "text": "Fill out the short form or call, and a representative will contact you on the same business day."
+    },
+    {
+      "title": "Talk through the project",
+      "text": "We learn about the materials, components, treatment requirements, location and scheduling involved."
+    },
+    {
+      "title": "Choose the process",
+      "text": "We help identify the right heat treatment process and the equipment needed for the work."
+    },
+    {
+      "title": "Get your free quote",
+      "text": "You see the expected cost before moving forward with your project."
+    }
+  ],
+  "about": {
+    "eyebrow": "About us",
+    "title": "Family owned and woman owned since 1990",
+    "text": [
+      "Texas Stress, Inc. brings over three decades of heat treatment experience to customers across Texas and the United States. As a family-owned and woman-owned business founded in 1990, we've built our reputation on reliable, safe heat treating for the demanding needs of diverse industries.",
+      "Our people, processes and equipment set us apart. Our quality management system is built on strong leadership, continuous improvement and a company-wide commitment to excellence, and every member of our team has the responsibility and authority to uphold it.",
+      "We serve customers from La Porte, Corpus Christi and Beaumont, with a highly experienced team and 24/7 quality on-call service."
+    ],
+    "image": "/brands/texasstress/refinery",
+    "imageAlt": "An industrial plant lit up at night",
+    "values": [
+      {
+        "title": "Selected and Trained",
+        "text": "We select top-tier talent, with pre-employment, random and for-cause drug testing policies, and give initial, site-specific and ongoing training."
+      },
+      {
+        "title": "Safety Every Day",
+        "text": "Daily job site analysis, toolbox meetings and our Job Audit Program reinforce safe, quality-driven work."
+      },
+      {
+        "title": "Monthly Technician Meetings",
+        "text": "All-technician meetings each month review safety performance, quality insights and customer feedback."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Does Texas Stress, Inc. provide free quotes?",
+      "a": "Yes, Texas Stress, Inc. provides free quotes for heat treatment services."
+    },
+    {
+      "q": "What areas do you serve?",
+      "a": "We provide heat treatment services for Texas, the United States and globally."
+    },
+    {
+      "q": "Are you licensed and insured?",
+      "a": "Yes, we are fully licensed and insured to provide heat treatment services."
+    },
+    {
+      "q": "How long have you been providing heat treatment services?",
+      "a": "We have been providing heat treatment services since 1990, giving us more than three decades of experience in the industry."
+    },
+    {
+      "q": "What types of heat treatment services do you provide?",
+      "a": "Our services include process annealing, stress relieving, post-weld heat treating (PWHT), solution annealing, pre-heating, bake outs, tempering, alignments, stabilizations, hardness testing, coating cures, refractory dry outs and line thaws. We can also perform other applications that require precise temperature control."
+    },
+    {
+      "q": "What equipment do you use?",
+      "a": "Our capabilities include low-voltage electrical resistance equipment, internally heated high- and low-velocity combustion systems, and atmospheric furnaces. Having access to multiple heating methods allows us to select equipment based on the needs of each application."
+    },
+    {
+      "q": "Do you offer on-site heat treatment services?",
+      "a": "Yes, we can provide on-site heat treatment when a project requires work to be completed at the customer's location. On-site services can be useful when components are too large to transport or when the work needs to be performed as part of an active industrial project."
+    },
+    {
+      "q": "Are your services available outside normal business hours?",
+      "a": "Yes, we offer 24/7 quality on-call availability for customers who need heat treatment support outside standard business hours, including evenings and weekends."
+    },
+    {
+      "q": "Can you handle projects that require precise temperature control?",
+      "a": "Yes. Our services include applications such as stress relieving, annealing, tempering, coating cures, refractory dry outs and other processes that require careful temperature management."
+    },
+    {
+      "q": "How can I get started?",
+      "a": "We begin by discussing your project: the materials, components, treatment requirements, location and scheduling. Based on those details, we help identify an appropriate heat treatment process and the equipment needed, and we provide a free quote so you understand the expected cost before moving forward."
+    }
+  ],
+  "facts": [
+    {
+      "heading": "Our Locations",
+      "items": [
+        "La Porte: 1304 Underwood Rd, La Porte, TX 77571 · (281) 475-8137, alternate (281) 930-0897",
+        "Corpus Christi: 1938 Suntide Road, Corpus Christi, TX 78409 · (361) 208-0757, alternate (361) 445-9110",
+        "Beaumont: 6977 Patillo Road, Beaumont, TX 77705 · (409) 209-0237, alternate (409) 840-4466"
+      ]
+    },
+    {
+      "heading": "Payment Methods",
+      "items": [
+        "American Express",
+        "MasterCard",
+        "Visa",
+        "Check",
+        "Invoice",
+        "ACH"
+      ]
+    },
+    {
+      "heading": "Where We Work",
+      "text": "Serving all of Texas, we provide heat treatment services for Texas, the United States and globally."
+    },
+    {
+      "heading": "Quotes and Call Backs",
+      "text": "Fill out a short quote or call-back form and a Texas Stress, Inc. representative will contact you on the same business day."
+    },
+    {
+      "heading": "Languages",
+      "text": "English"
+    },
+    {
+      "heading": "Follow Us",
+      "items": [
+        "Facebook: https://facebook.com/295954343850649",
+        "Instagram: https://instagram.com/texasstress",
+        "LinkedIn: https://linkedin.com/company/texas-stress-inc-"
+      ]
+    }
+  ]
+}
