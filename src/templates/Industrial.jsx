@@ -573,7 +573,7 @@ function Hero({ b, g, groups, tel, specs }) {
             className="absolute inset-0 -z-10 hidden lg:block"
             style={{
               background:
-                'linear-gradient(90deg, color-mix(in srgb, var(--steel) 94%, transparent) 0%, color-mix(in srgb, var(--steel) 78%, transparent) 45%, color-mix(in srgb, var(--steel) 25%, transparent) 100%), linear-gradient(0deg, color-mix(in srgb, var(--night) 85%, transparent), transparent 55%)',
+                'linear-gradient(90deg, color-mix(in srgb, var(--steel) 94%, transparent) 0%, color-mix(in srgb, var(--steel) 78%, transparent) 42%, color-mix(in srgb, var(--steel) 30%, transparent) 66%, transparent 100%), linear-gradient(0deg, color-mix(in srgb, var(--night) 60%, transparent), transparent 35%)',
             }}
             aria-hidden="true"
           />
@@ -1225,7 +1225,7 @@ function DirectLines({ b, g, tel, dark = true }) {
           <span key="h" className={`grid gap-0.5 text-[15.5px] ${strong}`}>
             {hours.map(([d, h]) => (
               <span key={d}>
-                <span className={soft}>{d}</span> {h}
+                <span className={dark ? 'text-white/80' : 'text-muted'}>{d}</span> {h}
               </span>
             ))}
           </span>,
