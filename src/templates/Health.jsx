@@ -1049,33 +1049,23 @@ function Doctor({ b, bg, hasTeam }) {
       </section>
     );
   }
-  // No photo: the bio follows the name, and the credentials and the other
-  // doctors fill the other half, so neither half is a short paragraph floating
-  // in an empty space where a portrait would stand.
-  const side = (bio && creds.length > 0) || others.length > 0 || hasTeam;
+  // No photo: the name heads the left half and the bio, the credentials and
+  // the other doctors run down the right, so the words fill the half where a
+  // portrait would stand rather than leaving it to a pill and a link.
   return (
     <section className={`py-[clamp(4rem,8vw,6.5rem)] ${bg}`}>
       <div className={wrap}>
-        <div className={`grid gap-10 rounded-[2.25rem] bg-[var(--tint)] p-6 sm:p-10 lg:gap-16 lg:p-14 ${side ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]' : ''}`}>
+        <div className="grid gap-8 rounded-[2.25rem] bg-[var(--tint)] p-6 sm:p-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:p-14">
           <div className="min-w-0">
-            <span className="grid size-16 place-items-center rounded-[1.25rem] bg-white text-primary shadow-[0_14px_30px_-20px_rgba(16,32,48,0.5)]">
-              <Stethoscope size={30} strokeWidth={1.5} aria-hidden="true" />
-            </span>
-            <Eyebrow className="mt-7">{eyebrow}</Eyebrow>
+            <Eyebrow>{eyebrow}</Eyebrow>
             <h2 className="font-heading font-display-2 text-[clamp(1.85rem,1.3rem+2vw,2.75rem)] leading-[1.12] text-ink [text-wrap:balance]">{doc.name}</h2>
             {doc.role && <p className="mt-2 text-[16px] font-semibold text-accent">{doc.role}</p>}
-            {bio ? (
-              <p className="mt-6 font-heading text-[clamp(1.1rem,1rem+0.45vw,1.32rem)] leading-[1.65] text-ink/85">{bio}</p>
-            ) : (
-              <CredentialList items={creds} className="mt-7" />
-            )}
           </div>
-          {side && (
-            <div className="min-w-0 lg:pt-2">
-              {bio && <CredentialList items={creds} />}
-              {more}
-            </div>
-          )}
+          <div className="min-w-0">
+            <p className="font-heading text-[clamp(1.1rem,1rem+0.45vw,1.32rem)] leading-[1.65] text-ink/85">{bio}</p>
+            <CredentialList items={creds} className="mt-7" />
+            {more}
+          </div>
         </div>
       </div>
     </section>
@@ -1602,24 +1592,23 @@ function TeamPage(props) {
   const { b } = props;
   const team = list(b.team);
   const photos = team.some((p) => p.image);
-  const cols = team.length === 1 ? 'max-w-3xl' : team.length === 2 || team.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3';
+  // Some with a portrait and some without: each person is a row, the portrait
+  // beside the words where there is one, so nobody stands behind an empty
+  // portrait-sized box that reads as a missing photo.
+  const mixed = photos && team.some((p) => !p.image);
+  const cols = mixed ? 'max-w-4xl' : team.length === 1 ? 'max-w-3xl' : team.length === 2 || team.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3';
   return (
     <>
       <PageHero trail={[['/', 'Home'], [null, 'Our Team']]} eyebrow={<Eyebrow>Our team</Eyebrow>} title={`The people behind ${b.shortName}`} text={b.tagline} />
       <section className="bg-white py-[clamp(4rem,8vw,6.5rem)]">
         <ul className={`${wrap} grid gap-5 ${cols}`}>
           {team.map((p) => (
-            <li key={p.name} className={`flex min-w-0 flex-col overflow-hidden ${card}`}>
-              {photos &&
-                (p.image ? (
-                  <Img className="aspect-[4/5] w-full object-cover object-top" src={p.image} alt={p.imageAlt || p.name} sizes="(max-width: 768px) 100vw, 33vw" />
-                ) : (
-                  <span aria-hidden="true" className="grid aspect-[4/5] w-full place-items-center bg-[var(--tint)] text-primary/60">
-                    <Stethoscope size={56} strokeWidth={1.1} />
-                  </span>
-                ))}
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
-                {!photos && (
+            <li key={p.name} className={`flex min-w-0 flex-col overflow-hidden ${mixed ? 'sm:flex-row' : ''} ${card}`}>
+              {p.image && (
+                <Img className={`aspect-[4/5] w-full object-cover object-top ${mixed ? 'sm:w-[15rem] sm:flex-none' : ''}`} src={p.image} alt={p.imageAlt || p.name} sizes="(max-width: 768px) 100vw, 33vw" />
+              )}
+              <div className={`flex flex-1 flex-col p-6 sm:p-7 ${mixed ? 'justify-center' : ''}`}>
+                {!p.image && (
                   <span className="mb-5 grid size-12 place-items-center rounded-2xl bg-[var(--tint)] text-primary">
                     <Stethoscope size={24} strokeWidth={1.6} aria-hidden="true" />
                   </span>
