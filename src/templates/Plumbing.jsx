@@ -352,8 +352,9 @@ export default function Plumbing({ b }) {
       </section>
 
       <section id="why" className={`${anchor} bg-surface ${pad}`}>
-        {/* Without a photo the heading and words take the left half and the numbered points the right, so neither half is left empty. */}
-        <div className={`${wrap} grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20`}>
+        {/* Without a photo the heading and words take the left half and the numbered points the right, so neither half is left empty.
+            With one, the photo sits level with the top of the words: centred on the taller words column it would leave an empty block above it. */}
+        <div className={`${wrap} grid ${b.crew.image ? 'items-start' : 'items-center'} gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20`}>
           {/* A portrait frame covers from a wide photo by its height, so it draws on more pixels
               across than its own width: `sizes` asks for the wider file rather than softening. */}
           <Img
