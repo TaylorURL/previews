@@ -1,0 +1,341 @@
+{
+  "template": "industrial",
+  "preview": true,
+  "name": "Dynamic Laboratories Inc.",
+  "shortName": "Dynamic Laboratories",
+  "phone": "(281) 478-0239",
+  "email": "contact@dynamictesting.com",
+  "address": "3650 Underwood Rd",
+  "town": "La Porte",
+  "state": "TX",
+  "zip": "77571",
+  "rating": 4.9,
+  "reviewCount": 62,
+  "since": 1995,
+  "brand": {
+    "primary": "#002f25",
+    "primaryDeep": "#00211a",
+    "accent": "#00a380",
+    "ink": "#141c20",
+    "surface": "#f0f3f2",
+    "muted": "#5b6470",
+    "line": "#dedfe0",
+    "heading": "'Open Sans', system-ui, sans-serif",
+    "body": "'PT Sans', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=PT+Sans:wght@400;600;700&display=swap",
+    "logo": "/brands/dynamiclaboratories/logo.webp",
+    "logoMono": "/brands/dynamiclaboratories/logo-mono.webp",
+    "logoWidth": 162,
+    "logoHeight": 48,
+    "logoRatio": 3.369,
+    "logoGround": "#ffffff",
+    "logoReads": [
+      0.172,
+      0.152,
+      0.118,
+      0.093,
+      0.284,
+      0.74,
+      0.779,
+      0.825,
+      0.858,
+      0.881,
+      0.902
+    ]
+  },
+  "heroStyle": "split",
+  "tone": "bold",
+  "hero": {
+    "eyebrow": "Welder testing and materials testing laboratory",
+    "title": "We do it right.",
+    "titleAccent": "We do it right now.",
+    "lead": "For over 25 years Dynamic Laboratories has provided the Gulf Coast region with quality welder testing, welding procedure development, materials testing, and weld coupon sales.",
+    "image": "/brands/dynamiclaboratories/photo1",
+    "imageAlt": "A welder at work under a shower of sparks"
+  },
+  "serviceArea": [
+    "La Porte",
+    "Houston area",
+    "Gulf Coast region"
+  ],
+  "ask": "quote",
+  "summary": "Welder testing and certification, welding procedure development and qualification, destructive materials testing and weld test coupons, all performed in-house in La Porte for the Houston area and the Gulf Coast.",
+  "groups": [
+    {
+      "slug": "welder-testing-certifications",
+      "title": "Welder Testing & Certifications",
+      "icon": "flame",
+      "summary": "Welders, welding operators and procedures qualified to any code or client specification, with results within four business hours.",
+      "intro": "Our certified and experienced personnel can qualify your welders, welding operators and welding procedures to specific code or to client specifications from our convenient location in La Porte, Texas. We'll supply all materials and tools as well as inspection to code or client specifications. Results and certifications are provided within four business hours of satisfactory completion of a welder's final test, and next day if radiographic testing is required.",
+      "image": "/brands/dynamiclaboratories/photo2",
+      "imageAlt": "A welder in a hood and gloves running a weld",
+      "services": [
+        {
+          "slug": "welder-performance-qualification",
+          "title": "Welder Performance Qualification (WPQ)",
+          "icon": "clipboard",
+          "text": "A WPQ is a welder test certificate that shows your welders are qualified for the job at hand. Once your welders complete the test weld, we use destructive and non-destructive weld tests to determine the welds meet the specified standard and quality.",
+          "points": [
+            "ASME, API, AWS or customer specified standards",
+            "All materials, tools and inspection supplied",
+            "Results within four business hours of the final test"
+          ]
+        },
+        {
+          "slug": "welder-testing-processes",
+          "title": "Welder Testing for Every Process",
+          "icon": "flame",
+          "text": "Any type of welder testing, including SMAW, GTAW, GMAW, FCAW qualifications and more.",
+          "points": [
+            "SMAW",
+            "GTAW",
+            "GMAW",
+            "FCAW"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "welding-procedure-development",
+      "title": "Welding Procedure Development & Qualification",
+      "icon": "ruler",
+      "summary": "Welding procedures developed to your project requirements and qualified to ASME, AWS, API and client specifications.",
+      "intro": "Dynamic Laboratories' experienced staff can assist you in developing a welding procedure to align with your project requirements and keep within compliance of international standards and codes. We can also provide Welding Procedure Specifications (WPS) consulting and documentation interpretation. A welding procedure qualification is necessary to ensure the quality and longevity of your welds.",
+      "services": [
+        {
+          "slug": "welding-procedure-specification",
+          "title": "Welding Procedure Specification (WPS)",
+          "icon": "clipboard",
+          "text": "A WPS is the official document that describes a specific welding procedure, used as a guide for your welders to produce dependable and quality welds as per the code specification. A WPS is developed for each type of material and welding type, usually based on a code such as ASME, AWS or API.",
+          "points": [
+            "WPS consulting",
+            "Documentation interpretation",
+            "Developed to code or client specification"
+          ]
+        },
+        {
+          "slug": "welding-procedure-qualification-record",
+          "title": "Welding Procedure Qualification Record (WPQR)",
+          "icon": "chart",
+          "text": "A WPQR supports the WPS and shows the procedure produces strong quality welds. We send test welds through our materials testing laboratory and certify the WPS with a WPQR. Once the procedure is approved, we can certify your welders to it.",
+          "points": [
+            "One WPQR can support several WPSs under the same specification",
+            "Test welds run through our own laboratory"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "materials-testing",
+      "title": "Materials Testing",
+      "icon": "gauge",
+      "summary": "Destructive and mechanical testing, from post-weld heat treatment to corrosion and hardness tests.",
+      "intro": "The mechanical testing laboratory at Dynamic Laboratories provides a complete range of materials testing for all of your destructive testing needs. Our standard materials testing turnaround is three to four business days, with the option of next to same day results. Our experts can assess the degradation process in existing welds whenever required, to avoid serious structural integrity problems such as weld root erosion.",
+      "services": [
+        {
+          "slug": "mechanical-testing",
+          "title": "Mechanical and Destructive Testing",
+          "icon": "gauge",
+          "text": "In-house post-weld heat treatment, tensiles, bend, charpy impacts, ferrite point count, corrosion testing, macro/micro photographs, hardness testing and more.",
+          "points": [
+            "Post-weld heat treatment",
+            "Tensile and bend tests",
+            "Charpy impacts",
+            "Ferrite point count",
+            "Corrosion testing",
+            "Macro/micro photographs",
+            "Hardness testing"
+          ]
+        },
+        {
+          "slug": "certified-inspectors",
+          "title": "Certified Inspectors",
+          "icon": "shield",
+          "text": "Our inspectors are certified in congruence with the American Society for Non-destructive Testing (ASNT) and the American Welding Society (AWS), so all applicable standards are reached."
+        }
+      ]
+    },
+    {
+      "slug": "welding-test-coupons",
+      "title": "Welding Test Coupons",
+      "icon": "boxes",
+      "summary": "Saw cut plate, pipe and API coupons with machined bevels, never flame cut.",
+      "intro": "We sell welding test coupons for welder qualification and training, and can provide weld test coupons for procedure qualification. All of our weld coupons are saw cut with machined bevels and never flame cut, marked with a heat number and can be provided with MTRs. Coupons can be beveled on one or both sides. We offer will call at our La Porte facility or can ship to you. Call us for a free quote.",
+      "image": "/brands/dynamiclaboratories/photo3",
+      "imageAlt": "Stacked lengths of carbon steel pipe",
+      "services": [
+        {
+          "slug": "plate-coupons",
+          "title": "Plate Coupons",
+          "icon": "boxes",
+          "text": "A36, 3\" wide x 6\" long with 30° bevels.",
+          "points": [
+            "3/8\" plate",
+            "1/2\" plate",
+            "1\" plate",
+            "1/4\" x 1\" x 6\" backing bar"
+          ]
+        },
+        {
+          "slug": "pipe-coupons",
+          "title": "Pipe Coupons",
+          "icon": "settings",
+          "text": "SA 106 Gr. B, 3 1/4\" long with single or double 30° bevels.",
+          "points": [
+            "2\" Sch 80 – .218\" wt",
+            "2\" Sch 160 – .344\" wt",
+            "2\" XXH – .436\" wt",
+            "2.5\" XXH – .552\" wt",
+            "2\" Mag – 2.75\" od x .625\" wt",
+            "4\" XXH – .674\" wt",
+            "6\" Sch 40 – .280\" wt",
+            "6\" Sch 80 – .432\" wt"
+          ]
+        },
+        {
+          "slug": "api-coupons",
+          "title": "API Coupons",
+          "icon": "cable",
+          "text": "API 5L X52, with sleeve material A36 .250\" thick x 8\" wide.",
+          "points": [
+            "Butt weld coupons",
+            "Branch connection coupons",
+            "In service pipe coupons",
+            "In service sleeves",
+            "In service backing bars",
+            "In service end caps"
+          ]
+        },
+        {
+          "slug": "custom-coupons",
+          "title": "Backing Rings and Custom Sizes",
+          "icon": "ruler",
+          "text": "Backing rings can be quoted for all pipe sizes. We accept requests for any size coupon you may need that is not listed, and will gladly quote it for you."
+        }
+      ]
+    }
+  ],
+  "about": {
+    "eyebrow": "About us",
+    "title": "Experience unrivaled customer service and dependable results.",
+    "text": [
+      "Dynamic Laboratories was established in 1995 by Rick and Donna Shepherd in a small machine shop in Channelview, Texas. Since 2013, their son Colton has been leading operations at their current location in La Porte, Texas.",
+      "At Dynamic Laboratories we understand the vital work performed by welders. Our goal is to ensure that our clients are meeting welding specifications and code requirements and aim for unsurpassed customer satisfaction in a timely manner. After all, our motto is, “We do it right. We do it right now.” and we mean it!",
+      "Our comprehensive equipment and knowledgeable staff have helped to create one of the largest welding certification programs on the Gulf Coast. With 52 welding booths and 15 spaces for API testing, we are capable of handling your largest projects.",
+      "You're more than welcome to come by our shop to tour our facilities. We love meeting clients and showing off our lab!"
+    ]
+  },
+  "hours": [
+    [
+      "Mon – Fri",
+      "8 AM – 4:30 PM"
+    ],
+    [
+      "Sat – Sun",
+      "Closed"
+    ]
+  ],
+  "highlights": [
+    {
+      "title": "Results in Four Business Hours",
+      "text": "Welder certification results within four business hours of test completion, and next day if radiographic testing is required.",
+      "icon": "clock"
+    },
+    {
+      "title": "52 Welding Booths",
+      "text": "Plus 15 spaces for API testing, so we can handle your largest projects.",
+      "icon": "factory"
+    },
+    {
+      "title": "All Work In-House",
+      "text": "Every service is performed in-house to your specs and on time.",
+      "icon": "certified"
+    }
+  ],
+  "credentials": [
+    {
+      "label": "AWS",
+      "detail": "Welders and procedures certified to American Welding Society codes"
+    },
+    {
+      "label": "ASME",
+      "detail": "Welders and procedures certified to ASME codes"
+    },
+    {
+      "label": "API",
+      "detail": "Welders and procedures certified to API standards, with 15 spaces for API testing"
+    },
+    {
+      "label": "ASNT and AWS certified inspectors",
+      "detail": "Inspectors certified in congruence with ASNT and AWS"
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Frede Maxwell, Director of welding programs at Team Furmanite",
+      "text": "Dynamic Laboratories is my ‘go-to’ testing laboratory. If I call them at 5p.m. and need a weld procedure overnight, they do not hesitate.",
+      "source": "Website testimonial"
+    },
+    {
+      "author": "Joe Laughlin, Regional QC manager for Performance Contractors",
+      "text": "They did a great job, and I was able to deliver for my customers. Dynamic Laboratories didn’t disappoint me at all. They are really polite and professional.",
+      "source": "Website testimonial"
+    },
+    {
+      "author": "Dan Almendarez, Manufacturing resident CWI & welding supervisor at Team Furmanite",
+      "text": "Dynamic Laboratories treated me like a king, I was in a hurry, and they worked after hours, before hours and everything else to expedite what I needed.",
+      "source": "Website testimonial"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How fast do I get welder certification results?",
+      "a": "Results and certifications are provided within four business hours of satisfactory completion of a welder's final test, and next day if radiographic testing is required."
+    },
+    {
+      "q": "What is the turnaround on materials testing?",
+      "a": "Our standard materials testing turnaround is three to four business days, with the option of next to same day results."
+    },
+    {
+      "q": "Do you ship weld test coupons?",
+      "a": "Yes. We offer will call at our La Porte facility or can ship to you. Our coupons are marked with a heat number and can be provided with MTRs."
+    },
+    {
+      "q": "Which codes do you certify to?",
+      "a": "We certify using AWS, ASME, API, client specifications and more."
+    }
+  ],
+  "facts": [
+    {
+      "heading": "Our Team",
+      "items": [
+        "Colton Shepherd, Vice President",
+        "Randy Maxey, Operations Manager",
+        "John Costlow, Quality Manager",
+        "Lupe Perez Jr., Welding Shop Foreman"
+      ]
+    },
+    {
+      "heading": "Have a Question About Our Services?",
+      "text": "Ask an expert. Fill out our quote form or call us now, or tell us how we can best serve you. You're also more than welcome to come by our shop at 3650 Underwood Rd in La Porte to tour our facilities."
+    },
+    {
+      "heading": "News and Press",
+      "items": [
+        "BIC Magazine interview with Colton Shepherd on how Dynamic Laboratories got its start",
+        "Articles on welding standards: The American Petroleum Institute, Code Testing to AWS, Code Testing to ASME"
+      ]
+    },
+    {
+      "heading": "Follow Us",
+      "items": [
+        "Facebook: https://www.facebook.com/DynamicLabs",
+        "Instagram: https://www.instagram.com/DynamicLaboratories/",
+        "Instagram location: https://www.instagram.com/explore/locations/330817892/dynamic-laboratories/",
+        "X: https://twitter.com/dynamictesting1",
+        "LinkedIn: https://www.linkedin.com/company/dynamic-testing",
+        "Yelp: https://www.yelp.com/biz/dynamic-laboratories-inc-la-porte"
+      ]
+    }
+  ]
+}
