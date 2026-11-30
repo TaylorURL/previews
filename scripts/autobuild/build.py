@@ -875,9 +875,14 @@ def _build(prospect, root, slug, known):
             if owner:
                 wide.remove(n)
                 named.setdefault(owner, n)
+        told = set()
         for i, s in enumerate(services[:5]):
-            if not s["text"]:
+            # One description under a second heading ("Comprehensive Welding
+            # Repairs", "Welding Equipment Repair") is one service told twice,
+            # so only the first heading gets a page.
+            if not s["text"] or facts.normal(s["text"]) in told:
                 continue
+            told.add(facts.normal(s["text"]))
             icon = next((k for k, p in compose.ICONS.get(kind) or compose.ICONS["hvac"] if re.search(p, s["title"], re.I)), "wrench")
             # The intro is their description whole, but put right as the
             # summary's is ("STACKABLE METAL RACKS will Optimize the vertical
