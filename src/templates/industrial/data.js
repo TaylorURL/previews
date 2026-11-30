@@ -65,9 +65,11 @@ export function palette(brand = {}) {
   const pt = contrast(primary, '#ffffff') >= 3 ? primary : contrast(deep, '#ffffff') >= 3 ? deep : ink;
   // The accent as a mark on white: only when it reads there.
   const mark = accent && contrast(accent, '#ffffff') >= 2.4 ? accent : pt;
-  // White on a button reads at 3:1 for type this heavy and large, and looks
-  // more deliberate on a strong color than ink does.
-  const onHi = contrast(hi, '#ffffff') >= 3 ? '#ffffff' : ink;
+  // White on a button looks more deliberate on a strong color than ink does,
+  // but the label is set at 14 to 15px, under the size where 3:1 reads: on a
+  // pale mark (a periwinkle, a sky blue) white keeps only when it reads at
+  // 4.5:1, else whichever of white and ink reads better takes the label.
+  const onHi = contrast(hi, '#ffffff') >= 4.5 ? '#ffffff' : inkOn(hi, ink);
   return { ink, primary, deep, steel, night, hi, onHi, onPrimary, pt, mark };
 }
 
