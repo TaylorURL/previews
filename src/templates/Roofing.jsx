@@ -1268,6 +1268,10 @@ function CredentialsBand({ b, className = 'bg-white' }) {
   // One credential would be a small card in a corner of its column, so it
   // takes the whole column, set larger, level with the heading.
   const one = items.length === 1;
+  // An odd count in two columns leaves the last card alone beside an empty
+  // slot, so it pairs cards only when they come out even, and otherwise
+  // stacks them full-width down the column.
+  const pairs = items.length % 2 === 0;
   return (
     <section aria-labelledby="credentials" className={`${className} ${pad}`}>
       <div className={`${wrap} grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] ${one ? 'lg:items-center' : 'lg:items-start'} lg:gap-16`}>
@@ -1282,7 +1286,7 @@ function CredentialsBand({ b, className = 'bg-white' }) {
           icon={ShieldCheck}
           iconSize={one ? 34 : 22}
           styles={{
-            list: one ? 'gap-3' : 'gap-3 sm:grid-cols-2',
+            list: pairs ? 'gap-3 sm:grid-cols-2' : 'gap-3',
             item: one ? 'items-center gap-5 border-2 border-ink bg-white p-7 sm:p-10' : 'border-2 border-ink bg-white p-5',
             icon: 'text-primary',
             label: `${h3} ${one ? 'text-[clamp(1.5rem,1.1rem+1.4vw,2.2rem)]' : 'text-[19px]'} text-ink`,

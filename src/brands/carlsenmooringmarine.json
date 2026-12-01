@@ -1,0 +1,312 @@
+{
+  "template": "industrial",
+  "preview": true,
+  "name": "Carlsen Mooring and Marine Services LLC.",
+  "shortName": "Carlsen Mooring",
+  "phone": "(713) 895-3075",
+  "email": "launch.houston@carlsenmooring.com",
+  "address": "621 Lakeside Dr",
+  "town": "Channelview",
+  "state": "TX",
+  "zip": "77530",
+  "since": 1901,
+  "brand": {
+    "primary": "#007a9e",
+    "primaryDeep": "#00556e",
+    "accent": "#6c87e4",
+    "ink": "#14222a",
+    "surface": "#f3fcff",
+    "muted": "#5b6470",
+    "line": "#dee0e1",
+    "heading": "'Bebas Neue', 'Arial Narrow', system-ui, sans-serif",
+    "body": "'Roboto', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700&display=swap",
+    "logo": "/brands/carlsenmooringmarine/logo.webp",
+    "logoMono": "/brands/carlsenmooringmarine/logo-mono.webp",
+    "logoWidth": 260,
+    "logoHeight": 42,
+    "logoRatio": 6.19,
+    "logoGround": "#14181f",
+    "logoReads": [
+      0.854,
+      0.847,
+      0.833,
+      0.817,
+      0.726,
+      0.633,
+      0.526,
+      0.496,
+      0.1,
+      0.163,
+      0.441
+    ]
+  },
+  "heroStyle": "split",
+  "tone": "classic",
+  "hero": {
+    "eyebrow": "Line handling and launch services on the Texas Gulf Coast",
+    "title": "You simply get more.",
+    "titleAccent": "Since 1901.",
+    "lead": "From our roots in Port Arthur to the Sabine ship channel, Corpus Christi and Houston, Carlsen Mooring provides line handling, inshore and offshore launch and the deliveries that keep your vessels safe, efficient and on schedule.",
+    "image": "/brands/carlsenmooringmarine/hero-ship",
+    "imageAlt": "A large ship moored at a dock at sunset"
+  },
+  "serviceArea": [
+    "Port Arthur",
+    "Beaumont",
+    "Sabine Pass",
+    "Houston",
+    "Channelview",
+    "Dickinson",
+    "Galveston",
+    "Corpus Christi",
+    "Ingleside",
+    "La Quinta Channel"
+  ],
+  "highlights": [
+    {
+      "title": "Since 1901",
+      "text": "Founded in Port Arthur on the Sabine ship channel, and celebrating 125 years.",
+      "icon": "anchor"
+    },
+    {
+      "title": "On call 24/7",
+      "text": "Our team answers day or night, for a quick question or urgent support.",
+      "icon": "clock"
+    },
+    {
+      "title": "Safety first",
+      "text": "Dedicated safety and compliance personnel keep crews safe and well-trained.",
+      "icon": "shield"
+    },
+    {
+      "title": "$50 million umbrella policy",
+      "text": "Industry-leading coverage that reflects our dedication to safety and training.",
+      "icon": "badge"
+    }
+  ],
+  "phones": [
+    {
+      "label": "Launch, Corpus Christi",
+      "number": "(361) 492-5200"
+    },
+    {
+      "label": "Launch, Port Arthur",
+      "number": "(409) 316-3040"
+    },
+    {
+      "label": "Line Handling, Corpus Christi",
+      "number": "(361) 239-0030"
+    },
+    {
+      "label": "Line Handling, Port Arthur",
+      "number": "(409) 962-5985"
+    }
+  ],
+  "industries": [
+    "Maritime"
+  ],
+  "statesServed": [
+    "Texas"
+  ],
+  "ask": "quote",
+  "summary": "Line handling, inshore and offshore launch, environmental boom, deliveries and crew transportation at ports from Port Arthur to Houston, Galveston and Corpus Christi.",
+  "groups": [
+    {
+      "slug": "launch-services",
+      "title": "Inshore & Offshore Launch",
+      "icon": "waves",
+      "summary": "Inshore and offshore launch boats carrying crews, surveyors and supplies between the shore and your vessel.",
+      "intro": "Whether it's inshore or offshore launch, our fleet keeps your operations moving. Each vessel is modernized, well-equipped and expertly maintained to meet the demands of every job, from Sabine Pass to Houston, Galveston and Corpus Christi.",
+      "services": [
+        {
+          "slug": "offshore-launch",
+          "title": "Offshore Launch",
+          "icon": "ship",
+          "text": "Offshore launch from Sabine Pass Port Authority, Dickinson, Galveston and Subsea 7.",
+          "points": [
+            "San Bernard and San Antonio: 145 ft LOA, 1,533 sq ft of deck, 120 pallets, 14,260 gallons of water, 44 passengers",
+            "San Gabriel: 80 ft LOA, 500 sq ft of deck, 20 pallets, 18 passengers"
+          ]
+        },
+        {
+          "slug": "inshore-launch",
+          "title": "Inshore Launch",
+          "icon": "waves",
+          "text": "Inland launch at Sabine Pass Port Authority, Channelview, Dickinson, the Port of Corpus Christi and the La Quinta Channel.",
+          "points": [
+            "Tugs: Rio Grande and Colorado, 25 ft",
+            "Barges: CM-BB-01 (24 x 60 ft), CM-BB-02 (40 x 15 ft), CM-BB-03 (30 x 120 ft)",
+            "Deck boats, 40 ft class: Brazos, Guadalupe, Llano, Neches and Trinity"
+          ]
+        },
+        {
+          "slug": "surveyor-crew-transportation",
+          "title": "Surveyor & Crew Transportation",
+          "icon": "ship",
+          "text": "Surveyors and crew carried to and from vessels on our launch boats."
+        }
+      ]
+    },
+    {
+      "slug": "line-handling",
+      "title": "Line Handling Services",
+      "icon": "anchor",
+      "summary": "Line handling has been our work since 1901: our line handlers help vessels move safely and efficiently.",
+      "intro": "What began with a single team of line handlers on the Sabine ship channel has grown into a trusted maritime partner serving multiple Gulf ports. Our dedicated line handling fleet delivers strength and reliability, powered by outboard and diesel water jet vessels.",
+      "services": [
+        {
+          "slug": "line-handling",
+          "title": "Line Handling",
+          "icon": "anchor",
+          "text": "Our line handlers help vessels move safely and efficiently, working from a dedicated fleet of outboard and diesel water jet vessels.",
+          "points": [
+            "Sabine Pass Port Authority, for Beaumont and Port Arthur. Dispatch: 409-962-5985, dispatch.portarthur@carlsenmooring.com",
+            "Port of Corpus Christi, for Corpus Christi and Ingleside. Dispatch: 361-239-0030, dispatch.corpuschristi@carlsenmooring.com",
+            "Outboard line handling vessels: 11",
+            "Diesel water jet line handling vessels: 10"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vessel-support",
+      "title": "Vessel Support & Deliveries",
+      "icon": "boxes",
+      "summary": "Environmental boom, trash removal and delivery of groceries, stores, spare parts and water.",
+      "intro": "Beyond launch and line handling, we bring you more: environmental boom services and the critical deliveries a vessel needs while it is at port or at anchor.",
+      "services": [
+        {
+          "slug": "environmental-boom-services",
+          "title": "Environmental Boom Services",
+          "icon": "shield",
+          "text": "Environmental boom services for vessels in port."
+        },
+        {
+          "slug": "regulated-unregulated-trash",
+          "title": "Regulated & Unregulated Trash",
+          "icon": "truck",
+          "text": "Regulated and unregulated trash taken off your vessel."
+        },
+        {
+          "slug": "grocery-stores-spare-parts-delivery",
+          "title": "Grocery, Stores & Spare Parts Delivery",
+          "icon": "boxes",
+          "text": "Groceries, stores and spare parts delivered to your vessel."
+        },
+        {
+          "slug": "water-delivery",
+          "title": "Water Delivery",
+          "icon": "waves",
+          "text": "Water delivered to your vessel."
+        }
+      ],
+      "image": "/brands/carlsenmooringmarine/environmental-boom",
+      "imageAlt": "Environmental boom floating on the water"
+    }
+  ],
+  "about": {
+    "eyebrow": "About us",
+    "title": "We're celebrating 125 years",
+    "text": [
+      "Since 1901, Carlsen Mooring has stood at the heart of the Sabine ship channel, helping vessels move safely and efficiently. What began with a single team of line handlers has grown into a trusted maritime partner serving multiple Gulf ports.",
+      "Founded in Port Arthur and growing ever since, we have become a trusted name across the Gulf and beyond. For 125 years we've honored our heritage while embracing innovation, with dependable service, modern equipment and a commitment to safety you can count on.",
+      "We see ourselves as your partner, not just a service provider. We keep investing in our vessels, safety, training and people, and we are always ready to expand our services based on your needs."
+    ],
+    "values": [
+      {
+        "title": "More new vessels and markets",
+        "text": "We're expanding our fleet and entering new markets, with each vessel upgraded and maintained for your peace of mind."
+      },
+      {
+        "title": "More safety, training and technology",
+        "text": "Dedicated safety and compliance personnel, customized operations software and a comprehensive Operations Manual."
+      },
+      {
+        "title": "More insurance",
+        "text": "An industry-leading $50 million umbrella policy."
+      },
+      {
+        "title": "More future investments",
+        "text": "We invest in our employees and our business, and expand our services based on your needs."
+      }
+    ]
+  },
+  "hours": [
+    [
+      "Mon – Sun",
+      "Open 24 hours"
+    ]
+  ],
+  "emergency": {
+    "title": "Ready to serve you, 24/7",
+    "text": "Day or night, our team is on call around the clock to make sure your operations never miss a step. Whether it's a quick question or urgent support, you can count on us to answer."
+  },
+  "credentials": [
+    {
+      "label": "$50 million umbrella policy",
+      "detail": "Industry-leading insurance coverage"
+    },
+    {
+      "label": "DoD SkillBridge",
+      "detail": "Hands-on opportunities for service members moving into civilian careers"
+    }
+  ],
+  "facts": [
+    {
+      "heading": "Safety and Compliance",
+      "items": [
+        "Dedicated safety and compliance personnel ensure crews are safe and well-trained",
+        "Customized operations software gives real-time reviews of maintenance, compliance, personnel and jobs across the company",
+        "A comprehensive Operations Manual provides clear safety guidance to all our employees"
+      ]
+    },
+    {
+      "heading": "The Fleet",
+      "text": "Each vessel is modernized, well-equipped and expertly maintained to meet the demands of every job.",
+      "items": [
+        "San Bernard and San Antonio: offshore launch, 145 ft LOA, 1,533 sq ft deck, 120 pallets, 14,260 gallons of water, 44 passengers",
+        "San Gabriel: offshore launch, 80 ft LOA, 500 sq ft deck, 20 pallets, 18 passengers",
+        "Tugs: Rio Grande and Colorado, 25 ft",
+        "Barges: CM-BB-01 (24 x 60 ft), CM-BB-02 (40 x 15 ft), CM-BB-03 (30 x 120 ft)",
+        "Deck boats: 40 ft class, Brazos, Guadalupe, Llano, Neches and Trinity",
+        "Line handling, outboard: 11 vessels",
+        "Line handling, diesel water jet: 10 vessels"
+      ]
+    },
+    {
+      "heading": "Strategic Locations. Essential Services.",
+      "text": "Rooted on the Texas Gulf Coast and expanding into key port cities, Carlsen Mooring keeps your operations moving. With 125 years of experience and a growing footprint, we deliver dependable service where and when you need it most."
+    },
+    {
+      "heading": "Our Locations",
+      "items": [
+        "Sabine Pass Port Authority: line handling, inland and offshore launch",
+        "Channelview: inland launch",
+        "Dickinson: inland launch and offshore launch",
+        "Galveston: offshore launch",
+        "Port of Corpus Christi: line handling and inland launch",
+        "La Quinta Channel: inland launch",
+        "Subsea 7: offshore launch"
+      ]
+    },
+    {
+      "heading": "Dispatch Contacts",
+      "items": [
+        "Line handling, Corpus Christi: 361-239-0030, dispatch.corpuschristi@carlsenmooring.com",
+        "Line handling, Port Arthur: 409-962-5985, dispatch.portarthur@carlsenmooring.com",
+        "Launch, Corpus Christi: 361-492-5200, launch.corpuschristi@carlsenmooring.com",
+        "Launch, Houston: 713-895-3075, launch.houston@carlsenmooring.com",
+        "Launch, Port Arthur: 409-316-3040, launch.portarthur@carlsenmooring.com"
+      ]
+    },
+    {
+      "heading": "Careers",
+      "text": "For more than 125 years, Carlsen Mooring has been powered by people who take pride in their work. From the docks to the office, we invest in our team so they can grow and carry our tradition forward. As part of the Department of Defense SkillBridge program, we offer hands-on opportunities to service members moving into civilian careers; search \"Carlsen\" on the SkillBridge site to find one."
+    },
+    {
+      "heading": "Connect with our team to get started",
+      "text": "Call or email the line handling or launch dispatch for your port. We're on call 24/7, and we look forward to hearing from you."
+    }
+  ]
+}
