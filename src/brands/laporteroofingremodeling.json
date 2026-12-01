@@ -1,0 +1,313 @@
+{
+  "template": "roofing",
+  "preview": true,
+  "name": "La Porte Roofing and Remodeling",
+  "shortName": "La Porte Roofing and Remodeling",
+  "phone": "(281) 699-9123",
+  "email": "info@laporteroofing.com",
+  "address": "312 W Main St",
+  "town": "La Porte",
+  "state": "TX",
+  "zip": "77571",
+  "rating": 4.6,
+  "reviewCount": 63,
+  "since": 2019,
+  "brand": {
+    "primary": "#155eef",
+    "primaryDeep": "#0c41aa",
+    "accent": "#188bf6",
+    "ink": "#161f31",
+    "surface": "#f1f5fe",
+    "heading": "'Montserrat', system-ui, sans-serif",
+    "body": "'Roboto', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@400;600;700&display=swap",
+    "logo": "/brands/laporteroofingremodeling/logo.webp",
+    "logoMono": "/brands/laporteroofingremodeling/logo-mono.webp",
+    "logoWidth": 140,
+    "logoHeight": 64,
+    "logoRatio": 2.17,
+    "logoGround": "#14181f",
+    "logoReads": [
+      0.953,
+      0.943,
+      0.856,
+      0.725,
+      0.6,
+      0.006,
+      0.028,
+      0.053,
+      0.061,
+      0.082,
+      0.124
+    ]
+  },
+  "tone": "bold",
+  "hero": {
+    "eyebrow": "Roofing and remodeling in La Porte, Texas",
+    "title": "Roofing services",
+    "titleAccent": "you can rely on.",
+    "lead": "La Porte Roofing and Remodeling LLC offers expert roofing and remodeling services to homeowners seeking quality and reliability.",
+    "image": "/brands/laporteroofingremodeling/home",
+    "imageAlt": "A two-story home with a dark shingle roof and gray siding"
+  },
+  "serviceArea": [
+    "La Porte",
+    "Houston",
+    "League City",
+    "Katy",
+    "Cypress",
+    "The Woodlands",
+    "Harris County",
+    "Montgomery County",
+    "Deer Park",
+    "Pasadena",
+    "Seabrook",
+    "Kemah",
+    "Galveston",
+    "Heights"
+  ],
+  "highlights": [
+    {
+      "title": "100% Local",
+      "text": "A family business founded in La Porte in 2019 to care for family and serve the community.",
+      "icon": "heart"
+    },
+    {
+      "title": "6+ Years Experience",
+      "text": "Roofing and remodeling for homes and businesses since 2019.",
+      "icon": "calendar"
+    },
+    {
+      "title": "Licensed and Insured",
+      "text": "Fully licensed and insured.",
+      "icon": "shield"
+    },
+    {
+      "title": "Free Quotes",
+      "text": "Complimentary estimates for every prospective client.",
+      "icon": "check"
+    }
+  ],
+  "services": [
+    {
+      "slug": "roofing",
+      "title": "Roofing",
+      "short": "Commercial, residential and industrial roofing",
+      "text": "Expert roofing solutions for any setting - commercial, residential, or industrial. Our team delivers top-notch craftsmanship, using durable materials for long-lasting roof integrity.",
+      "body": [
+        "Commercial, residential and industrial roofing covers the installation, repair and maintenance of roofs for every type of building: business properties, homes and living spaces, and factories, warehouses and other industrial structures.",
+        "It is time to consider roofing if your roof is nearing the end of its expected lifespan, if you see leaks, missing shingles or significant wear and tear, or after a severe storm, when it is wise to have the roof inspected for hidden damage. Upgrading the roof can also improve a building's energy efficiency and appearance."
+      ],
+      "points": [
+        "Routine maintenance",
+        "Emergency repairs",
+        "Full-scale installation",
+        "Projects of any size"
+      ]
+    },
+    {
+      "slug": "metal-roofing",
+      "title": "Metal Roofing",
+      "short": "Durable, energy-efficient metal roofs",
+      "text": "Elevate your home with our premium metal roofing services. Durable, energy-efficient, and stylish, our metal roofs offer protection against the elements and a sleek, modern roof that lasts.",
+      "body": [
+        "Metal roofing is a roofing system made from materials such as galvanized steel, aluminum, copper or zinc alloy. Metal roofs last significantly longer than asphalt shingles and protect against heavy rain, hail and high winds.",
+        "Metal roofs reflect solar heat, which can lower cooling costs, and most metal roofing materials are 100% recyclable. Consider metal roofing if you plan to stay in your home for many years and want to keep roof repairs and replacement to a minimum."
+      ],
+      "group": "residential",
+      "image": "/brands/laporteroofingremodeling/metal-roof",
+      "imageAlt": "A gray standing seam metal roof with a dormer window"
+    },
+    {
+      "slug": "siding",
+      "title": "Siding",
+      "short": "Vinyl to fiber cement siding",
+      "text": "Upgrade your home's curb appeal and protection with our siding services. From vinyl to fiber cement, we offer a range of materials to suit your style and budget.",
+      "body": [
+        "Siding is the protective material on the exterior walls of a house or other building. It shields the home from rain, wind and sun, helps insulate it, and adds to its curb appeal and value.",
+        "Consider new siding when you see cracking, fading or warping, when heating or cooling bills are climbing, or when you want to boost your home's curb appeal before a sale. Our team ensures seamless installation for lasting durability and energy efficiency."
+      ],
+      "group": "residential",
+      "image": "/brands/laporteroofingremodeling/siding",
+      "imageAlt": "White lap siding on a house against a blue sky"
+    },
+    {
+      "slug": "patios",
+      "title": "Patios",
+      "short": "Custom patios built to match your home",
+      "text": "Our team designs and builds custom patios that blend with your home's exterior, whether you want a cozy space for family gatherings or a grand area for entertaining.",
+      "body": [
+        "Patio construction means designing and building an outdoor space that serves as an extension of your home, on a solid foundation of materials like concrete, bricks, pavers or stone.",
+        "A patio can be built to any size, shape or style, for dining, entertaining or relaxing, and it adds usable space and value to your property."
+      ],
+      "group": "residential",
+      "image": "/brands/laporteroofingremodeling/patio",
+      "imageAlt": "A backyard patio with chairs, a fire pit and flowers"
+    },
+    {
+      "slug": "remodeling",
+      "title": "Remodeling",
+      "short": "Kitchen remodeling, from cabinets to appliances",
+      "text": "Transform your kitchen into your dream space with our remodeling services. From custom cabinets to modern appliances, we handle every detail of the makeover.",
+      "body": [
+        "Kitchen remodeling can be anything from repainting walls and replacing countertops to changing the floor plan, upgrading appliances and installing new cabinets and lighting.",
+        "It may be time to remodel when your kitchen no longer meets your needs: outdated appliances, too little storage, poor lighting, a cramped layout, or damage from a water leak or fire."
+      ],
+      "group": "residential",
+      "image": "/brands/laporteroofingremodeling/kitchen",
+      "imageAlt": "A white kitchen with wood floors"
+    },
+    {
+      "slug": "bath-kitchen-remodel",
+      "title": "Bath & Kitchen Remodel",
+      "short": "Bath and kitchen remodels, cabinets to countertops",
+      "text": "From custom cabinets to modern countertops, we bring your dream kitchen to life with precision and style.",
+      "body": [
+        "A bath or kitchen remodel can update or completely redesign a room's layout and look, with new countertops, cabinets, flooring, fixtures and appliances.",
+        "Consider a remodel if the room is outdated, short on storage or counter space, or no longer fits the way you live, or if you are planning to sell your home."
+      ],
+      "group": "residential",
+      "image": "/brands/laporteroofingremodeling/bathroom",
+      "imageAlt": "A remodeled bathroom with a walk-in shower and double vanity"
+    },
+    {
+      "slug": "painting",
+      "title": "Painting",
+      "short": "Interior and exterior painting",
+      "text": "From vibrant colors to subtle hues, our skilled team ensures a flawless finish with high-quality paints, whether it's a single room refresh or a complete home makeover.",
+      "body": [
+        "Our painting covers interior and exterior, residential and commercial work. Paint protects a building from sun and rain, and the right paint keeps wood from rotting and metal from corroding.",
+        "Consider painting when you see peeling, cracking or fading paint, before you sell, or when mold or mildew is a problem in damp areas, where mold-resistant paint can help."
+      ],
+      "group": "residential",
+      "image": "/brands/laporteroofingremodeling/painting",
+      "imageAlt": "A blue and white house with red shutters"
+    },
+    {
+      "slug": "buildouts",
+      "title": "Buildouts",
+      "short": "Custom interior buildouts, commercial to residential",
+      "text": "From commercial to residential projects, we customize interiors to meet your specific needs, with functionality and style in every project.",
+      "body": [
+        "A buildout makes an interior space ready to occupy. It is often used for offices, retail stores and restaurants, where the structure exists but the interior needs finishing, and can include electrical work, plumbing, flooring, ceilings, partition walls and painting.",
+        "Consider a buildout when you move into a commercial space that is not yet set up for your business, when you need to expand or reconfigure your layout, or when the space must be updated to meet new regulations."
+      ],
+      "image": "/brands/laporteroofingremodeling/buildout",
+      "imageAlt": "A finished office interior with glass walls and desks"
+    },
+    {
+      "slug": "home-flipping",
+      "title": "Home Flipping",
+      "short": "Renovating properties to sell",
+      "text": "We specialize in renovating and selling properties for profit, focusing on strategic upgrades and market insights.",
+      "body": [
+        "Home flipping means buying properties that need repairs or renovation, fixing them up, and selling them. It combines real estate investing, construction and an understanding of market trends.",
+        "Flipping turns neglected or outdated properties into desirable homes and creates work for local contractors and tradespeople."
+      ],
+      "group": "residential"
+    },
+    {
+      "slug": "metal-construction",
+      "title": "Metal Construction",
+      "short": "Custom metal buildings and structures",
+      "text": "Durable, custom metal solutions for buildings, structures and architectural details. Our skilled team works for precision, quality and sustainability in every project.",
+      "body": [
+        "Metal construction is the designing, fabricating and erecting of structures with steel or aluminum as the main material, from homes and commercial buildings to industrial facilities.",
+        "Metal resists pests, fire and mold, and it suits long-span buildings such as warehouses, factories and sports facilities. Metal buildings also go up faster than traditional construction."
+      ],
+      "image": "/brands/laporteroofingremodeling/metal-building",
+      "imageAlt": "The open interior of a large steel-framed building"
+    },
+    {
+      "slug": "engineered-construction",
+      "title": "Engineered Construction",
+      "short": "Structurally sound, engineered builds",
+      "text": "Engineered Construction blends innovation with precision. Our team creates structurally sound, aesthetically pleasing environments tailored to your exact needs.",
+      "body": [
+        "Engineered construction brings engineering principles into the building process, using engineered and prefabricated components to make structures strong, durable and energy efficient.",
+        "Consider it for a new building or a major renovation where structural integrity and efficiency come first, in areas with high winds, or on a tight timeline, since prefabricated components can cut construction time."
+      ]
+    },
+    {
+      "slug": "general-construction",
+      "title": "General Construction",
+      "short": "Foundations to complete renovations",
+      "text": "From foundational work to complete renovations, our skilled team brings your vision to life with quality craftsmanship and attention to detail.",
+      "body": [
+        "General construction covers building and renovating residential, commercial and industrial buildings, from foundational work, framing, roofing and finishing to plumbing, electrical and HVAC installation.",
+        "Consider general construction for a new project, for renovations or expansions, or when a property has foundation problems, roof leaks or outdated electrical and plumbing."
+      ]
+    }
+  ],
+  "about": {
+    "title": "Born from a desire to care for family and serve the community.",
+    "text": [
+      "La Porte Roofing and Remodeling LLC, founded in 2019, offers top-notch roofing and remodeling services. Born from a desire to care for family and serve the community, we pride ourselves on integrity and quality, earning trust with every project.",
+      "We distinguish ourselves through meticulous attention to detail, a dedication to quality, and a personalized approach. We prioritize client communication to bring your vision to life."
+    ],
+    "values": [
+      {
+        "title": "Integrity",
+        "text": "We pride ourselves on integrity and quality, earning trust with every project."
+      },
+      {
+        "title": "Attention to Detail",
+        "text": "Meticulous attention to detail and a dedication to quality on every job."
+      },
+      {
+        "title": "Communication",
+        "text": "A personalized approach, with client communication put first."
+      }
+    ]
+  },
+  "license": "Fully licensed and insured",
+  "hours": [
+    [
+      "Mon – Fri",
+      "8:30 AM – 5:30 PM"
+    ],
+    [
+      "Saturday",
+      "Closed"
+    ],
+    [
+      "Sunday",
+      "Closed"
+    ]
+  ],
+  "promises": [
+    "Free quotes",
+    "100% local, family business",
+    "Fully licensed and insured",
+    "Reply within 24 hours"
+  ],
+  "areasText": "We proudly serve La Porte, Houston and the towns around them, from Katy and Cypress to Seabrook, Kemah and Galveston.",
+  "facts": [
+    {
+      "heading": "Frequently Asked Questions",
+      "items": [
+        "Can you provide references from past clients? Absolutely. You can also read reviews from our customers, and if you would like to speak with specific past clients, we can provide their contact information on request.",
+        "Is there a fee for a consultation or estimate? No. La Porte Roofing and Remodeling LLC offers complimentary estimates to all prospective clients."
+      ]
+    },
+    {
+      "heading": "Repairs and Support",
+      "items": [
+        "Whether it's routine maintenance, emergency repairs, or a full-scale installation, our team is equipped to handle roofing projects of any size.",
+        "From the initial consultation to the final inspection, we prioritize your peace of mind, and our after-service support guarantees your investment is protected."
+      ]
+    },
+    {
+      "heading": "Pricing and Warranty",
+      "text": "We offer transparent pricing, detailed consultations and a warranty on our work."
+    },
+    {
+      "heading": "Get a Free Quote",
+      "text": "Get a free quote today. Contact us by the quote form, by email at info@laporteroofing.com or by phone at (281) 699-9123, and we will get back to you within 24 hours."
+    },
+    {
+      "heading": "Text Messages",
+      "text": "When you ask for a quote you can choose to receive text messages from La Porte Roofing about your request, appointment scheduling and service updates, and separately about offers and reminders. Message frequency varies, message and data rates may apply, and you can reply STOP to opt out or HELP for help. Consent is not a condition of purchase."
+    }
+  ]
+}
