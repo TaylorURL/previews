@@ -609,6 +609,7 @@ def slugify(text):
 def title_case(text):
     small = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "with"}
     out = []
+    shouted = plain(text).isupper()
     for i, w in enumerate(plain(text).split(" ")):
         if w.upper() in ACRONYMS:
             out.append("CPAs" if w.upper() == "CPAS" else w.upper())
@@ -620,6 +621,11 @@ def title_case(text):
             continue
         # So does a name's initials in brackets ("Client Accounting Services (CAS)").
         if re.fullmatch(r"\([A-Z]{2,6}\)", w):
+            out.append(w)
+            continue
+        # So does a short acronym in a heading not set wholly in capitals
+        # ("WDI Inspection Reports", "IPM Programs"): their page wrote it so.
+        if not shouted and re.fullmatch(r"[A-Z]{2,3}", w):
             out.append(w)
             continue
         if w.isupper():
