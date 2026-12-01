@@ -1049,23 +1049,28 @@ function Doctor({ b, bg, hasTeam }) {
       </section>
     );
   }
-  // No photo: the name heads the left half and the bio, the credentials and
-  // the other doctors run down the right, so the words fill the half where a
-  // portrait would stand rather than leaving it to a pill and a link.
+  // No photo: the name, the bio, the other doctors and the team link run down
+  // the left half and the credentials down the right, so each half carries
+  // words and neither is left empty under a name where a portrait would stand.
+  // With no credentials the words run in one column.
   return (
     <section className={`py-[clamp(4rem,8vw,6.5rem)] ${bg}`}>
       <div className={wrap}>
-        <div className="grid gap-8 rounded-[2.25rem] bg-[var(--tint)] p-6 sm:p-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:p-14">
-          <div className="min-w-0">
+        <div className={`grid gap-8 rounded-[2.25rem] bg-[var(--tint)] p-6 sm:p-10 lg:gap-16 lg:p-14 ${creds.length ? 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]' : ''}`}>
+          <div className={`min-w-0 ${creds.length ? '' : 'max-w-3xl'}`}>
             <Eyebrow>{eyebrow}</Eyebrow>
             <h2 className="font-heading font-display-2 text-[clamp(1.85rem,1.3rem+2vw,2.75rem)] leading-[1.12] text-ink [text-wrap:balance]">{doc.name}</h2>
             {doc.role && <p className="mt-2 text-[16px] font-semibold text-accent">{doc.role}</p>}
-          </div>
-          <div className="min-w-0">
-            <p className="font-heading text-[clamp(1.1rem,1rem+0.45vw,1.32rem)] leading-[1.65] text-ink/85">{bio}</p>
-            <CredentialList items={creds} className="mt-7" />
+            <p className="mt-6 font-heading text-[clamp(1.1rem,1rem+0.45vw,1.32rem)] leading-[1.65] text-ink/85">{bio}</p>
             {more}
           </div>
+          {creds.length > 0 && (
+            <div className="min-w-0 lg:pt-2">
+              {/* A column of cards, each the column's full width, so a short
+                  one is not drawn narrower than the long ones beside it. */}
+              <CredentialList items={creds} className="flex-col" />
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -1667,7 +1672,7 @@ function AboutPage(props) {
               {creds.length > 0 && (
                 <div>
                   <h2 className="mb-5 font-heading font-display-2 text-2xl text-ink">{b.affiliations?.title && !list(b.credentials).length ? b.affiliations.title : 'Credentials'}</h2>
-                  <CredentialList items={creds} />
+                  <CredentialList items={creds} className="flex-col" />
                 </div>
               )}
               {area.length > 1 && (
