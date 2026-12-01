@@ -294,7 +294,9 @@ export function Footer({ b, groups, deep, hasWork }) {
           {area.length > 0 && (
             // Set flush with the links above it and as light as they are: a pin
             // before it indented it under them, and at 60% it sank into the ground.
-            <p className="mt-5 leading-[1.6] text-white/80">
+            // It keeps the links' own row and padding, so a gap above it does not
+            // break the column's rhythm.
+            <p className="flex min-h-[44px] items-center py-1.5 leading-snug text-white/80">
               Serving {area.slice(0, 8).join(', ')}{area.length > 8 ? ' and more' : ''}
             </p>
           )}
