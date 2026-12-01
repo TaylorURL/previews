@@ -1431,9 +1431,10 @@ function MobileBar({ tel }) {
  * same never meet whichever are left out; a dark band stands between them
  * on its own. Each is numbered in the order it is drawn.
  */
-function Sequence({ items }) {
+// `light` counts the light sections already above it, so one that follows a white section starts on the surface ground.
+function Sequence({ items, light: above = 0 }) {
   let n = 0;
-  let light = 0;
+  let light = above;
   return items
     .filter(Boolean)
     .filter(([, , shown]) => shown)
@@ -1671,6 +1672,7 @@ function GroupPage({ b, g, groups, group, tel, specs }) {
 function AboutPage({ b, g, groups, tel }) {
   const story = list(b.about.text).slice(1);
   const values = list(b.about.values).filter((v) => v?.title);
+  const storied = story.length > 0 || values.length > 0 || b.since || b.owner?.name;
   return (
     <>
       <PageHero
@@ -1690,14 +1692,14 @@ function AboutPage({ b, g, groups, tel }) {
       >
         <Buttons b={b} tel={tel} />
       </PageHero>
-      {(story.length > 0 || values.length > 0 || b.since || b.owner?.name) && (
+      {storied && (
         <section className={`${pad} bg-white`}>
           <div className={`${wrap} grid gap-12 lg:grid-cols-12 lg:gap-16`}>
             <div className={`min-w-0 ${values.length || b.since ? 'lg:col-span-7' : 'lg:col-span-9'}`}>
               <Label>Our story</Label>
               {story.length > 0 ? (
                 story.map((p) => (
-                  <p key={p} className={`mb-5 ${lead} text-ink/85`}>
+                  <p key={p} className={`mb-5 last:mb-0 ${lead} text-ink/85`}>
                     {p}
                   </p>
                 ))
@@ -1742,6 +1744,7 @@ function AboutPage({ b, g, groups, tel }) {
         </section>
       )}
       <Sequence
+        light={storied ? 1 : 0}
         items={[
           ['industries', (n) => <Industries b={b} g={g} n={n} />, g.industries.length >= 2, true],
           ['credentials', (n, tone) => <Credentials g={g} n={n} tone={tone} />, g.credentials.length || g.credentialFacts.length],
