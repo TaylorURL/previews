@@ -885,14 +885,18 @@ function Credentials({ g, n, tone }) {
 }
 
 /** A fact's items as a ruled, numbered spec list; its text, when it has one, above. */
-function SpecList({ fact, cols = 'sm:grid-cols-2' }) {
+function SpecList({ fact, cols = 'sm:grid-cols-2', title }) {
   const items = list(fact.items);
+  // A list whose heading is the section's own heading ('The fleet' under 'The fleet') would say it twice.
+  const said = title && fact.heading.trim().toLowerCase() === title.trim().toLowerCase();
   return (
     <div className="min-w-0 break-inside-avoid">
-      <h3 className={`${mono} mb-3 flex items-center justify-between gap-4 border-b-2 border-ink pb-3 text-ink`}>
-        <span>{fact.heading}</span>
-        {items.length > 1 && <span className="text-muted">{nn(items.length)}</span>}
-      </h3>
+      {!said && (
+        <h3 className={`${mono} mb-3 flex items-center justify-between gap-4 border-b-2 border-ink pb-3 text-ink`}>
+          <span>{fact.heading}</span>
+          {items.length > 1 && <span className="text-muted">{nn(items.length)}</span>}
+        </h3>
+      )}
       {fact.text && <p className="mb-3 text-[16px] leading-[1.65] text-muted">{fact.text}</p>}
       {items.length > 0 && (
         <ol className={`grid gap-x-8 ${items.length > 3 ? cols : ''}`}>
@@ -922,16 +926,17 @@ function SpecList({ fact, cols = 'sm:grid-cols-2' }) {
 function Equipment({ g, n, tone }) {
   if (!g.equipment.length) return null;
   const fleet = g.equipment.every((f) => /fleet/i.test(f.heading));
+  const heading = fleet ? 'The fleet' : 'Equipment and capacity';
   return (
     <section className={`${pad} ${tone}`}>
       <div className={wrap}>
         <div className="mb-10 max-w-3xl lg:mb-12">
           <Label n={n}>{fleet ? 'Fleet' : 'Equipment'}</Label>
-          <h2 className={`${h2} text-ink`}>{fleet ? 'The fleet' : 'Equipment and capacity'}</h2>
+          <h2 className={`${h2} text-ink`}>{heading}</h2>
         </div>
         <div className={`grid gap-10 ${g.equipment.length > 1 ? 'lg:grid-cols-2 lg:gap-x-14' : ''}`}>
           {g.equipment.map((f) => (
-            <SpecList key={f.heading} fact={f} cols={g.equipment.length > 1 ? 'sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'} />
+            <SpecList key={f.heading} fact={f} title={heading} cols={g.equipment.length > 1 ? 'sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'} />
           ))}
         </div>
       </div>
@@ -980,7 +985,7 @@ function Record({ g, n, tone }) {
         </div>
         <div className="grid gap-12">
           {g.record.map((f) => (
-            <SpecList key={f.heading} fact={f} cols={list(f.items).length > 8 ? 'md:grid-cols-2 xl:grid-cols-3' : 'md:grid-cols-2'} />
+            <SpecList key={f.heading} fact={f} title={one ? g.record[0].heading : 'Selected work'} cols={list(f.items).length > 8 ? 'md:grid-cols-2 xl:grid-cols-3' : 'md:grid-cols-2'} />
           ))}
         </div>
       </div>
