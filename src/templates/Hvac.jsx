@@ -1358,12 +1358,13 @@ function HomeHero({ b, groups, tel }) {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14 xl:gap-20">
           {/* On a phone the photo runs edge to edge above the words; from lg up it stands beside them in its own
               proportions, no taller than the screen allows, so neither a squarer photo's foot nor a wide one's
-              ends are cut off. */}
+              ends are cut off. The rating is pinned to its corner only from lg up: across a phone's short photo the
+              card would sit over the people in it, so there it is a line under the words instead. */}
           <div className="relative -mx-gutter min-w-0 lg:order-last lg:mx-0">
             {photo}
             {ratingLine(b) && (
               <div
-                className={`absolute bottom-3 left-[clamp(16px,4vw,64px)] bg-white px-4 py-3 text-ink shadow-[0_24px_48px_-20px_rgba(0,0,0,0.55)] lg:bottom-5 lg:left-5 lg:px-5 lg:py-4 ${classic ? 'rounded-lg' : 'rounded-xl lg:rounded-2xl'}`}
+                className={`absolute bottom-5 left-5 hidden bg-white px-5 py-4 text-ink shadow-[0_24px_48px_-20px_rgba(0,0,0,0.55)] lg:block ${classic ? 'rounded-lg' : 'rounded-2xl'}`}
               >
                 <RatingBadge
                   b={b}
@@ -1374,7 +1375,7 @@ function HomeHero({ b, groups, tel }) {
             )}
           </div>
           <div className="min-w-0 pt-2 lg:pt-0">
-            <HeroWords b={b} tel={tel} classic={classic} ratingClass="hidden" />
+            <HeroWords b={b} tel={tel} classic={classic} ratingClass="lg:hidden" />
           </div>
         </div>
         {book}
