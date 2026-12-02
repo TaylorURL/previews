@@ -125,8 +125,6 @@ def _env():
     env = vision._env()
     for key in SECRETS:
         env.pop(key, None)
-    # What a builder prints is read by this script, not by a person.
-    env["TETHER"] = "0"
     return env
 
 
