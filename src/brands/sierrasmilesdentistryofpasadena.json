@@ -1,0 +1,639 @@
+{
+  "template": "health",
+  "preview": true,
+  "kind": "dental",
+  "talk": "our front desk",
+  "name": "Sierra Smiles Dentistry of Pasadena",
+  "shortName": "Sierra Smiles",
+  "tagline": "Family, cosmetic and implant dentistry in Pasadena, TX",
+  "phone": "(713) 903-7018",
+  "phones": [
+    {
+      "label": "Office",
+      "number": "(713) 943-2094"
+    }
+  ],
+  "email": "business@sierrasmiles4u.com",
+  "address": "4221 Vista Rd",
+  "town": "Pasadena",
+  "state": "TX",
+  "zip": "77504",
+  "rating": 4.9,
+  "reviewCount": 723,
+  "newPatients": true,
+  "languages": [
+    "English",
+    "Spanish"
+  ],
+  "hours": [
+    [
+      "Monday",
+      "8:00 AM – 4:00 PM"
+    ],
+    [
+      "Tuesday",
+      "8:00 AM – 5:00 PM"
+    ],
+    [
+      "Wednesday",
+      "8:00 AM – 5:00 PM"
+    ],
+    [
+      "Thursday",
+      "8:00 AM – 5:00 PM"
+    ],
+    [
+      "Friday",
+      "By appointment"
+    ],
+    [
+      "Saturday",
+      "Closed"
+    ],
+    [
+      "Sunday",
+      "Closed"
+    ]
+  ],
+  "cta": {
+    "label": "Request an Appointment",
+    "text": "Book online or call the office, and our front desk will check your insurance coverage before you come in."
+  },
+  "brand": {
+    "primary": "#89565a",
+    "primaryDeep": "#603c3f",
+    "accent": "#996065",
+    "ink": "#1f1f25",
+    "surface": "#f8f5f5",
+    "muted": "#5b6470",
+    "line": "#e0e0e0",
+    "cream": "#fbf7f1",
+    "heading": "'Lato', system-ui, sans-serif",
+    "body": "'Lato', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap",
+    "logo": "/brands/sierrasmilesdentistryofpasadena/logo.webp",
+    "logoMono": "/brands/sierrasmilesdentistryofpasadena/logo-mono.webp",
+    "logoWidth": 146,
+    "logoHeight": 58,
+    "logoRatio": 2.525,
+    "logoGround": "#ffffff",
+    "logoReads": [
+      0.21,
+      0.12,
+      0.0,
+      0.0,
+      0.294,
+      0.406,
+      0.52,
+      0.53,
+      0.76,
+      0.884,
+      1.0
+    ]
+  },
+  "heroStyle": "split",
+  "tone": "classic",
+  "hero": {
+    "eyebrow": "Dentist in Pasadena, TX",
+    "title": "Keeping families smiling for over 45 years",
+    "lead": "A family dental practice in more ways than one. Dr. Linda Sierra works side by side with her sons every day, caring for adults and children under one roof on Vista Road.",
+    "image": "/brands/sierrasmilesdentistryofpasadena/hero",
+    "imageAlt": "Dr. Christopher Sierra with the Sierra Smiles team outside the office",
+    "points": [
+      "Emergency and new patients welcome",
+      "In-house savings plan",
+      "English and Español"
+    ]
+  },
+  "highlights": [
+    {
+      "title": "Over 45 years",
+      "text": "Sierra Smiles opened over 45 years ago, and the same family still leads it.",
+      "icon": "calendar"
+    },
+    {
+      "title": "Emergencies welcome",
+      "text": "Call right away. We always strive to see emergency patients the same day they call.",
+      "icon": "emergency"
+    },
+    {
+      "title": "English and Español",
+      "text": "We welcome patients in English and Spanish.",
+      "icon": "language"
+    },
+    {
+      "title": "No unnecessary treatments",
+      "text": "We explain your options thoroughly and will never push treatment you do not need.",
+      "icon": "shield"
+    }
+  ],
+  "overview": {
+    "title": "Comprehensive dentistry for the whole family",
+    "text": "There is no longer a need for a general dentist for the parents and a pediatric dentist for the kids. Preventive, cosmetic and restorative care all happen under one roof."
+  },
+  "services": [
+    {
+      "slug": "dental-cleanings",
+      "title": "Dental Cleanings",
+      "summary": "Cleanings and exams every six months",
+      "lead": "We recommend that patients visit our office for routine dental cleanings and exams every six months. With frequent checkups we can remove bacteria and plaque from hard-to-reach parts of your mouth and look for issues that might need our attention.",
+      "covers": [
+        {
+          "title": "Oral cancer screening",
+          "text": "We perform an oral cancer screening with every exam, using advanced screening technology to detect problems early."
+        },
+        {
+          "title": "Digital x-rays",
+          "text": "Digital radiography uses an estimated 40-90% less radiation than conventional film x-rays."
+        },
+        {
+          "title": "DIAGNOdent cavity detection",
+          "text": "A small portable laser finds cavities on the chewing surfaces of back teeth that older methods could miss."
+        }
+      ]
+    },
+    {
+      "slug": "dental-emergency",
+      "title": "Dental Emergency",
+      "summary": "Same-day care when you can",
+      "lead": "Are you in the middle of a dental emergency? Give us a call right away. We always strive to see patients the same day they call, especially if their emergency is very serious, and we can offer tips for managing it until we see you.",
+      "covers": [
+        {
+          "title": "Common emergencies",
+          "text": "A knocked out tooth, a cracked or fractured tooth, a broken temporary, a severe toothache or damaged dentures."
+        },
+        {
+          "title": "Saving a knocked out tooth",
+          "text": "Touch only the crown, rinse it in clear water and try to place it back in the socket. If you cannot, bring it in a container of milk or mild saline solution."
+        },
+        {
+          "title": "When to go to the ER first",
+          "text": "A possibly broken jaw, or a cut on your tongue or lip that will not stop bleeding, should be seen at an emergency room first. We will happily address the dental side afterward."
+        }
+      ]
+    },
+    {
+      "slug": "extractions",
+      "title": "Extractions",
+      "summary": "When a tooth needs to come out",
+      "lead": "The loss of a single tooth can have a major impact on your oral health. We use every measure to prevent it, but a tooth may need to come out for severe decay, advanced gum disease, infection, orthodontic correction, malpositioned, fractured or impacted teeth.",
+      "covers": [
+        {
+          "title": "Before the extraction",
+          "text": "X-rays show us the shape and position of the tooth and surrounding bone. Depending on the difficulty, we may refer you to an oral surgeon."
+        },
+        {
+          "title": "Afterward",
+          "text": "Painkillers and ice packs for 15 minutes at a time help. Discomfort should lessen within three days to two weeks. Call us right away for prolonged pain, swelling, bleeding or fever."
+        }
+      ]
+    },
+    {
+      "slug": "wisdom-teeth",
+      "title": "Wisdom Teeth",
+      "summary": "Removal of impacted wisdom teeth",
+      "lead": "Wisdom teeth are third molars that usually come in between ages 15 and 24, and they frequently become impacted or infected. Your dentist in Pasadena performs wisdom tooth extraction here at Sierra Smiles, and we offer sedation dentistry for added comfort.",
+      "covers": [
+        {
+          "title": "Warning signs",
+          "text": "Pain or swelling in the back of the jaw, visibly erupted wisdom teeth, a foul odor from the back of the mouth, or crowding of surrounding teeth."
+        },
+        {
+          "title": "For young patients",
+          "text": "A dentist may recommend checking for wisdom teeth with an x-ray around age 13 or 14."
+        },
+        {
+          "title": "Recovery",
+          "text": "Eat soft foods, do not rinse or drink through a straw, and expect recovery to take a few days to a week."
+        }
+      ]
+    },
+    {
+      "slug": "sedation-dentistry",
+      "title": "Sedation Dentistry",
+      "summary": "Nitrous oxide and oral sedation",
+      "lead": "Dental anxiety keeps many patients from seeking essential care. With sedation dentistry, overcoming that anxiety and getting the help you need is possible.",
+      "covers": [
+        {
+          "title": "Nitrous oxide",
+          "text": "Breathed in through a mask, it works quickly to create feelings of relaxation and wears off quickly so you can return to your day."
+        },
+        {
+          "title": "Oral sedation",
+          "text": "A prescription taken before your procedure, sometimes with nitrous oxide. You will need a friend or family member to drive you home."
+        }
+      ]
+    },
+    {
+      "slug": "sleep-apnea",
+      "title": "Sleep Apnea",
+      "summary": "Custom oral appliances",
+      "lead": "Patients with sleep apnea stop breathing during the night, often for at least 10 seconds, and it is usually accompanied by snoring. A custom-made oral appliance repositions your tongue and lower jaw while you sleep so the path to your lungs stays open."
+    },
+    {
+      "slug": "mouth-guards",
+      "title": "Mouth Guards",
+      "summary": "Custom sportsguards",
+      "lead": "Because up to 40 percent of sports injuries involve the face, athletes of all stripes should wear a sportsguard. They protect the teeth and tongue and have been shown to reduce the severity of concussions. Talk to us about the benefits of a custom-made appliance."
+    },
+    {
+      "slug": "night-guards",
+      "title": "Night Guards",
+      "summary": "For teeth grinding",
+      "lead": "Unconscious teeth grinding, known as bruxism, can have negative consequences for your oral health if it is not treated. A custom-made nightguard eases your symptoms and prevents more serious damage to your smile."
+    },
+    {
+      "slug": "tmj-treatment",
+      "title": "TMJ Treatment",
+      "summary": "Jaw pain, clicking and headaches",
+      "lead": "TMJ problems may be caused by trauma, misalignment of the teeth or excess muscle tension. There is no one solution that is right for every case, and treatment can include replacing missing teeth, moving teeth, adjusting the bite, filling gaps, or a mouthpiece to prevent clenching or grinding.",
+      "covers": [
+        {
+          "title": "Common symptoms",
+          "text": "Headaches, earaches, soreness opening and closing the mouth, clicking or popping of the jaw, pain in the jaw muscles and soreness that can extend to the face."
+        }
+      ]
+    },
+    {
+      "slug": "gum-treatments",
+      "title": "Periodontal (Gum) Treatments",
+      "summary": "Laser gum therapy",
+      "lead": "Bleeding gums, chronic bad breath and eventual tooth loss are all associated with gum disease, which has been linked to other health issues. Using laser dentistry, we can heal infection without scalpels, sutures or stitches, which speeds healing and reduces discomfort.",
+      "covers": [
+        {
+          "title": "Risk factors",
+          "text": "Poor dental hygiene, tobacco use, hormonal changes, older age, medications that cause dry mouth and conditions that weaken the immune system."
+        },
+        {
+          "title": "Laser dentistry",
+          "text": "Soft tissue lasers remove excess gum tissue and destroy bacteria in gum pockets, and eliminate the need for most stitches."
+        }
+      ]
+    },
+    {
+      "slug": "sealants",
+      "title": "Sealants",
+      "summary": "Protection for narrow grooves",
+      "lead": "Some teeth have fine grooves or pits that collect plaque because they are too narrow for even one bristle. To apply sealants, a plastic material is brushed onto the tooth, filling these grooves and preventing cavity-causing buildup."
+    },
+    {
+      "slug": "teeth-whitening",
+      "title": "Teeth Whitening",
+      "summary": "Zoom! whitening in the office",
+      "lead": "Zoom! teeth whitening is performed entirely in our office. We protect your soft tissue, apply the whitening gel and activate it with the low-heat Zoom! light, checking every twenty minutes. Most patients see results ten shades brighter in about an hour.",
+      "covers": [
+        {
+          "title": "Safety",
+          "text": "Performed under the observation of a dentist, rather than over-the-counter products that can damage teeth or soft tissue."
+        },
+        {
+          "title": "Comfort",
+          "text": "We can provide fluoride therapies and other treatments to reduce the sensitivity often felt after whitening."
+        }
+      ]
+    },
+    {
+      "slug": "bonding",
+      "title": "Bonding",
+      "summary": "Repair chips and discoloration",
+      "lead": "Bonding is a conservative way to repair slightly chipped, discolored or crooked teeth. A tooth-colored filling bonds with your tooth to match its natural appearance. It is less expensive than other cosmetic treatments and can usually be completed in one visit, and if it chips we can generally repair it in one visit."
+    },
+    {
+      "slug": "veneers",
+      "title": "Veneers",
+      "summary": "Porcelain veneers",
+      "lead": "Porcelain veneers are a minimally invasive way to get whiter, straighter-looking teeth. They cover chips, cracks, discoloration and misshapen teeth, and dental porcelain stays the same shade of white for years.",
+      "covers": [
+        {
+          "title": "The procedure",
+          "text": "Two to three visits. We plan the look with you, prepare the teeth and place temporaries, then bond the permanent veneers once the lab has made them."
+        },
+        {
+          "title": "Caring for them",
+          "text": "Brush twice a day, floss daily and keep your checkups. If you play contact sports or grind your teeth, wear a custom mouthguard."
+        }
+      ]
+    },
+    {
+      "slug": "invisalign",
+      "title": "Invisalign",
+      "summary": "Clear aligners",
+      "lead": "Invisalign aligners are made of clear plastic and customized to fit your teeth as they shift, so they are discreet and leave your gums, cheeks and tongue sore-free. We use the iTero 3D scanner to create a 3D image of your teeth in minutes and tell you whether you are a good candidate.",
+      "image": "/brands/sierrasmilesdentistryofpasadena/invisalign",
+      "imageAlt": "A clear aligner being placed over the teeth"
+    },
+    {
+      "slug": "six-month-smiles",
+      "title": "Six Month Smiles",
+      "summary": "Short-term clear braces",
+      "lead": "Six Month Smiles is a short-term orthodontic system that uses clear braces and tooth-colored wires to align the front teeth you show when you smile. It is for adults and teens over 15 with crowded, crooked or spaced teeth, no major bite issues and good dental health.",
+      "covers": [
+        {
+          "title": "Fewer visits",
+          "text": "Depending on your case, you may need only 3-7 adjustment appointments."
+        },
+        {
+          "title": "Eligibility",
+          "text": "You can qualify if you are 15 or older with no gum disease or cavities. We address any existing concerns first."
+        }
+      ]
+    },
+    {
+      "slug": "crowns",
+      "title": "Crowns",
+      "summary": "When a filling is not enough",
+      "lead": "We take a conservative approach and treat damaged teeth with the least dental work possible. When a simple filling is not enough, a crown made of porcelain, ceramic, gold or zirconia covers the tooth to restore its strength and appearance.",
+      "covers": [
+        {
+          "title": "Who needs one",
+          "text": "Large cavities, chips or breaks, teeth with extensive dental work, and a single dental implant."
+        },
+        {
+          "title": "Longevity",
+          "text": "With good oral hygiene and regular checkups, a crown can last 10-20 years."
+        }
+      ]
+    },
+    {
+      "slug": "cerec-same-day-crowns",
+      "title": "CEREC Same-Day Crowns",
+      "summary": "Crowns made in one visit",
+      "lead": "CEREC restores damaged teeth with custom ceramic crowns in a single visit, with no need for multiple appointments over several weeks. An intraoral camera photographs the tooth, CAD software turns it into a 3D model, and a milling machine makes the restoration, which is then bonded to your tooth. CEREC crowns are metal-free."
+    },
+    {
+      "slug": "bridges",
+      "title": "Bridges",
+      "summary": "Replace a missing tooth",
+      "lead": "A crown and bridge combines a replacement tooth with abutment crowns on the healthy teeth on each side of the gap. In most cases it is completed in as few as two visits, with temporary crowns protecting your teeth while the lab crafts your bridge. We also offer partial dentures and implant-supported options."
+    },
+    {
+      "slug": "fillings",
+      "title": "Fillings",
+      "summary": "Restore a decayed tooth",
+      "lead": "A filling restores a decayed tooth to its normal shape and function. We remove the decayed material, clean the area and fill the cavity, which helps prevent further decay. Tooth-colored bonded fillings are available for front and back teeth."
+    },
+    {
+      "slug": "dentures",
+      "title": "Dentures",
+      "summary": "Complete and partial dentures",
+      "lead": "A denture is a removable replacement for missing teeth and surrounding tissues. Complete dentures replace all teeth, and partial dentures are used when some natural teeth remain. Dentures are made to resemble your natural teeth."
+    },
+    {
+      "slug": "partial-dentures",
+      "title": "Partial Dentures",
+      "summary": "When some teeth remain",
+      "lead": "A removable partial denture is used when one or more natural teeth still remain in the upper or lower jaw. Replacement teeth are attached to a gum-colored base to restore function, and a more permanent cemented option is possible."
+    },
+    {
+      "slug": "dental-implants",
+      "title": "Dental Implants",
+      "summary": "Placement and restoration",
+      "lead": "A dental implant replaces both the root and the visible crown of a missing tooth. A post is placed in the jaw, and once the bone and tissue have healed, the restoration is completed with a crown that looks, acts and feels like a natural tooth. We plan every implant with 3D cone beam imaging of your jawbone.",
+      "covers": [
+        {
+          "title": "Free consultation",
+          "text": "Schedule a free implant consultation with free 3D x-rays from our cone beam CT scanner."
+        },
+        {
+          "title": "Benefits",
+          "text": "They look and feel like your own teeth, improve eating and speaking, minimize bone loss and spare the healthy teeth beside them."
+        }
+      ],
+      "image": "/brands/sierrasmilesdentistryofpasadena/dental-implants",
+      "imageAlt": "A dental implant model showing the post and crown"
+    },
+    {
+      "slug": "implant-supported-dentures",
+      "title": "Implant Supported Dentures",
+      "summary": "Dentures that snap into place",
+      "lead": "For patients missing most of their teeth, implant-supported dentures are secured on implants in the jaw. They snap into place but can be removed for cleaning, need no adhesives or powders, and greatly improve the ability to chew. They also help preserve bone and maintain facial structure."
+    },
+    {
+      "slug": "root-canals",
+      "title": "Root Canals",
+      "summary": "Save an infected tooth",
+      "lead": "Root canal therapy is often the last resort for saving a tooth before extraction. We clean out the inside of a decayed, infected or damaged tooth and restore it with a tooth-colored filling or crown, using local anesthesia and sedation options for your comfort.",
+      "covers": [
+        {
+          "title": "Recovery",
+          "text": "Patients who choose sedation rest in our recovery room afterward. Use ice in 10-minute intervals for the first 36 hours and stick to soft foods until it feels right."
+        }
+      ]
+    }
+  ],
+  "about": {
+    "title": "45 years of smiles and counting",
+    "text": [
+      "Sierra Smiles Dentistry of Pasadena opened over 45 years ago with a commitment to the most high-quality, personalized dental experience for every patient, and that is a legacy we are proud to continue. Dr. Linda Sierra works side by side with her sons every day, caring for adults and children in the Pasadena area.",
+      "We are not an insurance-controlled corporate office that treats patients like a number. We explain your options thoroughly and with integrity, answer every question clearly, and never push unnecessary treatment.",
+      "We keep the practice up to date with digital x-rays, intraoral scanners, 3D imaging, lasers and same-day milling for a safer, more accurate and more comfortable visit."
+    ],
+    "values": [
+      {
+        "title": "What you'll love about it here",
+        "text": "Patients tell us how much they love our friendly team and gentle care. We take the time to listen and get to know you, from the front desk to the treatment chair."
+      },
+      {
+        "title": "We connect on a personal level",
+        "text": "Getting to know you lets us understand your needs and customize your care."
+      },
+      {
+        "title": "We treat you like family",
+        "text": "Our kind and friendly team stays attentive to your needs from the front desk to the treatment chair."
+      },
+      {
+        "title": "We put dental fears to rest",
+        "text": "Friendly service, calm demeanors, thorough education and various sedation options help anxious patients feel at ease."
+      },
+      {
+        "title": "We never cut corners",
+        "text": "Every member of our team is expected to meet a high standard of care for you and your family."
+      }
+    ],
+    "image": "/brands/sierrasmilesdentistryofpasadena/office",
+    "imageAlt": "The Sierra Smiles Dentistry office on Vista Road in Pasadena"
+  },
+  "owner": {
+    "name": "Dr. Linda Sierra",
+    "role": "Dentist, DDS",
+    "text": "Dr. Linda and her team have provided Pasadena families dental care for over 45 years. A native of Corpus Christi, she earned her AA from Del Mar Junior College, a BA in Biology from The University of Texas at Austin, and her Doctor of Dental Surgery from The University of Texas School of Dentistry at Houston. She completes hours of continuing education each year, is certified in oral conscious and nitrous oxide sedation, Invisalign and CEREC, and has trained in dental implant placement and restorations. Two of her four sons, James and Christopher, are dentists."
+  },
+  "team": [
+    {
+      "name": "Dr. Linda Sierra",
+      "role": "Dentist, DDS",
+      "bio": "Dr. Linda and her team have provided Pasadena families dental care for over 45 years. A native of Corpus Christi, she earned her AA from Del Mar Junior College, a BA in Biology from The University of Texas at Austin, and her Doctor of Dental Surgery from The University of Texas School of Dentistry at Houston. She completes hours of continuing education each year, is certified in oral conscious and nitrous oxide sedation, Invisalign and CEREC, and has trained in dental implant placement and restorations. Two of her four sons, James and Christopher, are dentists."
+    },
+    {
+      "name": "Dr. Christopher Sierra",
+      "role": "Dentist, DDS",
+      "bio": "Dr. Chris takes a gentle approach, easing concerns through patient education and listening to understand your needs. A graduate of St. Mary's University in San Antonio, he earned his Doctor of Dental Surgery from The University of Texas School of Dentistry in Houston. He holds oral conscious sedation, Invisalign and CEREC certifications and completed a year-long implant certification course with hands-on training in complex surgical procedures. He was born in Pasadena, grew up in the Clear Lake area, and once served on a mission to Guatemala providing dental care for local children."
+    }
+  ],
+  "credentials": [
+    {
+      "label": "Doctor of Dental Surgery",
+      "detail": "Both doctors, The University of Texas School of Dentistry at Houston"
+    },
+    {
+      "label": "Oral conscious sedation, Invisalign and CEREC certified",
+      "detail": "Dr. Chris and Dr. Linda; Dr. Linda also in nitrous oxide sedation"
+    },
+    {
+      "label": "Implant training",
+      "detail": "Dr. Chris: year-long implant certification course. Dr. Linda: implant placement and restorations"
+    },
+    {
+      "label": "American Dental Association and Texas Dental Association",
+      "detail": "Both doctors"
+    },
+    {
+      "label": "Academy of General Dentistry",
+      "detail": "Both doctors"
+    },
+    {
+      "label": "Greater Houston Dental Society",
+      "detail": "Dr. Linda sits on the board of directors and is liaison for the judicial and peer review committees; Dr. Chris is a member"
+    },
+    {
+      "label": "American Association of Implant Dentists and International Academy of Dentistry",
+      "detail": "Dr. Chris"
+    },
+    {
+      "label": "International College of Dentistry and Spears Study Club",
+      "detail": "Dr. Linda"
+    }
+  ],
+  "affiliations": {
+    "title": "Insurance we accept",
+    "items": [
+      "Aetna (in-network)",
+      "Cigna (in-network)",
+      "Delta Dental (in-network)",
+      "Careington",
+      "United Healthcare"
+    ]
+  },
+  "facts": [
+    {
+      "heading": "Insurance",
+      "text": "We are in-network with Cigna, Aetna and Delta and many PPO plans, and we will process and file claims for any insurance provider, submitted electronically on your behalf. We'll check your remaining coverage before you book. Most dental plans reset on January 1, so benefits left unused by December 31 disappear."
+    },
+    {
+      "heading": "In-house savings plan",
+      "text": "No insurance? No problem. One annual membership fee of $99 for individuals or $179 for families gives 50% off all preventive services (exams, radiographs, emergency visits, routine cleanings, periodontal therapy, fluoride varnish and oral cancer screenings), 20% off all dental procedures including cosmetic, and no deductibles, waiting periods or maximums. Call 713-943-2094 to learn more."
+    },
+    {
+      "heading": "Payment and financing",
+      "text": "We accept any major credit card, cash or local checks. Extended payment plans with low or no interest are available through CareCredit and Lending Club, and Sunbit lets you smile now and pay over 6, 12, 18 or 24 monthly payments, with true 0% APR for those who qualify and no hard credit check. Prequalify at apply.sunbit.com/SierraSmiles."
+    },
+    {
+      "heading": "Book online",
+      "text": "Book an appointment online at schedule.jarvisanalytics.com/frame/sierra-smiles-4-u, or call 713-943-2094."
+    },
+    {
+      "heading": "New patients",
+      "text": "Emergency and new patients are welcome. Adult and child new patient forms are on our website: fill them out and bring them to your first appointment. Ask the front desk to set up automatic appointment reminders by email or text."
+    },
+    {
+      "heading": "Technology",
+      "items": [
+        "CEREC same-day crowns",
+        "ConeBeam CT 3D imaging",
+        "DIAGNOdent laser cavity detection",
+        "Digital x-rays",
+        "Panoramic x-rays",
+        "Intraoral camera",
+        "iTero 3D scanner",
+        "Laser dentistry",
+        "Oral cancer screening with every exam",
+        "Paperless charting",
+        "Patient education software",
+        "Telescopic loupes",
+        "Auto appointment reminders",
+        "Electronic insurance claims"
+      ]
+    },
+    {
+      "heading": "Follow us",
+      "items": [
+        "Facebook: https://www.facebook.com/SierraSmilesDentistryofPasadena",
+        "Instagram: https://www.instagram.com/sierra_smiles_",
+        "Yelp: https://www.yelp.com/biz/sierra-smiles-family-cosmetic-and-implant-dentistry-pasadena-4"
+      ]
+    },
+    {
+      "heading": "The practice",
+      "text": "Sierra Smiles Dentistry of Pasadena is Sierra Dental Group PLLC, at 4221 Vista Road, Pasadena, TX 77504. Office tour photos are on our website."
+    },
+    {
+      "heading": "Remarkable smile transformations",
+      "text": "Our smile gallery on our website shows before and after photos of implant, Invisalign, restorative and Six Month Smiles cases."
+    },
+    {
+      "heading": "More from our patients",
+      "items": [
+        "\"Dr. Sierra and his staff went out of their way to make sure I was comfortable and and fully informed what was happening step by step at my recent visit. I felt like they truly cared about me as a patient.\" Tina W.",
+        "\"Mom went after being in pain for a while after getting a procedure done at another clinic. Please note that my parents are seniors and have very sensitive teeth. She said they went above and beyond with their customer service.\" Karla H."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I find out what dental insurance benefits I have?",
+      "a": "Start by reviewing your policy documents or contacting your insurance provider. Our team can also help verify your benefits and explain what is covered."
+    },
+    {
+      "q": "What's the difference between in-network and out-of-network providers?",
+      "a": "In-network providers have agreements with your insurance company to offer reduced rates, which lowers your out-of-pocket costs. Out-of-network providers do not, which can mean higher costs and less coverage."
+    },
+    {
+      "q": "Is dental insurance different from medical insurance?",
+      "a": "Yes. Dental plans focus on preventive and restorative care for oral health, while medical insurance covers a broader range of services such as hospital visits and surgeries."
+    },
+    {
+      "q": "How does dental insurance work?",
+      "a": "You pay a monthly premium, and the insurance covers a percentage of the cost of preventive, restorative and sometimes orthodontic treatment, based on your plan's benefits."
+    },
+    {
+      "q": "What services are typically covered?",
+      "a": "Generally preventive services like cleanings and exams, restorative treatments such as fillings and crowns, and sometimes orthodontics. Coverage varies, so review your plan or ask us."
+    },
+    {
+      "q": "What is PPO dental insurance?",
+      "a": "A Preferred Provider Organization plan lets you choose your dentist. It gives partial coverage out of network and greater benefits with in-network dentists who have agreed to reduced fees."
+    },
+    {
+      "q": "How many cleanings and exams are covered each year?",
+      "a": "Most plans cover two cleanings and two exams per year as preventive care. Check your plan for the details."
+    },
+    {
+      "q": "Are dental implants covered by insurance?",
+      "a": "It varies by plan. Some cover part of the cost and others do not. Review your plan or contact us to find out."
+    },
+    {
+      "q": "Does insurance cover Invisalign?",
+      "a": "Many plans offer partial coverage for orthodontic treatment, including Invisalign, but it varies widely. Check your policy or ask our team."
+    }
+  ],
+  "serviceArea": [
+    "Pasadena"
+  ],
+  "reviews": [
+    {
+      "author": "Juan M.",
+      "source": "their site",
+      "text": "I had a great experience at Sierra Smiles. My hygienist Denisse was the best! She was very polite and made me feel comfortable throughout the appointment. She has very light and delicate hand. Definitely one of the best dental cleanings I've ever had! The front desk staff were very welcoming and helpful from the moment I walked in. And Dr. Chris was very professional and informative. Highly recommend this office to everyone."
+    },
+    {
+      "author": "Desiderio T.",
+      "source": "their site",
+      "text": "Such a lovely experience! My husband and I came in together and they were so flexible and accommodating to our schedules. Both Priscilla and Lindsay were so sweet and gentle throughout out cleaning. Dr.Christopher was very down to earth and such a nice guy. They explained our treatment plan thoroughly and answered every question. Highly recommend this office."
+    },
+    {
+      "author": "Gustavo G.",
+      "source": "their site",
+      "text": "My whole family has been going to Sierra Dental for years. They are absolutely the best! Everyone ( receptionists , hygienists, and Doctor )offer exceptional service. One of my children has extreme anxiety for dental procedures , and Sierra Dental has been able to service him in a manner he feels calm . I recommend it to everyone looking for a great dental office."
+    }
+  ]
+}
