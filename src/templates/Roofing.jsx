@@ -742,21 +742,24 @@ function HomeHero({ b, tel, rating }) {
           aria-hidden="true"
         />
         <div className={`${wrap} grid items-center gap-10 pb-[calc(clamp(28px,5vw,88px)+3.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-16 lg:pt-20`}>
-          {/* The photo keeps its own shape, no taller than the screen allows; on a phone it runs edge to edge above the words. */}
-          <div className="relative -mx-gutter min-w-0 lg:order-last lg:mx-0">
-            <Img
-              className="block h-auto max-h-[min(70svh,580px)] w-full object-cover lg:[clip-path:polygon(0_0,100%_0,100%_100%,9%_100%,0_88%)]"
-              src={b.hero.image}
-              alt={b.hero.imageAlt}
-              sizes="(min-width: 1024px) 46vw, 100vw"
-              eager
-            />
-            <span className="absolute -bottom-2 right-0 hidden h-2 w-2/5 bg-accent lg:block" aria-hidden="true" />
-            {rating && (
-              <div className="absolute bottom-0 left-[clamp(16px,4vw,64px)] translate-y-1/2 border-l-4 border-accent bg-ink px-5 py-4 lg:-left-8 lg:bottom-10 lg:translate-y-0">
-                <RatingBadge b={b} size={15} styles={{ box: 'gap-3.5', value: 'font-heading text-[40px] font-bold', count: 'text-[14px] text-white/75' }} />
-              </div>
-            )}
+          {/* On a phone the photo keeps its own shape, no taller than the screen allows, edge to edge above the words. From lg
+              up it fills the height of the words beside it, no taller than 1.1x its width so it keeps at least half of itself. */}
+          <div className="-mx-gutter min-w-0 lg:order-last lg:mx-0 lg:flex lg:items-center lg:self-stretch lg:[container-type:inline-size]">
+            <div className="relative w-full lg:h-full lg:max-h-[110cqw]">
+              <Img
+                className="block h-auto max-h-[min(70svh,580px)] w-full object-cover lg:h-full lg:max-h-none lg:[clip-path:polygon(0_0,100%_0,100%_100%,9%_100%,0_88%)]"
+                src={b.hero.image}
+                alt={b.hero.imageAlt}
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                eager
+              />
+              <span className="absolute -bottom-2 right-0 hidden h-2 w-2/5 bg-accent lg:block" aria-hidden="true" />
+              {rating && (
+                <div className="absolute bottom-0 left-[clamp(16px,4vw,64px)] translate-y-1/2 border-l-4 border-accent bg-ink px-5 py-4 lg:-left-8 lg:bottom-10 lg:translate-y-0">
+                  <RatingBadge b={b} size={15} styles={{ box: 'gap-3.5', value: 'font-heading text-[40px] font-bold', count: 'text-[14px] text-white/75' }} />
+                </div>
+              )}
+            </div>
           </div>
           <div className={`min-w-0 ${rating ? 'pt-8 lg:pt-0' : ''}`}>
             <HeroWords
@@ -948,8 +951,9 @@ function ServiceCard({ s, tagged = true, photo = true, className = '' }) {
       <a href={`/services/${s.slug}`} className="group flex h-full flex-col bg-surface text-ink no-underline">
         {image ? (
           <div className="relative overflow-hidden">
+            {/* The frame trims a photo from the bottom, never the top, so a roofer's head stays in it. */}
             <Img
-              className="aspect-[16/10] w-full object-cover transition duration-500 [clip-path:polygon(0_0,100%_0,100%_86%,0_100%)] group-hover:scale-[1.03]"
+              className="aspect-[16/10] w-full object-cover object-top transition duration-500 [clip-path:polygon(0_0,100%_0,100%_86%,0_100%)] group-hover:scale-[1.03]"
               src={s.image}
               alt={s.imageAlt || ''}
               sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
@@ -1702,7 +1706,7 @@ function ServicesIndex({ b, tel, stormHref }) {
                     >
                       {photos && (
                         <Img
-                          className="aspect-[16/10] w-full object-cover [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]"
+                          className="aspect-[16/10] w-full object-cover object-top [clip-path:polygon(0_0,100%_0,90%_100%,0_100%)]"
                           src={s.image}
                           alt=""
                           sizes="(min-width: 640px) 180px, 100vw"

@@ -949,21 +949,31 @@ function processOf(b) {
   return steps.length ? { title: 'How it works', steps } : null;
 }
 
-function Process({ b }) {
+function Process({ b, ctaLabel }) {
   const process = processOf(b);
   const steps = list(process?.steps).slice(0, 5);
   if (steps.length < 2) return null;
-  // A line short enough to set as display type is the heading; a longer one is a paragraph, so it reads under the title.
-  const line = process.text || '';
-  const short = line.length <= 100;
+  // The title is the heading. Its line is what the office asks the reader to do, and the form it speaks of is on the
+  // contact page, so the line stands beside the heading with the way there; a short line with no title is the heading itself.
+  const said = process.text || '';
+  const title = process.title || (said.length <= 100 && said) || `How ${b.shortName} works`;
+  const text = said === title ? '' : said;
   return (
     <section className={`${pad} bg-surface`}>
       <div className={wrap}>
-        <div className="mb-12 max-w-3xl lg:mb-14">
-          {/* Without a line of its own, the title is the heading, so the section never stands on a label alone. */}
-          <Eyebrow>{(line && short && process.title) || 'How we work'}</Eyebrow>
-          <h2 className={h2}>{(short && line) || process.title || `How ${b.shortName} works`}</h2>
-          {line && !short && <p className={`mt-5 ${lead}`}>{line}</p>}
+        <div className={`mb-12 lg:mb-14 ${text ? 'grid items-end gap-x-16 gap-y-6 lg:grid-cols-2' : 'max-w-3xl'}`}>
+          <div>
+            <Eyebrow>How we work</Eyebrow>
+            <h2 className={h2}>{title}</h2>
+          </div>
+          {text && (
+            <div>
+              <p className={lead}>{text}</p>
+              <a href="/contact" className={`${line} mt-6`}>
+                {ctaLabel} <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+          )}
         </div>
         {/* On desktop the steps share the row's tracks, so a title that wraps lowers every step's text, not its own alone. */}
         <ol className={`grid gap-0 lg:gap-x-8 ${STEPS[steps.length]}`}>
@@ -1365,7 +1375,7 @@ function HomePage(props) {
       <Affiliations b={b} k={k} />
       <Services b={b} groups={groups} />
       {!ownerInHero && <OwnerBand b={b} k={k} ctaLabel={props.ctaLabel} className={processOf(b) ? 'pt-0' : 'pt-0 pb-[clamp(4rem,8vw,6.5rem)]'} />}
-      <Process b={b} />
+      <Process b={b} ctaLabel={props.ctaLabel} />
       <AboutTeaser b={b} hasTeam={hasTeam} />
       {/* The about band without a photo is the surface the reviews card is drawn in, so the card is set below it. */}
       <Reviews b={b} className={b.about.image ? '' : 'pt-[clamp(4rem,8vw,6.5rem)]'} />
@@ -1380,7 +1390,7 @@ function ServicesPage(props) {
     <>
       <PageHero trail={[['/', 'Home'], [null, 'Services']]} eyebrow={<Eyebrow>Services</Eyebrow>} title={b.overview?.title || 'Services'} text={b.overview?.text} />
       <Services b={b} groups={groups} heading={false} />
-      <Process b={b} />
+      <Process b={b} ctaLabel={props.ctaLabel} />
       <div className="pt-[clamp(4rem,8vw,6.5rem)]">
         <Cta {...props} />
       </div>
@@ -1624,7 +1634,7 @@ function AboutPage(props) {
         </div>
       </section>
       <OwnerBand b={b} k={k} ctaLabel={props.ctaLabel} className="pt-0" />
-      <Process b={b} />
+      <Process b={b} ctaLabel={props.ctaLabel} />
       <Affiliations b={b} k={k} className="border-t-0" />
       <div className="pt-[clamp(4rem,8vw,6.5rem)]">
         <Reviews b={b} max={6} />
