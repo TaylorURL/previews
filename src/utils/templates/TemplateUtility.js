@@ -8,10 +8,10 @@
  * with the home page as ''.
  */
 
-const modules = import.meta.glob('./templates/*.jsx', { eager: true });
+const modules = import.meta.glob('../../templates/*.jsx', { eager: true });
 
 export const TEMPLATES = Object.fromEntries(
-  Object.entries(modules).map(([file, module]) => [file.slice(12, -4).toLowerCase(), module]),
+  Object.entries(modules).map(([file, module]) => [file.split('/').pop().slice(0, -4).toLowerCase(), module]),
 );
 
 /** Every path a business's site has, the home page first. */
