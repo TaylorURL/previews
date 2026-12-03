@@ -1,19 +1,11 @@
-/**
- * What the industrial template reads off a brand file beyond the fields it
- * draws as they are: the colors it derives for its dark grounds, the facts it
- * lifts into sections of their own, and the short specifications the hero
- * carries. Nothing here writes a word the business did not: a fact lifted out
- * of `facts` is drawn in its section instead of the facts block, never twice
- * and never reworded.
- */
+/** What the industrial template reads off a brand file beyond its plain fields. Never rewords:
+ * a fact lifted out of `facts` is drawn in its own section instead, never twice. */
 import { luminance } from '../colors/ColorUtility.js';
 import { extraPhonesOf, phonesOf } from '../brands/BrandFactUtility.js';
 import { hexOr, mixHex } from '../colors/ColorUtility.js';
 
 export const list = (v) => (Array.isArray(v) ? v : []);
 const text = (v) => String(v ?? '').trim();
-
-/* ------------------------------------------------------------------ colors */
 
 /** WCAG contrast between two #rrggbb colors. */
 export function contrast(a, b) {
@@ -32,15 +24,8 @@ export function inkOn(hex, ink = '#11161c') {
   return contrast(hex, '#ffffff') >= contrast(hex, ink) ? '#ffffff' : ink;
 }
 
-/**
- * The template's palette from the brand's own colors. `steel` is the dark
- * ground of the hero, the bands and the footer: the brand's deep color taken
- * most of the way to a blue-black, so a pale or bright brand still gets a
- * ground white type reads on. `hi` is the mark drawn on it (rules, numbers,
- * the quote button): the accent when it stands out from the steel, else the
- * primary, else whichever of them is lifted toward white until it does. A
- * brand with no color in it, a charcoal and nothing else, marks in white.
- */
+/** The palette from the brand's colors. `steel` (dark grounds) is the deep color taken toward
+ * blue-black so white reads on it; `hi` (marks on it) is the accent, else primary, else white. */
 export function palette(brand = {}) {
   const ink = hexOr(brand.ink, '#11161c');
   const primary = hexOr(brand.primary, '#1f3a52');
@@ -50,9 +35,7 @@ export function palette(brand = {}) {
   // A light deep color (a gold, a lime) still has to carry white type.
   for (let i = 0; luminance(steel) > 0.035 && i < 8; i += 1) steel = mixHex(steel, '#05070a', 0.25);
   const night = mixHex(steel, '#000000', 0.35);
-  // A gray brand (a charcoal with no accent) has no color to lift: its mark
-  // on the dark ground is white, which reads as intended rather than as a
-  // disabled gray.
+  // A gray brand has no color to lift: its mark on the dark ground is white, not a dull gray.
   const candidates = [accent, primary].filter((c) => c && chroma(c) >= 40);
   let hi = candidates.find((c) => contrast(c, steel) >= 3.2 && luminance(c) < 0.85);
   if (!hi && candidates.length) {
@@ -66,15 +49,11 @@ export function palette(brand = {}) {
   const pt = contrast(primary, '#ffffff') >= 3 ? primary : contrast(deep, '#ffffff') >= 3 ? deep : ink;
   // The accent as a mark on white: only when it reads there.
   const mark = accent && contrast(accent, '#ffffff') >= 2.4 ? accent : pt;
-  // White on a button looks more deliberate on a strong color than ink does,
-  // but the label is set at 14 to 15px, under the size where 3:1 reads: on a
-  // pale mark (a periwinkle, a sky blue) white keeps only when it reads at
-  // 4.5:1, else whichever of white and ink reads better takes the label.
+  // The button label is 14-15px, too small for 3:1 to read: white is kept only at 4.5:1, else
+  // whichever of white and ink reads better.
   const onHi = contrast(hi, '#ffffff') >= 4.5 ? '#ffffff' : inkOn(hi, ink);
   return { ink, primary, deep, steel, night, hi, onHi, onPrimary, pt, mark };
 }
-
-/* ------------------------------------------------------------------- facts */
 
 const URLISH = /(?:https?:\/\/|www\.|\b[\w-]+\.(?:com|net|org|us|io)\/)/i;
 
@@ -125,11 +104,8 @@ const KINDS = [
   },
 ];
 
-/**
- * The brand's facts sorted into the sections this template has a place for.
- * A fact whose items carry a web address stays with the facts block, which
- * knows how to set one out as a link.
- */
+/** The brand's facts sorted into this template's sections. A fact with a web address stays in
+ * the facts block, which knows how to set it out as a link. */
 export function sortFacts(b) {
   const out = { industries: [], credentials: [], equipment: [], steps: [], locations: [], record: [], rest: [] };
   for (const fact of list(b.facts)) {
@@ -187,8 +163,6 @@ export function gather(b) {
   };
 }
 
-/* -------------------------------------------------------------------- hero */
-
 export function heroStyleOf(b) {
   const style = b.heroStyle;
   if (style === 'type') return 'type';
@@ -221,20 +195,16 @@ export function statesLine(states) {
   return codes.every(Boolean) ? codes.join(' · ') : states.join(', ');
 }
 
-/**
- * The few facts the hero sets along its foot, each only when the brand has
- * it: the year, the base, the states or towns covered, who they work for,
- * the 24-hour line, the hours, a credential, then the rating last.
- */
+/** The facts along the hero's foot, each only when the brand has it: year, base, area, clients,
+ * 24-hour line, hours, a credential, and the rating last. */
 export function specsOf(b, g) {
   const specs = [];
   if (b.since) specs.push({ label: 'Established', value: String(b.since) });
   if (b.town) specs.push({ label: 'Based in', value: `${b.town}${b.state ? `, ${b.state}` : ''}` });
   if (g.states.length) specs.push({ label: g.states.length === 1 ? 'State served' : 'States served', value: statesLine(g.states) });
   else if (g.areas.filter((a) => a !== b.town).length >= 1) {
-    // The places beyond the base, which 'Based in' already names, as many as
-    // fit one short line. The rest are not counted after them ('and 1 more'
-    // reads as a placeholder); the Where we work section names them all.
+    // Places beyond the base, as many as fit one short line; 'and 1 more' reads as a placeholder,
+    // and the service-area section names them all.
     const shown = [];
     for (const a of g.areas.filter((a) => a !== b.town)) {
       if (shown.length && [...shown, a].join(', ').length > 30) break;
@@ -243,9 +213,8 @@ export function specsOf(b, g) {
     specs.push({ label: 'Serving', value: shown.join(', ') });
   }
   if (g.industries.length) {
-    // As many names as fit one short line. The rest are not counted after
-    // them ('and 1 more' reads as a placeholder); the Industries band, drawn
-    // whenever there are two or more, names them all.
+    // As many names as fit one short line; 'and 1 more' reads as a placeholder, and the Industries
+    // band (drawn for two or more) names them all.
     const names = [];
     for (const { name } of g.industries) {
       if (names.length && [...names, name].join(' · ').length > 40) break;
@@ -260,8 +229,6 @@ export function specsOf(b, g) {
   if (b.rating && b.reviewCount) specs.push({ label: 'Google rating', value: `${Number(b.rating).toFixed(1)} from ${b.reviewCount} reviews`, rating: true });
   return specs.slice(0, 4);
 }
-
-/* ------------------------------------------------------------------- type */
 
 /** Faces drawn narrow, which carry uppercase display type well. */
 export function condensed(stack = '') {
