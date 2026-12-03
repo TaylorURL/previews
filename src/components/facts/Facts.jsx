@@ -5,12 +5,8 @@ import { Img } from '../images/Img.jsx';
 /** Sites whose names are not written as their address is. */
 const SITE_NAMES = { linkedin: 'LinkedIn', youtube: 'YouTube', tiktok: 'TikTok' };
 
-/**
- * An item that only names where a page is ('Facebook: facebook.com/…'), as the
- * link it stands for under its own label, so it is not set out as a bare
- * address. A bare address ('facebook.com/SierraSmilesDentistryofPasadena') is
- * named for its site, as a long one would otherwise break mid-word.
- */
+/** An item naming only a page ('Facebook: facebook.com/…') becomes a link under its label;
+ * a bare address is named for its site, so a long one does not break mid-word. */
 function pageOf(item) {
   const m = String(item).match(/^(?:([^:]{1,80}):\s*)?((?:https?:\/\/)?(?:www\.)?([\w-]+)(?:\.[\w-]+)+\/\S*)$/i);
   if (!m) return null;
@@ -25,37 +21,13 @@ function factLines(fact) {
   return 3 + (fact.text ? lines(fact.text) : 0) + (fact.items ?? []).reduce((n, item) => n + lines(item) + 0.5, 0);
 }
 
-/**
- * What the business's own website says that no section of the template has a
- * place for: license numbers, certifications, affiliations, payment methods,
- * languages spoken, warranties, specials, policies, and the like. A preview
- * must not drop anything their current site tells a customer, so the routine
- * puts every such fact here rather than leaving it out.
- *
- *   "facts": [
- *     { "heading": "Licenses", "items": ["Texas Master Plumber M-12345"] },
- *     { "heading": "Payment", "text": "Cash, card and financing through ..." }
- *   ]
- *
- * It is a section of its own on the home page, just above the footer, in the
- * page's own colors. The footer stays the short list a local business needs:
- * name, contact, hours, a few links and the copyright line.
- *
- * The facts run down columns one after another, as a newspaper sets them, so a
- * long one and a short one side by side leave no hole under the short one.
- * Each sits behind a rule of its own and its items are marked as a list.
- *
- * A template may pass its own `title` (an eyebrow and heading in its idiom),
- * set above the cards inside the rule, so the block reads as a section of the
- * page rather than loose cards under the last one.
- */
+/** What their own site tells a customer that no template section holds (licenses, payment,
+ * warranties), so the preview drops nothing. Three newspaper columns above the footer. */
 export function Facts({ b, title }) {
   const facts = (b.facts ?? []).filter((fact) => fact?.heading && (fact.text || fact.items?.length));
   if (!facts.length) return null;
   const rule = { borderColor: 'color-mix(in srgb, currentColor 18%, transparent)' };
-  // Each fact in turn goes to the shortest of three columns, so a long policy
-  // beside two short notes leaves no hole under them and no card stands alone
-  // in a row of its own.
+  // Each fact goes to the shortest of three columns, so short cards leave no hole by a long one.
   const columns = [[], [], []];
   const heights = [0, 0, 0];
   for (const fact of facts) {
@@ -64,13 +36,9 @@ export function Facts({ b, title }) {
     heights[col] += factLines(fact) + 1;
   }
   return (
-    // The same container every template sets its own sections in, so the
-    // rules down the left of each block stand on the page's margin rather
-    // than outside it.
+    // The container every template uses, so each block's left rule sits on the page margin.
     <section aria-label={`About ${b.name}`} className="mx-auto w-full max-w-page px-gutter">
-      {/* Three columns of their own on the desktop, each stacked down from the
-          top. Below it the column wrappers step aside and the cards flow down
-          two balanced columns instead. */}
+      {/* Three columns on desktop; below that, cards flow in two balanced columns. */}
       {/* Each block is a card on a wash of the ground it sits on, so the section reads as laid out
           rather than as loose text: no default bullets, and a list marked with its own rule. */}
       {title && (
@@ -125,11 +93,8 @@ export function Facts({ b, title }) {
 
 const COLS_4 = { 1: '', 2: 'sm:grid-cols-2', 3: 'md:grid-cols-3', 4: 'sm:grid-cols-2 xl:grid-cols-4' };
 
-/**
- * The highlights as a row of two to four, each an icon, a title and its line.
- * The template dresses each part through `styles`:
- * { list, item, icon, title, text }. `iconSize` sizes the icon.
- */
+/** The highlights as a row of two to four: icon, title and line.
+ * `styles`: { list, item, icon, title, text }. */
 export function Highlights({ items, styles = {}, iconSize = 22, label = 'What sets us apart' }) {
   if (!items?.length) return null;
   return (
@@ -152,11 +117,8 @@ export function Highlights({ items, styles = {}, iconSize = 22, label = 'What se
   );
 }
 
-/**
- * Phone lines as links, each with its label: "Español (512) 938-2043". `lines`
- * comes from phonesOf or extraPhonesOf. `styles`: { list, item, label, number }.
- * `icon` draws a handset before each line; `nowrap` keeps them on one row, for a bar.
- */
+/** Phone lines as links with their labels, from phonesOf or extraPhonesOf. `icon` adds a
+ * handset; `nowrap` keeps one row. `styles`: { list, item, label, number }. */
 export function PhoneLines({ lines, styles = {}, icon = false, iconSize = 15, className = '', nowrap = false }) {
   if (!lines?.length) return null;
   return (
@@ -188,11 +150,8 @@ export function Languages({ items, className = '', iconSize = 15 }) {
   );
 }
 
-/**
- * Licenses, certifications, memberships and carriers, each its label and its
- * detail ("State Bar of Texas", "Licensed since 2004"). `styles`:
- * { list, item, icon, label, detail }. `icon` is the lucide icon before each.
- */
+/** Licenses, certifications, memberships and carriers, each a label and a detail.
+ * `styles`: { list, item, icon, label, detail }; `icon` is the lucide icon before each. */
 export function Credentials({ items, styles = {}, icon: Icon = BadgeCheck, iconSize = 18 }) {
   if (!items?.length) return null;
   return (
@@ -230,11 +189,8 @@ export function Steps({ items, styles = {} }) {
   );
 }
 
-/**
- * The owner or founding partner: their photo, or their initials where there is
- * none, with their name, role and a line or two. `styles`:
- * { box, photo, initials, name, role, text }.
- */
+/** The owner's photo (or initials without one), name, role and a line or two.
+ * `styles`: { box, photo, initials, name, role, text }. */
 export function Owner({ owner, styles = {}, sizes = '200px' }) {
   if (!owner) return null;
   return (
