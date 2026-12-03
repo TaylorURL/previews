@@ -1,6 +1,6 @@
 """Brings the logos already on previews up to what the build makes now.
 
-    python3 -m scripts.autobuild.relogo [--names] (--all | <slug>...)
+    python3 -m scripts.services.logos.LogoRefreshService [--names] (--all | <slug>...)
 
 Each brand's logo file is cut free of any flat background it still carries,
 trimmed and placed again, and written with its one-color cut and what it reads on
@@ -24,8 +24,9 @@ import tempfile
 
 from PIL import Image
 
-from . import logo, vision
-from ..services.brands.BrandBatchService import ROOT
+from . import LogoService as logo
+from ..images import ImageVisionService as vision
+from ..brands.BrandBatchService import ROOT
 
 KEYS = ("logo", "logoMono", "logoWidth", "logoHeight", "logoRatio", "logoGround", "logoTones", "logoReads")
 
@@ -51,7 +52,7 @@ def relogo(slug, names=False):
     folder = os.path.dirname(file)
     if names and b.get("logoName"):
         with tempfile.TemporaryDirectory() as scratch:
-            from ..services.brands.BrandBuildService import _logo_sheet
+            from ..brands.BrandBuildService import _logo_sheet
             look = vision.judge_logo(_logo_sheet(mark, placement, scratch))
         if look is not None:
             placement["logoName"] = not look["has_name"]

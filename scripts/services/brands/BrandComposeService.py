@@ -17,7 +17,7 @@ import re
 import urllib.parse
 
 from ..websites import WebsiteService as collect
-from ...autobuild import images
+from ..images import ImageService as images
 
 # Templates this file can fill. Any other is parked for a person or a session.
 AUTOMATED = {"professional", "roofing", "hvac", "outdoor", "industrial", "health"}

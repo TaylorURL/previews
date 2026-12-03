@@ -1,4 +1,4 @@
-"""python3 -m scripts.autobuild.selftest_photos
+"""python3 -m scripts.services.websites.__tests__.test_WebsiteService
 
 Proves, with no website and no model asked, the parts of the photo search and
 the fact checks that decide what a preview shows: the large sizes asked of
@@ -22,10 +22,10 @@ os.environ.setdefault("no_proxy", "*")
 import numpy as np
 from PIL import Image, ImageFilter
 
-from ..services.brands import BrandBuildService as build, BrandCheckService as check, BrandComposeService as compose
-from ..services.websites import WebsiteService as collect
-from ..services.facts import FactService as facts
-from . import quality
+from ...brands import BrandBuildService as build, BrandCheckService as check, BrandComposeService as compose
+from .. import WebsiteService as collect
+from ...facts import FactService as facts
+from ...images import ImageQualityService as quality
 
 
 def _photo(width=1400, height=900, seed=7):

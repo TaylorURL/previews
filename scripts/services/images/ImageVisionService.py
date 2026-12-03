@@ -1,6 +1,6 @@
 """The look a person would give a preview's pictures, asked of a model that sees.
 
-Arithmetic on pixels (quality.py, logo.py) cannot tell a photograph from a
+Arithmetic on pixels (ImageQualityService.py, LogoService.py) cannot tell a photograph from a
 flyer with a photo in it, a watermark, a cartoon, a stock cut-out or a logo
 pasted where a photo belongs. This asks Claude, through the `claude` command
 the Pi's routines already run under, and reads back a verdict in a fixed JSON

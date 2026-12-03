@@ -16,7 +16,7 @@
 // in the order the pages were given, each page's pictures largest first.
 
 import { chromium } from 'playwright-core';
-import { browserPath } from '../../autobuild/browser.mjs';
+import { browserPath } from '../../constants/browsers/ChromiumConfig.mjs';
 
 const [seconds, ...urls] = process.argv.slice(2);
 const started = Date.now();

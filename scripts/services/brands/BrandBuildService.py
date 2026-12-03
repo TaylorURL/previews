@@ -38,7 +38,8 @@ from PIL import Image
 from ..websites import WebsiteService as collect
 from . import BrandComposeService as compose
 from ..facts import FactService as facts
-from ...autobuild import images, logo, quality, vision
+from ..images import ImageService as images, ImageQualityService as quality, ImageVisionService as vision
+from ..logos import LogoService as logo
 from ..copy import CopyService as write
 
 TOWNS = [
@@ -439,7 +440,7 @@ def _earlier(root, slug, name):
     one: the brand file at this slug, or at the slug its name alone gives,
     that carries its name. Those came from its own site when that preview was
     built. {"slugs": [...], "photos": [(path, image)]}, the hero's first, or None."""
-    from ...autobuild.slug import slug_for
+    from ...utils.slugs.SlugUtility import slug_for
     for other in dict.fromkeys([slug, slug_for(name, None, root)]):
         path = os.path.join(root, "src", "brands", f"{other}.json")
         try:

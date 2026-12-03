@@ -53,7 +53,7 @@ from datetime import datetime, timezone
 
 from PIL import Image
 
-from ...autobuild import vision
+from ..images import ImageVisionService as vision
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 PICTURES = os.path.join(ROOT, ".autobuild", "versus")

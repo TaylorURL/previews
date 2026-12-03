@@ -24,7 +24,7 @@ build, the review that looks at every page and fixes what it finds, landing,
 the deploy wait, registering, the picture, the preview-first letters and
 sending. No turn stays open while a deploy finishes or a clock runs down.
 
-A letter's site is built only while the mailbox is near it (routine.py
+A letter's site is built only while the mailbox is near it (LetterService.py
 backlog): a run that finds enough letters already waiting builds nothing and
 says so, and a run stops starting batches once the wait is long enough.
 
@@ -55,13 +55,13 @@ from ..services.letters.LetterCountService import line as letter_count_line
 from ..services.websites import WebsiteService as collect
 from ..services.drafts import DraftService as drafts
 from ..services.previews import PreviewGateService as gate, PreviewReviewService as review, PreviewVersusService as versus
-from . import vision
+from ..services.images import ImageVisionService as vision
 from ..services.brands.BrandBatchService import ROOT
 from ..services.brands.BrandBuildService import Parked, build
 from ..services.brands.BrandCheckService import all_checks
-from .letter import letter_for
+from ..utils.letters.LetterUtility import letter_for
 from .pipeline import HOUSTON, call, discard, git, land, log, park, routine, send_waiting, wait_live
-from .slug import slug_for
+from ..utils.slugs.SlugUtility import slug_for
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.environ.get("PREVIEW_BUILD_MODEL") or "claude-opus-5-5"
@@ -140,7 +140,7 @@ def template_file(template):
 
 
 def fill(name, values):
-    with open(os.path.join(HERE, name)) as handle:
+    with open(os.path.join(HERE, "..", "constants", "prompts", name)) as handle:
         text = handle.read()
     for key, value in values.items():
         text = text.replace(f"<<{key}>>", str(value))
@@ -282,7 +282,7 @@ def business(row):
 def run_builder(item):
     row, slug = item["row"], item["slug"]
     template = row["industry"]
-    prompt = fill("brief.md", {
+    prompt = fill("ParkedBrief.md", {
         "minutes": BUILD_MINUTES,
         "business": business(row),
         "root": ROOT,
@@ -316,7 +316,7 @@ def run_fixer(item, problems):
     row, slug = item["row"], item["slug"]
     copy_of(row)
     site_md = os.path.join(drafts.folder(row["id"]), "site.md")
-    prompt = fill("fix.md", {
+    prompt = fill("ParkedFix.md", {
         "minutes": FIX_MINUTES,
         "name": row["name"],
         "slug": slug,
@@ -384,7 +384,7 @@ def checked(items):
 
 def letter(item):
     """The builder's letter when it holds together and reads clean; the
-    scripted one (letter.py) otherwise."""
+    scripted one (LetterUtility.py) otherwise."""
     with open(os.path.join(ROOT, "src", "brands", f"{item['slug']}.json")) as handle:
         brand = json.load(handle)
     written = item.get("letter") or {}

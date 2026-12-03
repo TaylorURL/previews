@@ -1,7 +1,7 @@
 // Captures a live preview at desktop and phone size, for the letter that
 // carries it.
 //
-//   node scripts/shot.mjs <slug> <out-dir>
+//   node scripts/services/letters/LetterShotService.mjs <slug> <out-dir>
 //
 // Writes <out-dir>/<slug>-desktop.png (1440 x 900) and <out-dir>/<slug>-phone.png
 // (390 x 844 at twice the density). The page is the live subdomain, so what the
@@ -17,7 +17,7 @@ import { chromium } from 'playwright-core'
 
 const [slug, out] = process.argv.slice(2)
 if (!slug || !out) {
-  console.error('usage: node scripts/shot.mjs <slug> <out-dir>')
+  console.error('usage: node scripts/services/letters/LetterShotService.mjs <slug> <out-dir>')
   process.exit(2)
 }
 

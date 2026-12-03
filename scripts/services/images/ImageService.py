@@ -16,7 +16,7 @@ import tempfile
 
 from PIL import Image, ImageChops, ImageStat
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 
 def _svg_to_png(data, width=1000):
@@ -34,7 +34,7 @@ def _svg_to_png(data, width=1000):
         svg, png = os.path.join(folder, "in.svg"), os.path.join(folder, "out.png")
         with open(svg, "wb") as handle:
             handle.write(data)
-        subprocess.run(["node", os.path.join(ROOT, "scripts", "autobuild", "raster.mjs"), svg, png, str(width)],
+        subprocess.run(["node", os.path.join(ROOT, "scripts", "services", "images", "ImageRasterService.mjs"), svg, png, str(width)],
                        cwd=ROOT, capture_output=True, check=True, timeout=90, stdin=subprocess.DEVNULL)
         with open(png, "rb") as handle:
             return handle.read()
@@ -185,7 +185,7 @@ def logo_colors(image):
 
 def looks_like_logo(image):
     """A mark worth trying rather than an icon, a spacer or a sliver of one:
-    big enough to read, with enough of it drawn. logo.py decides the rest."""
+    big enough to read, with enough of it drawn. LogoService.py decides the rest."""
     rgba = image.convert("RGBA")
     box = rgba.getchannel("A").getbbox()
     if box:

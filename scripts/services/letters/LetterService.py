@@ -9,7 +9,7 @@ environment and nowhere else.
     ~/.claude/tools/with-credential.py \
       supabase-service-role-sunday=SUPABASE_SERVICE_ROLE_KEY \
       taylorurl-cron-secret=CRON_SECRET \
-      -- scripts/routine.py <command> ...
+      -- scripts/services/letters/LetterService.py <command> ...
 
 Commands:
     candidates [N]                 the businesses owed a preview by text,
@@ -118,7 +118,7 @@ INDUSTRY = {
 
 def templates():
     """The templates this checkout can draw, by the name a brand file uses."""
-    folder = os.path.join(HERE, "..", "src", "views", "templates")
+    folder = os.path.join(HERE, "..", "..", "..", "src", "views", "templates")
     return {name for name in os.listdir(folder) if os.path.isdir(os.path.join(folder, name))}
 
 
@@ -241,7 +241,7 @@ def reviewed(slug):
     """Whether the review passed this site as its brand file now stands: the
     stamp PreviewReviewService.py writes names the brand file it looked at, and says the
     preview was found clearly better than the business's own website."""
-    root = os.path.dirname(HERE)
+    root = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
     try:
         with open(os.path.join(root, ".autobuild", f"{slug}.review.json")) as handle:
             mark = json.load(handle)
@@ -356,7 +356,7 @@ def shot(slug):
     if not found:
         sys.exit(f"{slug} is not registered; register it before taking its picture")
     with tempfile.TemporaryDirectory() as work:
-        subprocess.run(["node", os.path.join(HERE, "shot.mjs"), slug, work], check=True)
+        subprocess.run(["node", os.path.join(HERE, "LetterShotService.mjs"), slug, work], check=True)
         out = os.path.join(work, f"{slug}.jpg")
         compose(os.path.join(work, f"{slug}-desktop.png"), os.path.join(work, f"{slug}-phone.png"), out)
         with open(out, "rb") as handle:

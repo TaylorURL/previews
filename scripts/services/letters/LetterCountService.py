@@ -44,9 +44,9 @@ IDS_AT_ONCE = 100
 
 
 def routine():
-    """scripts/routine.py, loaded the way the pipeline loads it."""
+    """scripts/services/letters/LetterService.py, loaded the way the pipeline loads it."""
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-    spec = importlib.util.spec_from_file_location("routine", os.path.join(root, "scripts", "routine.py"))
+    spec = importlib.util.spec_from_file_location("routine", os.path.join(root, "scripts", "services", "letters", "LetterService.py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

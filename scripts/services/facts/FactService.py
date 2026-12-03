@@ -5,7 +5,7 @@ then proved word for word by arithmetic.
     google_reviews(prospect, notes)          -> (reviews, raw response) or ([], None)
     supported(text, corpus)                  -> what in `text` the corpus does not say
 
-One `claude -p` call (vision.py's way of calling it, on the subscription, never
+One `claude -p` call (ImageVisionService.py's way of calling it, on the subscription, never
 an API key) reads the pages the builder collected and the listing row, and
 returns every fact it finds with `quote`, the words on the page that state it,
 and `url`, the page they are on. The model is only a reader here: `verify`
@@ -34,7 +34,7 @@ import urllib.parse
 import urllib.request
 
 from ..brands import BrandComposeService as compose
-from ...autobuild import vision
+from ..images import ImageVisionService as vision
 
 MODEL = os.environ.get("PREVIEW_FACTS_MODEL") or os.environ.get("PREVIEW_VISION_MODEL") or "claude-sonnet-5-5"
 TIMEOUT = int(os.environ.get("PREVIEW_WRITE_TIMEOUT") or 420)

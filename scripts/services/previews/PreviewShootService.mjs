@@ -14,7 +14,7 @@ import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, relative } from 'node:path';
 import { chromium } from 'playwright-core';
-import { browserPath } from '../../autobuild/browser.mjs';
+import { browserPath } from '../../constants/browsers/ChromiumConfig.mjs';
 
 const [dir, ...slugs] = process.argv.slice(2);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.woff2': 'font/woff2' };

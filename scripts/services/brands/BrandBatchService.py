@@ -17,7 +17,7 @@ import sys
 
 from .BrandBuildService import Parked, build
 from .BrandCheckService import all_checks
-from ...autobuild.slug import slug_for
+from ...utils.slugs.SlugUtility import slug_for
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 

@@ -2,11 +2,11 @@
 // The same Chromium the layout check opens does the drawing, so an SVG reads
 // the way a browser would show it.
 //
-//   node scripts/autobuild/raster.mjs <in.svg> <out.png> <width>
+//   node scripts/services/images/ImageRasterService.mjs <in.svg> <out.png> <width>
 
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { browserPath } from './browser.mjs';
+import { browserPath } from '../../constants/browsers/ChromiumConfig.mjs';
 
 const [input, output, width] = process.argv.slice(2);
 const svg = readFileSync(input).toString('base64');

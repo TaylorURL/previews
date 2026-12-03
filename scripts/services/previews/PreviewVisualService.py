@@ -17,7 +17,7 @@ import tempfile
 import numpy as np
 from PIL import Image
 
-from ...autobuild import vision
+from ..images import ImageVisionService as vision
 
 # A pixel this far from the header's color is not the header.
 APART = 30.0

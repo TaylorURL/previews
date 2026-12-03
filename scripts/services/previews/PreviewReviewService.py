@@ -29,7 +29,7 @@ After the fixes the site is built again and every business on a changed
 template is drawn again; an agent's change that breaks any of them is taken
 back whole. The batch is then photographed and looked at once more, and that
 is the last look: a site that passes is stamped (.autobuild/<slug>.review.json,
-against its brand file as it stands), and `routine.py register` refuses a site
+against its brand file as it stands), and `LetterService.py register` refuses a site
 without a stamp that matches, so no letter can point at a preview the review
 has not passed. A site still failing is reported with what is wrong, and waits.
 
@@ -67,7 +67,7 @@ from datetime import datetime, timezone
 from PIL import Image
 
 from . import PreviewVersusService as versus, PreviewVisualService as visual
-from ...autobuild import vision
+from ..images import ImageVisionService as vision
 from ..brands.BrandBatchService import ROOT, render
 
 SHOTS = os.path.join(ROOT, ".autobuild", "review")
@@ -123,7 +123,7 @@ REVIEW_SCHEMA = {
 
 FIX_PROMPT = """You are fixing faults the studio's review found on preview websites built with the `{template}` \
 template of this repository (a Vite and React site; each business is a brand file in src/brands/<slug>.json drawn \
-by src/views/templates/; the builder that writes brand files from a business's own website is scripts/autobuild/).
+by src/views/templates/; the builder that writes brand files from a business's own website is scripts/services/).
 
 The faults, each with the screenshot it was seen in (open them with Read):
 
@@ -132,14 +132,14 @@ The faults, each with the screenshot it was seen in (open them with Read):
 Fix each where it comes from, so it cannot come back for any business:
 - A fault from the design or code (source "template") is fixed in the template, its parts under \
 src/views/templates/, the shared components (src/components/, src/services/, src/utils/) or the build's rules \
-(scripts/services/brands/BrandComposeService.py, BrandBuildService.py, images.py, logo.py). Fix the cause for every business on the \
+(scripts/services/brands/BrandComposeService.py, BrandBuildService.py, ImageService.py, LogoService.py). Fix the cause for every business on the \
 template, not the one site.
 - A fault in one business's own material (source "business") is fixed in the builder rule that let it \
 through where there is one, so the next business is spared it too, and in that business's brand file, \
 src/brands/<slug>.json, where there is not. Never edit another business's brand file, and never edit a picture.
 - Do not add a check, a gate, a test or a vision prompt, and do not loosen one: the point is that the fault \
-is gone, not that it is caught. Do not touch scripts/routine.py, scripts/autobuild/pipeline.py, \
-scripts/services/previews/PreviewReviewService.py or scripts/autobuild/letter.py.
+is gone, not that it is caught. Do not touch scripts/services/letters/LetterService.py, scripts/autobuild/pipeline.py, \
+scripts/services/previews/PreviewReviewService.py or scripts/utils/letters/LetterUtility.py.
 - Match the surrounding code: its naming, its comments, its Tailwind idiom. Change as little as the fix needs.
 
 Fixes the review has made before:
@@ -150,8 +150,8 @@ second fix on top of the first.
 Prove each fix: run `npm run build`, then `node scripts/services/previews/PreviewShootService.mjs .autobuild/review/check <slug>` for \
 the sites named above and Read the new screenshots. `node scripts/services/previews/PreviewLayoutService.mjs - <slug>` measures what the \
 gate measures (a photo drawn past its pixels or cropped to a sliver, a section left empty, a page wider than the \
-screen); a change that adds anything to it is taken back. A change to the builder in scripts/autobuild/ is proved \
-by `python3 -m scripts.autobuild.selftest_facts` and `python3 -m scripts.autobuild.selftest_photos`, which must \
+screen); a change that adds anything to it is taken back. A change to the builder in scripts/services/ is proved \
+by `python3 -m scripts.services.facts.__tests__.test_FactService` and `python3 -m scripts.services.websites.__tests__.test_WebsiteService`, which must \
 still pass; the run that called you runs them again and takes back a builder change they fail. Run every command \
 here exactly as written and on its own, from where you start: no `cd` before it and no pipe, redirect or `&&` after \
 it, or it is refused. Use no git command but `git diff` and `git status`; the run \
@@ -381,8 +381,8 @@ def dispatch(template, findings, budget):
         "--tools", "Read,Edit,Write,Glob,Grep,Bash",
         "--allowedTools", "Read", "Edit", "Write", "Glob", "Grep", "Bash(npm run build)",
         "Bash(node scripts/services/previews/PreviewShootService.mjs:*)", "Bash(node scripts/services/previews/PreviewLayoutService.mjs:*)", "Bash(git diff:*)",
-        "Bash(git status:*)", "Bash(python3 -m scripts.autobuild.selftest_facts:*)",
-        "Bash(python3 -m scripts.autobuild.selftest_photos:*)",
+        "Bash(git status:*)", "Bash(python3 -m scripts.services.facts.__tests__.test_FactService:*)",
+        "Bash(python3 -m scripts.services.websites.__tests__.test_WebsiteService:*)",
         "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence", "--output-format", "json",
         "--json-schema", json.dumps(FIX_SCHEMA), prompt,
     ]
@@ -413,7 +413,7 @@ def dispatch(template, findings, budget):
     return answer, (changed, before_status, before_text)
 
 
-SELFTESTS = ("scripts.autobuild.selftest_facts", "scripts.autobuild.selftest_photos")
+SELFTESTS = ("scripts.services.facts.__tests__.test_FactService", "scripts.services.websites.__tests__.test_WebsiteService")
 
 
 def _build(changed=()):
@@ -421,7 +421,7 @@ def _build(changed=()):
     BrandComposeService.py or BrandBuildService.py that no longer imports would stop the next run. A
     fix that changed the builder must also pass its self-tests, which hold
     what every business's build depends on."""
-    done = subprocess.run([sys.executable, "-c", "import scripts.autobuild.pipeline, scripts.services.previews.PreviewGateService, scripts.routine"],
+    done = subprocess.run([sys.executable, "-c", "import scripts.autobuild.pipeline, scripts.services.previews.PreviewGateService, scripts.services.letters.LetterService"],
                           cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if done.returncode != 0:
         return False, done.stderr[-400:]

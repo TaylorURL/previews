@@ -5,7 +5,7 @@
 One `claude -p` call writes the hero, the services' summary line, blurbs for
 the services their site leaves undescribed or describes poorly, the about
 section, highlights and, where their site describes one, the steps of their
-process, in the voice voice.md gives the template's family. Each sentence
+process, in the voice CopyVoice.md gives the template's family. Each sentence
 comes back with the ids of the facts it relies on.
 
 A sentence survives only when both of these pass:
@@ -39,7 +39,7 @@ from ..facts import FactService as facts
 
 MODEL = os.environ.get("PREVIEW_WRITE_MODEL") or facts.MODEL
 CHECK_MODEL = os.environ.get("PREVIEW_CHECK_MODEL") or facts.MODEL
-VOICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "autobuild", "voice.md")
+VOICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "constants", "prompts", "CopyVoice.md")
 
 last_error = None
 

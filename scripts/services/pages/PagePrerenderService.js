@@ -2,7 +2,7 @@
 // reader on a slow phone is served the page itself rather than an empty shell
 // waiting on the bundle. vercel.json sends <slug>.taylorurl.com to /b/<slug>.
 //
-//     node scripts/prerender.js      (npm run build runs it)
+//     node scripts/services/pages/PagePrerenderService.js      (npm run build runs it)
 
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

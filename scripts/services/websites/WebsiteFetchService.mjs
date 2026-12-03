@@ -7,7 +7,7 @@
 // Prints the drawn page's HTML; exits 1 when it would not open.
 
 import { chromium } from 'playwright-core';
-import { browserPath } from '../../autobuild/browser.mjs';
+import { browserPath } from '../../constants/browsers/ChromiumConfig.mjs';
 
 const [url] = process.argv.slice(2);
 const browser = await chromium.launch({ executablePath: browserPath() });

@@ -15,7 +15,8 @@ from PIL import Image
 
 from . import BrandComposeService as compose
 from ..facts import FactService as factsheet
-from ...autobuild import images, logo, quality
+from ..images import ImageService as images, ImageQualityService as quality
+from ..logos import LogoService as logo
 
 REQUIRED = {
     "professional": ["name", "shortName", "phone", "email", "address", "town", "state", "brand", "hero", "services", "about"],

@@ -38,7 +38,8 @@ import tempfile
 
 from ..brands import BrandCheckService as check
 from ..websites import WebsiteService as collect, WebsiteContentService as contents
-from ...autobuild import images, logo, quality, vision
+from ..images import ImageService as images, ImageQualityService as quality, ImageVisionService as vision
+from ..logos import LogoService as logo
 from . import PreviewVisualService as visual
 from ..brands.BrandBatchService import ROOT, render
 

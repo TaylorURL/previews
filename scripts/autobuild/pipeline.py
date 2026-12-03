@@ -59,12 +59,12 @@ from ..services.brands.BrandBatchService import ROOT, render
 from ..services.brands.BrandBuildService import Parked, build
 from ..services.brands.BrandCheckService import all_checks
 from ..services.brands.BrandComposeService import AUTOMATED
-from .letter import letter_for
-from .slug import slug_for
+from ..utils.letters.LetterUtility import letter_for
+from ..utils.slugs.SlugUtility import slug_for
 from ..services.drafts import DraftService as drafts
 from ..services.previews import PreviewReviewService as review, PreviewVersusService as versus, PreviewVisualService as visual
 
-spec = importlib.util.spec_from_file_location("routine", os.path.join(ROOT, "scripts", "routine.py"))
+spec = importlib.util.spec_from_file_location("routine", os.path.join(ROOT, "scripts", "services", "letters", "LetterService.py"))
 routine = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(routine)
 
@@ -299,7 +299,7 @@ def land(passed, branch, fixed=None):
     if merge(url):
         git("push", "origin", "--delete", branch, check=False)
     # What comes after landing reads the files that just landed: the letter is
-    # written from the brand file, and routine.py's register refuses a site
+    # written from the brand file, and LetterService.py's register refuses a site
     # whose brand file no longer hashes to the one the review stamped. So the
     # checkout is moved to main as it stands after the merge, which is
     # fetched first - detaching on the origin/main this run started from
@@ -322,7 +322,7 @@ def wait_live(slugs, minutes=10):
     end = time.time() + minutes * 60
     while waiting and time.time() < end:
         for slug in list(waiting):
-            if subprocess.run([sys.executable, "scripts/routine.py", "live", slug], cwd=ROOT, capture_output=True,
+            if subprocess.run([sys.executable, "scripts/services/letters/LetterService.py", "live", slug], cwd=ROOT, capture_output=True,
                               stdin=subprocess.DEVNULL).returncode == 0:
                 waiting.discard(slug)
                 live.append(slug)
@@ -332,7 +332,7 @@ def wait_live(slugs, minutes=10):
 
 
 def call(*args):
-    done = subprocess.run([sys.executable, "scripts/routine.py", *args], cwd=ROOT, capture_output=True, text=True,
+    done = subprocess.run([sys.executable, "scripts/services/letters/LetterService.py", *args], cwd=ROOT, capture_output=True, text=True,
                           stdin=subprocess.DEVNULL)
     return done.returncode, (done.stdout + done.stderr).strip()
 

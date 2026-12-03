@@ -5,7 +5,7 @@ being stretched, sharp, not crushed by compression, a photograph rather than a
 graphic, a flyer or a cut-out, and not a copy of a picture already chosen. The
 measures are plain arithmetic on the pixels, so they run anywhere the pipeline
 does; what arithmetic cannot see (words on the picture, a watermark, a logo or
-a cartoon) is asked of the vision check in vision.py.
+a cartoon) is asked of the vision check in ImageVisionService.py.
 
     metrics(image)              -> the numbers below
     problems(m, slot)           -> why it cannot fill that slot, or []
