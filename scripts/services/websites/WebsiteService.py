@@ -1,9 +1,5 @@
-"""What is real about one business, read from its own website.
-
-The Google listing's phone, address, rating and review count were stored on the
-prospect when it was found, so nothing here asks Google. Anything not found
-stays empty; nothing is guessed and nothing is borrowed from another business.
-"""
+"""What is real about one business, read from its own website. Nothing here asks Google;
+anything not found stays empty and nothing is guessed."""
 
 import os
 
@@ -37,10 +33,8 @@ WANTED = re.compile(
     r"commercial|residential|title|closing|escrow)\b",
     re.I,
 )
-# Pages read for the fact sheet alone, after those a brand is made from: what
-# customers say on their site, how the work goes, who does it. The regex
-# readers in BrandComposeService.py never see them (page.extra), so they change nothing
-# of what those find.
+# Pages read only for the fact sheet (reviews, process, team). The regex readers in
+# BrandComposeService.py never see them (page.extra).
 MORE = re.compile(r"\b(testimonials?|reviews?|why (?:us|choose)|process|how it works|what to expect|faqs?|meet|"
                   r"team|our story|history|credentials|certifications?|industries|capabilities|equipment)\b", re.I)
 EXTRA_PAGES = 3
@@ -58,10 +52,8 @@ HEADERS = {"User-Agent": UA, "Accept-Language": "en-US,en"}
 
 
 class Redirects(urllib.request.HTTPRedirectHandler):
-    """Every redirect a browser follows, 307 and 308 included, each hop
-    carrying the cookies the hops before it set. A host that answers with a
-    307 back to the same address until a cookie is set (a bot check) would
-    otherwise look like a loop."""
+    """Follows every redirect, 307 and 308 too, carrying cookies hop to hop, so a bot check that
+    redirects to itself until a cookie is set does not look like a loop."""
 
     max_redirections = REDIRECTS
     # The same address may come round again once its cookie is set.
@@ -90,11 +82,8 @@ def fetch(url, timeout=20, binary=False, limit=PAGE_LIMIT):
     except urllib.error.HTTPError as error:
         if error.code not in (301, 302, 303, 307, 308):
             raise
-        # A redirect the handler gave up on (a loop it could not break with
-        # cookies) is tried once more from where it pointed, afresh. One that
-        # points nowhere is a page that moves on by script (a host's bot check
-        # answering plain http with a 307 and no Location); the same address
-        # over https is what it moves on to.
+        # A redirect loop is tried once more from where it pointed. A 307 with no Location (a bot
+        # check on plain http) moves on to the same address over https.
         target = error.headers.get("Location") if error.headers else None
         if target:
             target = urllib.parse.urljoin(url, target)
@@ -111,19 +100,14 @@ def fetch(url, timeout=20, binary=False, limit=PAGE_LIMIT):
         return response.geturl(), data.decode(charset, errors="replace")
 
 
-# Image services that resize a picture to the size the address asks for,
-# and how to ask each for a large one: GoDaddy's builder (img1.wsimg.com,
-# "/:/rs=w:365,h:365,cg:true" after the file), Wix ("/v1/fill/w_365,h_365,.../"),
-# Squarespace ("?format=500w"), Duda ("-640w.jpg"), and WordPress's own
-# smaller copies ("photo-768x512.jpg" beside "photo.jpg").
+# Image hosts that resize to the size the address asks for, and how to ask each for a large
+# copy: GoDaddy, Wix, Squarespace, Duda and WordPress's smaller copies.
 LARGE = 2000
 
 
 def site_host(url):
-    """The host a page is at, for telling their own pages from anyone else's:
-    lower case, without the www or a port. A site that sends its visitors to
-    "https://www.example.com:443/" links to "https://example.com/about", and
-    both are the same site."""
+    """The host a page is on, lower case, without www or a port, so
+    "https://www.example.com:443/" and "https://example.com/about" count as the same site."""
     return (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
 
 
@@ -294,15 +278,12 @@ class Page(HTMLParser):
         if self._style:
             self.styles.append(data)
             return
-        # Text split by a tag, a lowercase word on one side and a capital on
-        # the other ("Outdoor Lighting for<span>Houston Homes</span>" set on
-        # two lines by their stylesheet), is two words, not one run together.
+        # Text split by a tag, lowercase on one side and a capital on the other, is two words, not
+        # one run together.
         if self._text and re.search(r"[a-z]$", self._text[-1]) and re.match(r"[A-Z]", data):
             data = " " + data
-        # So is text running straight into or out of a link ("contact
-        # <a>us</a>today"): a link is its own word or words, not half of one.
-        # An address their link cut short ("<a>sales@jrhengineering.ne</a>t")
-        # is still one address, and runs on.
+        # Text running into or out of a link is a separate word, except an email address the link
+        # cut short, which stays one address.
         elif self._edge and self._text and re.search(r"[A-Za-z]$", self._text[-1]) and re.match(r"[A-Za-z]", data) \
                 and not re.search(r"\w[@.][\w.-]*$", "".join(self._text)):
             data = " " + data
@@ -335,9 +316,8 @@ OPEN_LINK = re.compile(r"<a\b[^>]*>", re.I)
 
 
 def _makers(text, at, url=""):
-    """True when the SVG at `at` names the site's maker, or sits in a link
-    that does (its badge in a corner of the page). A link home to the site's
-    own address names no one, though the maker hosts it ('x.lovable.app')."""
+    """True when the SVG at `at` names the site's builder, or sits in a link that does. A link to
+    the site's own address does not count, even on the builder's host."""
     start = text.rfind("<a ", 0, at)
     if start >= 0 and text.rfind("</a>", start, at) < 0:
         link = OPEN_LINK.match(text, start)
@@ -384,9 +364,8 @@ def read_page(url, text=None):
         pass
     page.title = _title(text)
     page.svgs = inline_svgs(text, final)
-    # Every line a customer reads on it, footer and forms' labels included,
-    # headings marked "#" and list items "-": what the fact sheet is read
-    # from and proved against (FactService.py).
+    # Every line a reader sees, footer and form labels included, headings marked "#" and list
+    # items "-": the text the fact sheet (FactService.py) is read from and checked against.
     page.lines = readable(text).lines
     return page
 
@@ -413,9 +392,8 @@ def site(website):
     try:
         home = read_page(website)
     except urllib.error.HTTPError as error:
-        # A host whose bot check a plain fetch cannot pass (a script that sets
-        # a cookie and reloads) lets a browser through. A page the browser
-        # still finds the check on, or next to nothing on, did not load.
+        # A bot check a plain fetch cannot pass may let a browser through. If the browser still sees
+        # the check, or almost nothing, the page did not load.
         drawn = rendered(website) if error.code in (301, 302, 303, 307, 308, 403, 429, 503) else None
         if not drawn or len("".join(readable(drawn).lines)) < SHELL_TEXT or CHALLENGE.search(_title(drawn)):
             raise
@@ -593,11 +571,8 @@ last_draw_error = None
 
 
 def drawn_images(urls, seconds=None):
-    """Every picture a browser shows on these pages of their site, the home
-    page's first and each page's largest first, in the shape Page.images
-    has, with "drawn" (its size on the page, [w, h]) and "kind" (img,
-    srcset, lazy, picture, poster or background) beside it. [] when no
-    browser could open them (why is in last_draw_error)."""
+    """Every picture a browser shows on these pages, largest first, as Page.images with "drawn"
+    [w, h] and "kind". [] when no browser could open them (why is in last_draw_error)."""
     global last_draw_error
     seconds = seconds or DRAW_SECONDS
     here = os.path.dirname(os.path.abspath(__file__))
@@ -674,9 +649,8 @@ SOCIAL = re.compile(r"facebook\.com|instagram\.com|twitter\.com|x\.com/|linkedin
 
 
 def copy(website):
-    """A copy of their site for whoever finishes the preview by hand: the home
-    page and every page it links to on their own site, each as its words,
-    headings, list items, links and pictures. {"pages": [...], "business": {...}}."""
+    """A copy of the site for finishing the preview by hand: the home page and every page it
+    links to, as words, headings, lists, links and pictures."""
     home = _copy_page(website)
     browser = len(home["text"]) < SHELL_TEXT
     if browser:
