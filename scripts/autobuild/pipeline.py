@@ -236,17 +236,24 @@ def build_batch(rows, keep=True):
 
 
 def merge(url, minutes=30):
-    """Squash-merges a pull request into main once its required check passes,
-    and says whether it merged. main takes nothing until `check` is green, so
-    the merge is queued and the run waits on the pull request itself."""
-    gh("pr", "merge", url, "--squash", "--auto")
+    """Squash-merges a pull request into main once its `check` passes, and says
+    whether it merged. It waits on the pull request itself rather than asking
+    GitHub to auto-merge, so it works whether or not the repo allows that."""
     end = time.time() + minutes * 60
     while time.time() < end:
-        state = gh("pr", "view", url, "--json", "state", "--jq", ".state")
+        state, check = (gh("pr", "view", url, "--json", "state,statusCheckRollup", "--jq",
+                           '[.state, ([.statusCheckRollup[] | select(.name == "check") '
+                           '| .conclusion // .status] | first // "")] | @tsv') + "\t").split("\t")[:2]
         if state == "MERGED":
             return True
         if state == "CLOSED":
             break
+        if check == "SUCCESS":
+            gh("pr", "merge", url, "--squash")
+            continue
+        if check in ("FAILURE", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE"):
+            log("check did not pass:", url)
+            return False
         time.sleep(20)
     log("the pull request did not merge:", url)
     return False

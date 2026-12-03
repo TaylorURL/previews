@@ -74,8 +74,11 @@ def land(merge, branch, seen):
             # What GitHub's squash merge comes to, as far as this test cares:
             # main holds the branch's files afterwards.
             sh("git", "update-ref", "refs/heads/main", seen["branch"], cwd=bare)
+            seen["merged"] = True
         if args[:2] == ("pr", "view"):
-            return "MERGED" if merge else "CLOSED"
+            if not merge:
+                return "CLOSED\t"
+            return "MERGED\tSUCCESS" if seen.get("merged") else "OPEN\tSUCCESS"
         return ""
 
     pipeline.gh = gh
