@@ -1,15 +1,5 @@
-/**
- * The work, shown first: the business's own photos in a grid laid out for how
- * many there are. Every frame is cut to a shape no more than half again as
- * wide as it is tall, nor taller than wide by more than a little, so a photo
- * of any common shape keeps well over half of itself.
- *
- * On a large screen the photos go in threes (one large beside two stacked,
- * the large one on alternate sides) and in pairs (a wide one beside a
- * narrower one, swapping sides row by row), whichever leaves no gap. On a
- * tablet they run two across; on a phone the first runs the full width and
- * the rest two across, the last full width when it would stand alone.
- */
+/** The business's own photos in a grid sized for how many there are. No frame is cut past
+ * about 3:2 either way, so a photo keeps well over half of itself. */
 import { ArrowUpRight } from 'lucide-react';
 import { Img } from '../../../../components/images/Img.jsx';
 
@@ -51,11 +41,8 @@ function tileClasses(n) {
   });
 }
 
-/**
- * The width to ask each photo for. A frame is cut from its photo, so it needs
- * the photo at the width its height calls for (a wide photo in a squarer
- * frame is wider than the frame), not at the frame's own width.
- */
+/** The width to ask each photo for: the width its frame's height needs, since a wide photo
+ * cut to a squarer frame is wider than the frame. */
 function sizesOf(classes) {
   const large = classes.includes('lg:col-span-8') ? 80 : classes.includes('lg:col-span-4') ? 40 : 55;
   const tablet = classes.includes('md:col-span-2') ? 100 : 55;
