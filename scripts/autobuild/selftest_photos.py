@@ -22,7 +22,10 @@ os.environ.setdefault("no_proxy", "*")
 import numpy as np
 from PIL import Image, ImageFilter
 
-from . import build, check, collect, compose, facts, quality
+from ..services.brands import BrandBuildService as build, BrandCheckService as check, BrandComposeService as compose
+from ..services.websites import WebsiteService as collect
+from ..services.facts import FactService as facts
+from . import quality
 
 
 def _photo(width=1400, height=900, seed=7):

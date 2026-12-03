@@ -14,7 +14,7 @@ case, quotes and dashes are made alike, and when what the item claims (a
 year, a phone number, a language, a person's name) is in that quote. What it
 drops is said in the notes, so a sheet that loses most of itself is visible.
 
-Every item carries an id ("s1", "h2", "t1"), which written copy (write.py)
+Every item carries an id ("s1", "h2", "t1"), which written copy (CopyService.py)
 cites sentence by sentence.
 
 PREVIEW_WRITE=off, a missing `claude` command, a refusal or a slow answer all
@@ -33,7 +33,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from . import compose, vision
+from ..brands import BrandComposeService as compose
+from ...autobuild import vision
 
 MODEL = os.environ.get("PREVIEW_FACTS_MODEL") or os.environ.get("PREVIEW_VISION_MODEL") or "claude-sonnet-5-5"
 TIMEOUT = int(os.environ.get("PREVIEW_WRITE_TIMEOUT") or 420)
@@ -185,7 +186,7 @@ def supported(text, corpus):
     (superlatives, guarantees, "free", 24/7, licensed, family owned...).
     Empty when everything it says of that kind is in the corpus. It cannot
     tell whether the sentence means what the corpus does; the model's check
-    (write.py) is for that."""
+    (CopyService.py) is for that."""
     hay = normal(corpus)
     hay_digits = set(re.findall(r"\d+", re.sub(r"(?<=\d)[,.](?=\d{3}\b)", "", hay)))
     said = normal(text)
@@ -549,7 +550,7 @@ def drop_unproved(brand, evidence, notes):
     in the notes what went and why. What the page needs - the name, phone,
     address, headline, lead, about text, summary and services - is left as it
     is, so those keep their checks and still park a business that fails them."""
-    from . import check
+    from ..brands import BrandCheckService as check
     base = set(check.written({}, evidence))
 
     def refused(key, value):

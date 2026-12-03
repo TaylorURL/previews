@@ -27,18 +27,19 @@ writer never parks a business by itself.
 
 The copy returned carries `lines`: every surviving sentence with where it is
 drawn, the fact ids it cites and the words it was checked against, which the
-build keeps as evidence and check.py proves again.
+build keeps as evidence and BrandCheckService.py proves again.
 """
 
 import json
 import os
 import re
 
-from . import compose, facts
+from ..brands import BrandComposeService as compose
+from ..facts import FactService as facts
 
 MODEL = os.environ.get("PREVIEW_WRITE_MODEL") or facts.MODEL
 CHECK_MODEL = os.environ.get("PREVIEW_CHECK_MODEL") or facts.MODEL
-VOICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice.md")
+VOICE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "autobuild", "voice.md")
 
 last_error = None
 

@@ -1,7 +1,7 @@
 """What has been made of a parked business so far, kept for the run that finishes it.
 
-    python3 -m scripts.autobuild.drafts show <prospect_id>
-    python3 -m scripts.autobuild.drafts restore <prospect_id>
+    python3 -m scripts.services.drafts.DraftService show <prospect_id>
+    python3 -m scripts.services.drafts.DraftService restore <prospect_id>
 
 The scripted run parks a business it cannot finish, and its checkout is wiped
 before the next run. Without this the morning run would build the business
@@ -170,7 +170,7 @@ def main(argv):
         draft = read(argv[1])
         print(json.dumps(draft, indent=2) if draft else f"no draft for {argv[1]}")
         return 0 if draft else 1
-    from .__main__ import ROOT
+    from ..brands.BrandBatchService import ROOT
     draft = restore(argv[1], ROOT)
     print(f"restored {draft['slug']} from {folder(argv[1])}" if draft else f"no draft for {argv[1]}")
     return 0 if draft else 1

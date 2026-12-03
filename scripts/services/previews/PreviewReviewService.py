@@ -1,6 +1,6 @@
 """The review every preview gets before its letter can go, and the fixes it sends for.
 
-    python3 -m scripts.autobuild.review [--no-fix] [--site <their-website>] <slug>...
+    python3 -m scripts.services.previews.PreviewReviewService [--no-fix] [--site <their-website>] <slug>...
 
 Run from the previews repository after `npm run build`. Exits 1 when any site
 still has a fault once the fixes are in, or is not clearly better than the
@@ -8,7 +8,7 @@ business's own website. Each business's website is looked up by its slug or
 name when SUPABASE_SERVICE_ROLE_KEY is set; --site gives it for a single slug.
 
 Every page of each site is photographed whole at desktop and phone size
-(shoot.mjs) and shown to a model that sees, which names what the studio would
+(PreviewShootService.mjs) and shown to a model that sees, which names what the studio would
 not send: a logo boxed or fading into its ground, a photo blurred, stretched or
 badly cropped, words that cannot be read, anything overlapping, cut off, broken
 or empty.
@@ -34,7 +34,7 @@ without a stamp that matches, so no letter can point at a preview the review
 has not passed. A site still failing is reported with what is wrong, and waits.
 
 A site with nothing wrong is then set beside the business's own website
-(versus.py): one model sees both home pages, the tops the letter shows and the
+(PreviewVersusService.py): one model sees both home pages, the tops the letter shows and the
 whole desktop page, without being told which is the preview, and scores each.
 Only a preview clearly better than what they have now is stamped; one that is
 not is reported with why ("not clearly better than their current site: ..."),
@@ -66,8 +66,9 @@ from datetime import datetime, timezone
 
 from PIL import Image
 
-from . import versus, vision, visual
-from .__main__ import ROOT, render
+from . import PreviewVersusService as versus, PreviewVisualService as visual
+from ...autobuild import vision
+from ..brands.BrandBatchService import ROOT, render
 
 SHOTS = os.path.join(ROOT, ".autobuild", "review")
 FIX_MODEL = os.environ.get("PREVIEW_FIX_MODEL") or "claude-opus-5-5"
@@ -131,14 +132,14 @@ The faults, each with the screenshot it was seen in (open them with Read):
 Fix each where it comes from, so it cannot come back for any business:
 - A fault from the design or code (source "template") is fixed in the template, its parts under \
 src/views/templates/, the shared components (src/components/, src/services/, src/utils/) or the build's rules \
-(scripts/autobuild/compose.py, build.py, images.py, logo.py). Fix the cause for every business on the \
+(scripts/services/brands/BrandComposeService.py, BrandBuildService.py, images.py, logo.py). Fix the cause for every business on the \
 template, not the one site.
 - A fault in one business's own material (source "business") is fixed in the builder rule that let it \
 through where there is one, so the next business is spared it too, and in that business's brand file, \
 src/brands/<slug>.json, where there is not. Never edit another business's brand file, and never edit a picture.
 - Do not add a check, a gate, a test or a vision prompt, and do not loosen one: the point is that the fault \
 is gone, not that it is caught. Do not touch scripts/routine.py, scripts/autobuild/pipeline.py, \
-scripts/autobuild/review.py or scripts/autobuild/letter.py.
+scripts/services/previews/PreviewReviewService.py or scripts/autobuild/letter.py.
 - Match the surrounding code: its naming, its comments, its Tailwind idiom. Change as little as the fix needs.
 
 Fixes the review has made before:
@@ -146,8 +147,8 @@ Fixes the review has made before:
 A fault that matches one of these means that fix did not hold: find why, and fix that, rather than adding a \
 second fix on top of the first.
 
-Prove each fix: run `npm run build`, then `node scripts/autobuild/shoot.mjs .autobuild/review/check <slug>` for \
-the sites named above and Read the new screenshots. `node scripts/autobuild/layout.mjs - <slug>` measures what the \
+Prove each fix: run `npm run build`, then `node scripts/services/previews/PreviewShootService.mjs .autobuild/review/check <slug>` for \
+the sites named above and Read the new screenshots. `node scripts/services/previews/PreviewLayoutService.mjs - <slug>` measures what the \
 gate measures (a photo drawn past its pixels or cropped to a sliver, a section left empty, a page wider than the \
 screen); a change that adds anything to it is taken back. A change to the builder in scripts/autobuild/ is proved \
 by `python3 -m scripts.autobuild.selftest_facts` and `python3 -m scripts.autobuild.selftest_photos`, which must \
@@ -202,7 +203,7 @@ def template_of(slug):
 def shoot(slugs, folder=SHOTS):
     """Every page of each site, photographed: {slug: {page: {"path", "desktop", "phone"}}}."""
     os.makedirs(folder, exist_ok=True)
-    done = subprocess.run(["node", "scripts/autobuild/shoot.mjs", folder, *slugs], cwd=ROOT, capture_output=True,
+    done = subprocess.run(["node", "scripts/services/previews/PreviewShootService.mjs", folder, *slugs], cwd=ROOT, capture_output=True,
                           text=True, stdin=subprocess.DEVNULL)
     try:
         return json.loads(done.stdout or "{}")
@@ -379,7 +380,7 @@ def dispatch(template, findings, budget):
         vision.claude_bin(), "-p", "--model", FIX_MODEL, "--permission-mode", "acceptEdits",
         "--tools", "Read,Edit,Write,Glob,Grep,Bash",
         "--allowedTools", "Read", "Edit", "Write", "Glob", "Grep", "Bash(npm run build)",
-        "Bash(node scripts/autobuild/shoot.mjs:*)", "Bash(node scripts/autobuild/layout.mjs:*)", "Bash(git diff:*)",
+        "Bash(node scripts/services/previews/PreviewShootService.mjs:*)", "Bash(node scripts/services/previews/PreviewLayoutService.mjs:*)", "Bash(git diff:*)",
         "Bash(git status:*)", "Bash(python3 -m scripts.autobuild.selftest_facts:*)",
         "Bash(python3 -m scripts.autobuild.selftest_photos:*)",
         "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence", "--output-format", "json",
@@ -417,10 +418,10 @@ SELFTESTS = ("scripts.autobuild.selftest_facts", "scripts.autobuild.selftest_pho
 
 def _build(changed=()):
     """Whether the site still builds and the builder still loads: a fix in
-    compose.py or build.py that no longer imports would stop the next run. A
+    BrandComposeService.py or BrandBuildService.py that no longer imports would stop the next run. A
     fix that changed the builder must also pass its self-tests, which hold
     what every business's build depends on."""
-    done = subprocess.run([sys.executable, "-c", "import scripts.autobuild.pipeline, scripts.autobuild.gate, scripts.routine"],
+    done = subprocess.run([sys.executable, "-c", "import scripts.autobuild.pipeline, scripts.services.previews.PreviewGateService, scripts.routine"],
                           cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if done.returncode != 0:
         return False, done.stderr[-400:]
@@ -452,7 +453,7 @@ def _measured(slugs):
     own measure without its look: {slug: [problems]}."""
     if not slugs:
         return {}
-    out = subprocess.run(["node", "scripts/autobuild/layout.mjs", "-", *slugs], cwd=ROOT, capture_output=True, text=True,
+    out = subprocess.run(["node", "scripts/services/previews/PreviewLayoutService.mjs", "-", *slugs], cwd=ROOT, capture_output=True, text=True,
                          stdin=subprocess.DEVNULL)
     try:
         seen = json.loads(out.stdout or "{}")

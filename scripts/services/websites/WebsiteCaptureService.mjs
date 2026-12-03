@@ -1,8 +1,8 @@
 // The home page of a website as a visitor first sees it, for the comparison
-// of a preview with the business's own site (versus.py): the top of the page
+// of a preview with the business's own site (PreviewVersusService.py): the top of the page
 // on a desktop screen, the top on an iPhone 13, and the whole desktop page.
 //
-//   node scripts/autobuild/capture.mjs <dir> <name>=<target>...
+//   node scripts/services/websites/WebsiteCaptureService.mjs <dir> <name>=<target>...
 //
 // A target is a web address, or dist:<slug> for a preview built into dist/
 // (served here, so it needs `npm run build` first). Writes
@@ -19,7 +19,7 @@ import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright-core';
-import { browserPath } from './browser.mjs';
+import { browserPath } from '../../autobuild/browser.mjs';
 
 const [dir, ...jobs] = process.argv.slice(2);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.woff2': 'font/woff2' };

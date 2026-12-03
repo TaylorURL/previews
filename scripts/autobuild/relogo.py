@@ -25,7 +25,7 @@ import tempfile
 from PIL import Image
 
 from . import logo, vision
-from .__main__ import ROOT
+from ..services.brands.BrandBatchService import ROOT
 
 KEYS = ("logo", "logoMono", "logoWidth", "logoHeight", "logoRatio", "logoGround", "logoTones", "logoReads")
 
@@ -51,7 +51,7 @@ def relogo(slug, names=False):
     folder = os.path.dirname(file)
     if names and b.get("logoName"):
         with tempfile.TemporaryDirectory() as scratch:
-            from .build import _logo_sheet
+            from ..services.brands.BrandBuildService import _logo_sheet
             look = vision.judge_logo(_logo_sheet(mark, placement, scratch))
         if look is not None:
             placement["logoName"] = not look["has_name"]

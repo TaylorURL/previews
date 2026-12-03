@@ -76,7 +76,7 @@ def _copy(paths, folder, longest=1100):
 
 def ask(prompt, paths, schema, longest=1100, model=None, timeout=None):
     """One question about some pictures; the structured answer, or None. The
-    comparison with a business's own site (versus.py) asks its own model, given
+    comparison with a business's own site (PreviewVersusService.py) asks its own model, given
     longer to answer."""
     global last_error
     timeout = timeout or TIMEOUT

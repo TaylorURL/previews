@@ -1,4 +1,4 @@
-"""python3 -m scripts.autobuild one <candidates.json> [index...]
+"""python3 -m scripts.services.brands.BrandBatchService one <candidates.json> [index...]
 
 Builds the named candidates into this checkout and prints what each check said.
 """
@@ -15,11 +15,11 @@ import json
 import subprocess
 import sys
 
-from .build import Parked, build
-from .check import all_checks
-from .slug import slug_for
+from .BrandBuildService import Parked, build
+from .BrandCheckService import all_checks
+from ...autobuild.slug import slug_for
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 
 def ssr():
@@ -39,7 +39,7 @@ def ssr():
 def render(slugs):
     if not slugs:
         return {}
-    out = subprocess.run(["node", "scripts/autobuild/render.mjs", ssr(), *slugs], cwd=ROOT, capture_output=True, text=True)
+    out = subprocess.run(["node", "scripts/services/previews/PreviewRenderService.mjs", ssr(), *slugs], cwd=ROOT, capture_output=True, text=True)
     return json.loads(out.stdout or "{}")
 
 

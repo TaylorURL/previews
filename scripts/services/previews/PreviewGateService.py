@@ -1,25 +1,25 @@
 """The quality gate, for a preview built by hand as much as by the pipeline.
 
-    python3 -m scripts.autobuild.gate logo <url-or-file> <slug>
+    python3 -m scripts.services.previews.PreviewGateService logo <url-or-file> <slug>
         Cuts the logo's ground away, refuses one that cannot sit cleanly,
         writes public/brands/<slug>/logo.webp and its one-color cut
         logo-mono.webp, and prints the fields that go in the brand file's
         "brand" block.
 
-    python3 -m scripts.autobuild.gate photo [--slot hero|card] <url-or-file>...
+    python3 -m scripts.services.previews.PreviewGateService photo [--slot hero|card] <url-or-file>...
         Says of each picture whether it can be shown, and in that slot.
 
-    python3 -m scripts.autobuild.gate check <slug>...
+    python3 -m scripts.services.previews.PreviewGateService check <slug>...
         Every check a brand file must pass before it lands: its facts' shape,
         its pictures and logo, every page drawn by the server build, and the
         built home page opened at desktop and phone size and measured. Needs
         `npm run build` first. Exits 1 when any business has a problem. How
-        the pages look is the review's to judge (scripts.autobuild.review),
+        the pages look is the review's to judge (scripts.services.previews.PreviewReviewService),
         which photographs every page and fixes what it finds at the source.
 
-    python3 -m scripts.autobuild.gate facts <slug> <site.json>
+    python3 -m scripts.services.previews.PreviewGateService facts <slug> <site.json>
         What a customer can read on the business's own website that the
-        brand file does not say (contents.py), from the copy of their site
+        brand file does not say (WebsiteContentService.py), from the copy of their site
         the builder was given. Exits 1 when anything is missing; each line is
         for the builder to carry onto the preview or to say why not.
 
@@ -36,8 +36,11 @@ import subprocess
 import sys
 import tempfile
 
-from . import check, collect, contents, images, logo, quality, vision, visual
-from .__main__ import ROOT, render
+from ..brands import BrandCheckService as check
+from ..websites import WebsiteService as collect, WebsiteContentService as contents
+from ...autobuild import images, logo, quality, vision
+from . import PreviewVisualService as visual
+from ..brands.BrandBatchService import ROOT, render
 
 
 def _read(source):
@@ -55,7 +58,7 @@ def cmd_logo(source, slug):
         print(f"REFUSED: {reason}")
         return 1
     with tempfile.TemporaryDirectory() as folder:
-        from .build import _logo_sheet
+        from ..brands.BrandBuildService import _logo_sheet
         look = vision.judge_logo(_logo_sheet(mark, placement, folder))
     if look is not None and not look["ok"]:
         print("REFUSED by the look: " + "; ".join(look["problems"]))
@@ -122,7 +125,7 @@ def examine(slugs, say=print):
     for slug in slugs:
         found[slug] += drawn.get(slug, [])
     os.makedirs(SHOTS, exist_ok=True)
-    out = subprocess.run(["node", "scripts/autobuild/layout.mjs", SHOTS, *slugs], cwd=ROOT, capture_output=True, text=True,
+    out = subprocess.run(["node", "scripts/services/previews/PreviewLayoutService.mjs", SHOTS, *slugs], cwd=ROOT, capture_output=True, text=True,
                          stdin=subprocess.DEVNULL)
     seen = json.loads(out.stdout or "{}")
     for slug in slugs:

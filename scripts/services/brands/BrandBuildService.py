@@ -5,12 +5,12 @@
 `prospect` is a row from preview_candidates. The phone, address, rating and
 review count come from that row, which was filled from the Google listing when
 the prospect was found. Everything else comes from the business's own website,
-read twice: by the regex readers in compose.py, for their services, about text
-and description in their own words, and by a model (facts.py) that turns their
+read twice: by the regex readers in BrandComposeService.py, for their services, about text
+and description in their own words, and by a model (FactService.py) that turns their
 pages into a fact sheet whose every item is proved word for word on the page it
 came from. The copy - the headline, the lead, the about section, highlights,
 steps and the blurbs their site leaves out - is written from that sheet
-(write.py), and every sentence of it is proved against the sheet before it is
+(CopyService.py), and every sentence of it is proved against the sheet before it is
 used. Without the model (PREVIEW_WRITE=off, no `claude` command, a failed
 call) the brand is made from their own words, as before there was a sheet.
 
@@ -35,7 +35,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image
 
-from . import collect, compose, facts, images, logo, quality, vision, write
+from ..websites import WebsiteService as collect
+from . import BrandComposeService as compose
+from ..facts import FactService as facts
+from ...autobuild import images, logo, quality, vision
+from ..copy import CopyService as write
 
 TOWNS = [
     "Baytown", "Houston", "Pasadena", "Deer Park", "La Porte", "Mont Belvieu", "League City", "Pearland", "Channelview",
@@ -324,7 +328,7 @@ def _photos(pages, logo_src, logo_image, scratch, notes, root, slug, earlier=Non
 
     The pictures in their pages' markup are tried first. Where those are
     few, or none is wide and sharp enough for the hero, the pages are drawn in
-    a browser (photos.mjs) and every picture it shows is tried too. Where
+    a browser (WebsitePhotoService.mjs) and every picture it shows is tried too. Where
     still none fits the hero, `earlier` (the photos of this business's own
     earlier preview, which came from their site) is tried last.
     """
@@ -435,7 +439,7 @@ def _earlier(root, slug, name):
     one: the brand file at this slug, or at the slug its name alone gives,
     that carries its name. Those came from its own site when that preview was
     built. {"slugs": [...], "photos": [(path, image)]}, the hero's first, or None."""
-    from .slug import slug_for
+    from ...autobuild.slug import slug_for
     for other in dict.fromkeys([slug, slug_for(name, None, root)]):
         path = os.path.join(root, "src", "brands", f"{other}.json")
         try:

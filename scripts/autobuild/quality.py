@@ -20,12 +20,12 @@ from PIL import Image
 # needs across. The hero draws its photo in more than one shape: beside the
 # words, in a frame near square (outdoor and industrial, every phone) or in
 # the photo's own proportions up to a height (hvac, roofing, professional,
-# health), and across the whole band at 16:9 ("photo" style, which build.py
+# health), and across the whole band at 16:9 ("photo" style, which BrandBuildService.py
 # gives only a photo 1800 wide). So it takes any shape between those, and a
 # portrait no taller than 3:4, at the size the split frames draw it: up to
 # about 600 high on a desktop and a phone's width at twice its density. A
 # band is the hero as it was before it had a split style: 16:9 across the
-# page, which build.py still prefers when a photo fits it. A wide slot is a
+# page, which BrandBuildService.py still prefers when a photo fits it. A wide slot is a
 # group page's picture; a card is a service or about picture.
 SLOTS = {
     "hero": {"ratio": 16 / 9, "ratios": (1.0, 16 / 9), "tallest": 0.75, "width": 1000, "height": 600},

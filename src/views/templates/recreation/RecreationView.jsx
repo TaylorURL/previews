@@ -86,7 +86,7 @@
  *     fonts       the Google Fonts stylesheet URL loading both
  *     logo        optional. "/brands/<slug>/logo.webp", or null to set shortName in type
  *     logoMono, logoWidth, logoHeight, logoRatio, logoGround, logoReads, logoName
- *                 optional, written by `python3 -m scripts.autobuild.gate logo <file> <slug>`: the
+ *                 optional, written by `python3 -m scripts.services.previews.PreviewGateService logo <file> <slug>`: the
  *                 logo cut to one color for a ground its own colors would not read on, the size the
  *                 header draws it, its shape, the ground it was cut from (the header keeps its own),
  *                 how much of its edge survives on eleven grays from black to white, and true when

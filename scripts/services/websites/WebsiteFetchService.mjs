@@ -1,13 +1,13 @@
 // One page of a business's own website as a browser draws it, for a site
 // whose words are put on the page by script and so are missing from what a
-// plain fetch reads (collect.py, copy()).
+// plain fetch reads (WebsiteService.py, copy()).
 //
-//   node scripts/autobuild/fetchpage.mjs <url>
+//   node scripts/services/websites/WebsiteFetchService.mjs <url>
 //
 // Prints the drawn page's HTML; exits 1 when it would not open.
 
 import { chromium } from 'playwright-core';
-import { browserPath } from './browser.mjs';
+import { browserPath } from '../../autobuild/browser.mjs';
 
 const [url] = process.argv.slice(2);
 const browser = await chromium.launch({ executablePath: browserPath() });

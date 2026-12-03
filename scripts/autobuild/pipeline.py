@@ -3,10 +3,10 @@ checked, reviewed, landed, proved live and - when sending is on - sent. A
 business that fails any check is parked with the reason, and the preview
 session builds only those.
 
-The review (review.py) looks at every page of each built site and sends an
+The review (PreviewReviewService.py) looks at every page of each built site and sends an
 agent to fix what it finds in the template or the builder, where the fault
 comes from, before anything lands, then sets each site beside the business's
-own website (versus.py) and passes only one clearly better than it; a site it
+own website (PreviewVersusService.py) and passes only one clearly better than it; a site it
 has not passed is never registered, so its letter never goes. Each site's
 scores against its business's own site are in the report's "versus", and the
 run's lowest in "versus_lowest", for a person to look at.
@@ -55,13 +55,14 @@ import time
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from .__main__ import ROOT, render
-from .build import Parked, build
-from .check import all_checks
-from .compose import AUTOMATED
+from ..services.brands.BrandBatchService import ROOT, render
+from ..services.brands.BrandBuildService import Parked, build
+from ..services.brands.BrandCheckService import all_checks
+from ..services.brands.BrandComposeService import AUTOMATED
 from .letter import letter_for
 from .slug import slug_for
-from . import drafts, review, versus, visual
+from ..services.drafts import DraftService as drafts
+from ..services.previews import PreviewReviewService as review, PreviewVersusService as versus, PreviewVisualService as visual
 
 spec = importlib.util.spec_from_file_location("routine", os.path.join(ROOT, "scripts", "routine.py"))
 routine = importlib.util.module_from_spec(spec)
@@ -128,7 +129,7 @@ def layout(slugs):
     """Each built home page opened at desktop and phone size, and looked at:
     {slug: problems}. The pictures it takes stay in .autobuild/shots."""
     os.makedirs(SHOTS, exist_ok=True)
-    out = subprocess.run(["node", "scripts/autobuild/layout.mjs", SHOTS, *slugs], cwd=ROOT, capture_output=True, text=True,
+    out = subprocess.run(["node", "scripts/services/previews/PreviewLayoutService.mjs", SHOTS, *slugs], cwd=ROOT, capture_output=True, text=True,
                          stdin=subprocess.DEVNULL)
     seen = json.loads(out.stdout or "{}")
     found = {}
@@ -161,7 +162,7 @@ def build_batch(rows, keep=True):
     what the review fixed and found: {"fixes": [sentences], "changed": [paths],
     "versus": {slug: its comparison with the business's own site}}. With
     keep, what was made of each parked business is kept as its draft
-    (drafts.py), for the morning run to finish rather than start again."""
+    (DraftService.py), for the morning run to finish rather than start again."""
     passed, parked, unbuilt = [], [], []
     fixed = {"fixes": [], "changed": [], "versus": {}}
     for row in rows:

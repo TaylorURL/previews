@@ -15,7 +15,10 @@ import io
 import json
 import os
 
-from . import build, check, collect, compose, facts, write
+from ..services.brands import BrandBuildService as build, BrandCheckService as check, BrandComposeService as compose
+from ..services.websites import WebsiteService as collect
+from ..services.facts import FactService as facts
+from ..services.copy import CopyService as write
 
 PAGE = """Title: Gutierrez Landscaping
 # Family Owned Landscaping in Lockhart

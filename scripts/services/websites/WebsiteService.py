@@ -7,7 +7,7 @@ stays empty; nothing is guessed and nothing is borrowed from another business.
 
 import os
 
-# See __main__.py: no proxy lookup, so a later fork on a Mac does not crash.
+# See BrandBatchService.py: no proxy lookup, so a later fork on a Mac does not crash.
 os.environ.setdefault("no_proxy", "*")
 
 import html
@@ -39,7 +39,7 @@ WANTED = re.compile(
 )
 # Pages read for the fact sheet alone, after those a brand is made from: what
 # customers say on their site, how the work goes, who does it. The regex
-# readers in compose.py never see them (page.extra), so they change nothing
+# readers in BrandComposeService.py never see them (page.extra), so they change nothing
 # of what those find.
 MORE = re.compile(r"\b(testimonials?|reviews?|why (?:us|choose)|process|how it works|what to expect|faqs?|meet|"
                   r"team|our story|history|credentials|certifications?|industries|capabilities|equipment)\b", re.I)
@@ -386,7 +386,7 @@ def read_page(url, text=None):
     page.svgs = inline_svgs(text, final)
     # Every line a customer reads on it, footer and forms' labels included,
     # headings marked "#" and list items "-": what the fact sheet is read
-    # from and proved against (facts.py).
+    # from and proved against (FactService.py).
     page.lines = readable(text).lines
     return page
 
@@ -579,7 +579,7 @@ def rendered(url):
     page by script; None when no browser could open it."""
     here = os.path.dirname(os.path.abspath(__file__))
     try:
-        done = subprocess.run(["node", os.path.join(here, "fetchpage.mjs"), url], capture_output=True, text=True,
+        done = subprocess.run(["node", os.path.join(here, "WebsiteFetchService.mjs"), url], capture_output=True, text=True,
                               timeout=90, stdin=subprocess.DEVNULL)
     except (OSError, subprocess.TimeoutExpired):
         return None
@@ -602,7 +602,7 @@ def drawn_images(urls, seconds=None):
     seconds = seconds or DRAW_SECONDS
     here = os.path.dirname(os.path.abspath(__file__))
     try:
-        done = subprocess.run(["node", os.path.join(here, "photos.mjs"), str(seconds), *urls], capture_output=True,
+        done = subprocess.run(["node", os.path.join(here, "WebsitePhotoService.mjs"), str(seconds), *urls], capture_output=True,
                               text=True, timeout=seconds + 45, stdin=subprocess.DEVNULL)
         pages = json.loads(done.stdout or "[]")
     except (OSError, subprocess.TimeoutExpired, ValueError) as error:

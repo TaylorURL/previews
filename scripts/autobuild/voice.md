@@ -1,6 +1,6 @@
 # How a preview's copy is written
 
-write.py hands this file to the model that writes a preview's copy, with the business's checked fact
+CopyService.py hands this file to the model that writes a preview's copy, with the business's checked fact
 sheet. Edit it to change how every preview reads; the rules in "Never" are also enforced in code
 (facts.supported and the second model's check), so loosening them here loosens nothing.
 

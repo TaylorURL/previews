@@ -13,7 +13,9 @@ import re
 import numpy as np
 from PIL import Image
 
-from . import compose, facts as factsheet, images, logo, quality
+from . import BrandComposeService as compose
+from ..facts import FactService as factsheet
+from ...autobuild import images, logo, quality
 
 REQUIRED = {
     "professional": ["name", "shortName", "phone", "email", "address", "town", "state", "brand", "hero", "services", "about"],
@@ -192,7 +194,7 @@ def logo_problems(brand, root):
     if not os.path.exists(path):
         return [f"{b['logo']} does not exist"]
     if not b.get("logoGround") or not b.get("logoHeight") or len(b.get("logoReads") or []) != logo.READ_LEVELS:
-        return ["the logo has no logoGround, logoHeight or logoReads: prepare it with python3 -m scripts.autobuild.gate logo"]
+        return ["the logo has no logoGround, logoHeight or logoReads: prepare it with python3 -m scripts.services.previews.PreviewGateService logo"]
     if b.get("logoMono") and not os.path.exists(os.path.join(root, "public") + b["logoMono"]):
         problems_early = [f"{b['logoMono']} does not exist"]
     else:
@@ -204,7 +206,7 @@ def logo_problems(brand, root):
     kind, color = logo.ground_of(arr)
     if kind == "solid":
         # The page sets the mark on its own grounds, so the file carries none.
-        problems.append(f"the logo still carries its own {logo.hexof(color)} background: cut it with python3 -m scripts.autobuild.gate logo")
+        problems.append(f"the logo still carries its own {logo.hexof(color)} background: cut it with python3 -m scripts.services.previews.PreviewGateService logo")
     if kind == "busy":
         problems.append("the logo carries a picture or pattern behind it")
     share = logo.legibility(arr, ground)

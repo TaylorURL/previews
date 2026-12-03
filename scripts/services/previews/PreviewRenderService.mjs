@@ -2,7 +2,7 @@
 // what is wrong with any of them: a page that throws, or one that prints a
 // value that was never filled in.
 //
-//   node scripts/autobuild/render.mjs <ssr-dir> <slug>...
+//   node scripts/services/previews/PreviewRenderService.mjs <ssr-dir> <slug>...
 //
 // Prints one JSON object: { "<slug>": ["problem", ...] }.
 

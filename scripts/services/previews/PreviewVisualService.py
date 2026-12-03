@@ -1,8 +1,8 @@
-"""The built home page looked at as a reader sees it, from the pictures layout.mjs takes.
+"""The built home page looked at as a reader sees it, from the pictures PreviewLayoutService.mjs takes.
 
     look(result) -> problems
 
-`result` is one business's entry from layout.mjs run with a shots directory.
+`result` is one business's entry from PreviewLayoutService.mjs run with a shots directory.
 The logo is read from the screenshot itself, so what is judged is what the
 browser drew: whether the logo sits in a box of another color than the header
 behind it, and whether enough of it stands out from that header to read. Then,
@@ -17,7 +17,7 @@ import tempfile
 import numpy as np
 from PIL import Image
 
-from . import vision
+from ...autobuild import vision
 
 # A pixel this far from the header's color is not the header.
 APART = 30.0

@@ -1,6 +1,6 @@
 """What a customer can read on a business's own website that its preview does not say.
 
-    python3 -m scripts.autobuild.gate facts <slug> <site.json>
+    python3 -m scripts.services.previews.PreviewGateService facts <slug> <site.json>
 
 Every preview must carry what their own site tells a customer: their phones and
 addresses, license numbers, hours, the year they began, what they guarantee,

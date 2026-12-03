@@ -82,7 +82,7 @@
  *     body*          text font stack: "'Figtree', system-ui, sans-serif"
  *     fonts*         the Google Fonts stylesheet URL loading both
  *     logo           "/brands/<slug>/logo.webp", or null to set shortName in
- *                    type. Prepared by `python3 -m scripts.autobuild.gate logo`,
+ *                    type. Prepared by `python3 -m scripts.services.previews.PreviewGateService logo`,
  *                    which also prints the fields below
  *     logoMono       "/brands/<slug>/logo-mono.webp", the logo cut to one color,
  *                    drawn in its place on a ground its own colors would not

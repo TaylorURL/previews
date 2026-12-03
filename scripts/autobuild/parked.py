@@ -13,7 +13,7 @@ Run from a worktree of the previews repository cut from origin/main, with
 ROUTINE_DEADLINE_EPOCH saying when it is stopped.
 
 Only the building needs a model, so only the building has one. For each batch
-the run restores what the script made of every business (drafts.py) - or has
+the run restores what the script made of every business (DraftService.py) - or has
 the script build it again when it kept nothing, which now and then simply
 passes - and files a copy of the business's website beside it. Then one
 builder per business, a short `claude -p` of its own started from that draft
@@ -29,7 +29,7 @@ backlog): a run that finds enough letters already waiting builds nothing and
 says so, and a run stops starting batches once the wait is long enough.
 
 The review passes only a site clearly better than the business's own website
-(versus.py); one that is not stays parked with why, and each comparison's
+(PreviewVersusService.py); one that is not stays parked with why, and each comparison's
 scores are in the report's "versus", the run's lowest in "versus_lowest".
 
 The run's last line is the routine's status for routine-deliver.py:
@@ -52,10 +52,13 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from ..services.letters.LetterCountService import line as letter_count_line
-from . import collect, drafts, gate, review, versus, vision
-from .__main__ import ROOT
-from .build import Parked, build
-from .check import all_checks
+from ..services.websites import WebsiteService as collect
+from ..services.drafts import DraftService as drafts
+from ..services.previews import PreviewGateService as gate, PreviewReviewService as review, PreviewVersusService as versus
+from . import vision
+from ..services.brands.BrandBatchService import ROOT
+from ..services.brands.BrandBuildService import Parked, build
+from ..services.brands.BrandCheckService import all_checks
 from .letter import letter_for
 from .pipeline import HOUSTON, call, discard, git, land, log, park, routine, send_waiting, wait_live
 from .slug import slug_for

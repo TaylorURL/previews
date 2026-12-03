@@ -226,7 +226,7 @@ const HIGHLIGHT_ICONS = [
   [/file|document|paper|form|contract/, FileText],
   [/briefcase|career|professional/, Briefcase],
 ];
-/** The icon names the copy writer picks from (scripts/autobuild/write.py ICONS), each its own drawing. */
+/** The icon names the copy writer picks from (scripts/services/copy/CopyService.py ICONS), each its own drawing. */
 const ICON_NAMES = {
   family: Users,
   users: Users,

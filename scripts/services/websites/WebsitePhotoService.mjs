@@ -1,9 +1,9 @@
 // Every picture a browser shows on some pages of a business's own website,
 // for a site whose photos a plain fetch never sees: put on the page by
 // script, loaded lazily as it is scrolled, or drawn as a CSS background
-// (collect.py, drawn_images()).
+// (WebsiteService.py, drawn_images()).
 //
-//   node scripts/autobuild/photos.mjs <seconds> <url>...
+//   node scripts/services/websites/WebsitePhotoService.mjs <seconds> <url>...
 //
 // Opens each page in turn at a desktop size, scrolls it to the bottom so
 // lazy pictures load, and reads what it draws: each <img>'s current source
@@ -16,7 +16,7 @@
 // in the order the pages were given, each page's pictures largest first.
 
 import { chromium } from 'playwright-core';
-import { browserPath } from './browser.mjs';
+import { browserPath } from '../../autobuild/browser.mjs';
 
 const [seconds, ...urls] = process.argv.slice(2);
 const started = Date.now();

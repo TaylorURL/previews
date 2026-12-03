@@ -1,8 +1,8 @@
 // Every page of each named business's built site, photographed whole at
-// desktop and phone size, for the review (review.py) and the agents it sends
+// desktop and phone size, for the review (PreviewReviewService.py) and the agents it sends
 // to fix what the review finds.
 //
-//   node scripts/autobuild/shoot.mjs <dir> <slug>...
+//   node scripts/services/previews/PreviewShootService.mjs <dir> <slug>...
 //
 // Serves dist/ itself, so it needs `npm run build` first. Writes
 // <dir>/<slug>/<page>-desktop.png and <page>-phone.png, where <page> is
@@ -14,7 +14,7 @@ import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, relative } from 'node:path';
 import { chromium } from 'playwright-core';
-import { browserPath } from './browser.mjs';
+import { browserPath } from '../../autobuild/browser.mjs';
 
 const [dir, ...slugs] = process.argv.slice(2);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.woff2': 'font/woff2' };

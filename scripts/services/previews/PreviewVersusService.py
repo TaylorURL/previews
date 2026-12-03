@@ -1,11 +1,11 @@
 """Whether a preview is clearly better than the business's own website: the
 last gate before a site is stamped and its letter can go.
 
-    python3 -m scripts.autobuild.versus <slug> <their-website> [trade]
+    python3 -m scripts.services.previews.PreviewVersusService <slug> <their-website> [trade]
 
-The review (review.py) finds what is broken on a preview. This asks whether it
+The review (PreviewReviewService.py) finds what is broken on a preview. This asks whether it
 is worth sending at all. The preview's home page and the business's current one
-are each photographed the same way (capture.mjs): the top of the page on a
+are each photographed the same way (WebsiteCaptureService.mjs): the top of the page on a
 desktop screen and on a phone, which is all the letter's picture shows, and the
 whole desktop page. Both are shown to a model that sees, in an order set by the
 slug and without saying which is the preview, and it scores each from 1 to 10
@@ -53,9 +53,9 @@ from datetime import datetime, timezone
 
 from PIL import Image
 
-from . import vision
+from ...autobuild import vision
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 PICTURES = os.path.join(ROOT, ".autobuild", "versus")
 # Opus, not Fable: Fable draws on its own small share of the weekly limit, and
 # this gate runs for every preview in every review pass.
@@ -162,7 +162,7 @@ def log(*parts):
 
 
 def capture(jobs, folder):
-    """{name: target} photographed by capture.mjs into folder: {name: shots}.
+    """{name: target} photographed by WebsiteCaptureService.mjs into folder: {name: shots}.
     A target is a web address or dist:<slug>. A job the script never answered
     for is a page that did not open."""
     if not jobs:
@@ -170,7 +170,7 @@ def capture(jobs, folder):
     os.makedirs(folder, exist_ok=True)
     load = int(os.environ.get("PREVIEW_VERSUS_LOAD_SECONDS") or 30)
     try:
-        done = subprocess.run(["node", "scripts/autobuild/capture.mjs", folder, *[f"{n}={t}" for n, t in jobs.items()]],
+        done = subprocess.run(["node", "scripts/services/websites/WebsiteCaptureService.mjs", folder, *[f"{n}={t}" for n, t in jobs.items()]],
                               cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL,
                               timeout=len(jobs) * load * 5 + 120)
         seen = json.loads(done.stdout or "{}")
@@ -260,7 +260,7 @@ def _record(slug, business, ours_shots, theirs_shots):
 def judge(ours_shots, theirs_shots, business):
     """The preview against their site, one call: a record of a fixed shape with
     each site's scores and overall, the verdict ("pass", "fail" or "skipped")
-    and one or two plain reasons. ours_shots and theirs_shots are capture.mjs's
+    and one or two plain reasons. ours_shots and theirs_shots are WebsiteCaptureService.mjs's
     answer for each; theirs_shots that is None or not ok is a site that did not
     load. business has the slug, name, trade, town and website."""
     business = business or {}

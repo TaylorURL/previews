@@ -29,7 +29,7 @@ Commands:
                                    go by text.
                                    Refused until the review has passed the
                                    site as its brand file stands
-                                   (python3 -m scripts.autobuild.review SLUG)
+                                   (python3 -m scripts.services.previews.PreviewReviewService SLUG)
     live SLUG                      exit 0 when SLUG.taylorurl.com serves the
                                    business's own page
     shot SLUG                      capture the live preview at desktop and
@@ -239,7 +239,7 @@ def skip(prospect_id, reason):
 
 def reviewed(slug):
     """Whether the review passed this site as its brand file now stands: the
-    stamp review.py writes names the brand file it looked at, and says the
+    stamp PreviewReviewService.py writes names the brand file it looked at, and says the
     preview was found clearly better than the business's own website."""
     root = os.path.dirname(HERE)
     try:
@@ -259,7 +259,7 @@ def register(slug, prospect_id, letter_path):
     # No letter may point at a preview the review has not passed.
     if not reviewed(slug):
         sys.exit(f"the review has not passed {slug} as it stands, or found it not clearly better than the "
-                 f"business's own website: run npm run build, then python3 -m scripts.autobuild.review {slug}")
+                 f"business's own website: run npm run build, then python3 -m scripts.services.previews.PreviewReviewService {slug}")
     with open(letter_path) as handle:
         letter = json.load(handle)
     if not letter.get("subject") or len(letter.get("paragraphs") or []) < 2:
