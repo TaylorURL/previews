@@ -205,8 +205,6 @@ function actionsOf(b) {
 
 const deliveryOf = (b) => list(b.deliveryLinks).filter((d) => d?.label && d?.href);
 
-/* ------------------------------------------------------------------ parts */
-
 function PageHead({ eyebrow, title, text, children }) {
   return (
     <section className="border-b border-line bg-surface">
@@ -331,8 +329,6 @@ function MenuItem({ item }) {
     </li>
   );
 }
-
-/* ------------------------------------------------------------------ home */
 
 function Hero({ b, tel, actions, hasMenu }) {
   const shade = {
@@ -562,8 +558,6 @@ function Home({ b, tel, actions, sections, today }) {
     </>
   );
 }
-
-/* ------------------------------------------------------------------ pages */
 
 function MenuPage({ b, tel, actions, sections }) {
   const stick = b.preview ? 'top-[116px] lg:top-[132px]' : 'top-[72px] lg:top-[88px]';
@@ -806,8 +800,6 @@ function ContactPage({ b, tel, today }) {
     </>
   );
 }
-
-/* ------------------------------------------------------------------- root */
 
 export default function RestaurantView({ b, path = '' }) {
   const today = useRestaurantToday();
