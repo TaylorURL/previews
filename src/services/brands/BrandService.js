@@ -1,11 +1,5 @@
-/**
- * Which business a request is dressed as.
- *
- * The subdomain names it. A template's name (plumbing, roofing, salon...) is
- * that template's own sample business; any other label is a prospect's slug, a file in
- * src/brands, as in wedgeworthplumbing.taylorurl.com. Anywhere else - a
- * Vercel preview URL, localhost - `?b=` names it instead.
- */
+/** The subdomain names the business: a template's name is its sample, any other is a slug.
+ * Off the real subdomains (Vercel preview, localhost), `?b=` names it. */
 
 // Each brand file is its own chunk, fetched only by the page that is dressed in
 // it, so a page carries one business rather than every business on the list.
@@ -29,11 +23,8 @@ export function resolveSlug(location = window.location) {
   return null;
 }
 
-/**
- * Which page of the business's site is asked for, '' being the home page. A
- * prerendered page names its own; on a subdomain it is the address path; on a
- * preview URL or localhost `?p=` names it.
- */
+/** The page asked for, '' being home: a prerendered page names its own, a subdomain uses the
+ * path, and a preview URL or localhost uses `?p=`. */
 export function resolvePath(location = window.location) {
   if (typeof window.__PATH__ === 'string') return window.__PATH__;
   const asked = new URLSearchParams(location.search).get('p');
