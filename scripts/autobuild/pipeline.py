@@ -1,44 +1,5 @@
-"""The scripted preview run: every prospect whose third letter is due, built,
-checked, reviewed, landed, proved live and - when sending is on - sent. A
-business that fails any check is parked with the reason, and the preview
-session builds only those.
-
-The review (PreviewReviewService.py) looks at every page of each built site and sends an
-agent to fix what it finds in the template or the builder, where the fault
-comes from, before anything lands, then sets each site beside the business's
-own website (PreviewVersusService.py) and passes only one clearly better than it; a site it
-has not passed is never registered, so its letter never goes. Each site's
-scores against its business's own site are in the report's "versus", and the
-run's lowest in "versus_lowest", for a person to look at.
-
-    ~/.claude/tools/with-credential.py \\
-      supabase-service-role-sunday=SUPABASE_SERVICE_ROLE_KEY \\
-      taylorurl-cron-secret=CRON_SECRET \\
-      -- python3 -m scripts.autobuild.pipeline [--dry] [--send] [--catch-up] [--batch N] [--limit N]
-
-Run from a worktree of the previews repository cut from origin/main. It
-works the due list oldest first, a batch at a time, and stops starting batches
-when the deadline is near, so whatever is left heads the next run's list.
-
---dry builds and checks into the worktree and lands, registers and sends
-nothing. --send sends the letters of the sites it proved live, within the
-day's ceiling; without it a live site is registered and waits for a run that
-sends.
-
-While the outreach catch-up is open (taylorurl-com
-lib/outreach/sending/catch-up.js), the letters it holds - sites registered
-before it opened whose letter had not gone - go from its opening rather than
-from 8:00, outside the day's ceiling, and ahead of anything built. --catch-up
-sends those and nothing else and builds nothing, which is how the 7:00 session
-sends them before its turn while it holds the lock this script runs under.
-
-A business the studio holds a number for and no address is built for ahead of
-the letters' businesses while fewer than forty of their sites wait to be sent,
-and its site is sent by text rather than by letter
-(taylorurl-com lib/outreach/sending/texts.js): only once texting is switched on
-and its start has passed, 9:00 to 17:00 Houston time Monday to Saturday, and
-within the text line's own daily cap. Texts spend none of the letters' ceiling.
-"""
+"""The scripted preview run: builds, checks, reviews, lands and (with --send) sends every
+prospect whose third letter is due. A business that fails a check is parked with why."""
 
 import os
 
@@ -157,12 +118,8 @@ VERSUS_MINUTES = 10
 
 
 def build_batch(rows, keep=True):
-    """Builds, checks and reviews each business; returns the ones that passed,
-    the parked ones, the ones not reached before the batch had to land, and
-    what the review fixed and found: {"fixes": [sentences], "changed": [paths],
-    "versus": {slug: its comparison with the business's own site}}. With
-    keep, what was made of each parked business is kept as its draft
-    (DraftService.py), for the morning run to finish rather than start again."""
+    """Builds, checks and reviews each business. Returns passed, parked and unbuilt ones, plus
+    the review's fixes. With keep, parked work is saved as a draft for the morning run."""
     passed, parked, unbuilt = [], [], []
     fixed = {"fixes": [], "changed": [], "versus": {}}
     for row in rows:
@@ -240,9 +197,8 @@ def build_batch(rows, keep=True):
 
 
 def merge(url, minutes=30):
-    """Squash-merges a pull request into main once its `check` passes, and says
-    whether it merged. It waits on the pull request itself rather than asking
-    GitHub to auto-merge, so it works whether or not the repo allows that."""
+    """Squash-merges a pull request into main once its `check` passes, and says whether it
+    merged. It waits on the PR itself, so it works without auto-merge."""
     end = time.time() + minutes * 60
     while time.time() < end:
         state, check = (gh("pr", "view", url, "--json", "state,statusCheckRollup", "--jq",
@@ -298,20 +254,15 @@ def land(passed, branch, fixed=None):
     # check out main here, which the primary checkout already holds.
     if merge(url):
         git("push", "origin", "--delete", branch, check=False)
-    # What comes after landing reads the files that just landed: the letter is
-    # written from the brand file, and LetterService.py's register refuses a site
-    # whose brand file no longer hashes to the one the review stamped. So the
-    # checkout is moved to main as it stands after the merge, which is
-    # fetched first - detaching on the origin/main this run started from
-    # takes the new sites straight back out of the checkout.
+    # After landing, the letter and register step read the landed brand files, so the checkout
+    # is fetched and moved to main as it stands after the merge.
     git("fetch", "origin", check=False)
     git("checkout", "--detach", "origin/main", check=False)
     gone = [p["slug"] for p in passed
             if not os.path.exists(os.path.join(ROOT, "src", "brands", f"{p['slug']}.json"))]
     if gone:
-        # The merge has not reached origin/main, so the branch's own commit
-        # is what still holds these sites; registering from a checkout that has
-        # lost them cannot work.
+        # The merge has not reached origin/main yet, so the branch's own commit still holds these
+        # sites; registering needs them.
         log("the checkout does not hold what it landed, so it goes back to the branch:", ", ".join(gone))
         git("checkout", "--detach", branch, check=False)
     git("branch", "-D", branch, check=False)
@@ -350,18 +301,14 @@ def ceiling(row):
     return row["daily_cap"] if row["sending_enabled"] else 0
 
 
-# The stages the send job turns a letter away at (barred() in
-# api/outreach/previews.js), so a site whose business stands at one is not
-# offered to it again on every run.
+# The stages at which the send job turns a letter away (barred() in
+# api/outreach/previews.js), so those sites are not offered again every run.
 CLOSED = {"replied", "unsubscribed", "bounced", "undeliverable"}
 
 
 def unsent():
-    """Registered, live sites whose letter or text has not gone, oldest first.
-    A business the text line has refused is left out: its number cannot take
-    the text, and asking again would only be refused again. So is a letter's
-    business whose address bounced or was refused, or that has replied or
-    unsubscribed: the send job would turn it away again."""
+    """Registered, live sites whose letter or text has not gone, oldest first. Numbers the text
+    line refused and bounced, replied or unsubscribed businesses are left out."""
     rows = routine.rest(
         "GET",
         "preview_sites?select=slug,prospect_id,created_at,channel,"
@@ -396,13 +343,8 @@ def send_waiting(report, held_only=False):
 
 
 def send_texts(report, row, sites):
-    """Sends the first text of each site filed to go by text.
-
-    Only while the text line is open: texting switched on, its start passed,
-    inside its hours and within its daily cap, which follow-ups spend too. The
-    endpoint holds the same line and answers 503 when it is shut, so this only
-    keeps the run from asking when the answer is already known.
-    """
+    """Sends the first text for each site set to go by text, only while texting is on, in its
+    hours and under its daily cap."""
     if not sites:
         return
     now = datetime.now(HOUSTON)
@@ -430,13 +372,8 @@ def send_texts(report, row, sites):
 
 
 def send_letters(report, row, sites, held_only):
-    """Sends the registered sites whose letter has not gone.
-
-    A catch-up's held letters go first and outside the ceiling, from the
-    catch-up's opening. The rest go inside the window and within what the
-    ceiling has left, which the held letters do not spend. held_only sends the
-    held letters alone.
-    """
+    """Sends registered sites whose letter has not gone. A catch-up's held letters go first,
+    outside the daily cap; held_only sends only those."""
     now = datetime.now(HOUSTON)
     opened, active = routine.catch_up(row)
     # The catch-up moves the opening forward for its held letters alone; the
@@ -465,10 +402,8 @@ def send_letters(report, row, sites, held_only):
                 room -= 1
         else:
             report["not_sent"].append({"slug": site["slug"], "why": out[-200:]})
-            # A 502 is the send job failing outright, which is the mail path
-            # refusing rather than anything about this letter. In a catch-up the
-            # site's endpoint closes the catch-up on that refusal, and nothing
-            # more is offered to the mailbox from this run.
+            # A 502 means the mail path refused, not a problem with this letter. In a catch-up that
+            # closes the catch-up, and nothing more is sent this run.
             if active and re.search(r": 502 ", out):
                 report["notes"].append("the mail server refused a letter during the catch-up, so no further letter went")
                 break
@@ -494,8 +429,7 @@ def main(argv):
     if args.send and not args.dry and catching_up():
         send_waiting(report, held_only=True)
     rows = [r for r in routine.due() if not r.get("parked_at") and r["industry"] in AUTOMATED]
-    # A letter's site is built only while the mailbox is near it: one built
-    # days before the mailbox has room for its letter only waits. The text
+    # A letter's site is built only when the mailbox is close to having room for it. The text
     # line keeps its own limit in routine.due().
     if not args.dry:
         held = routine.backlog()
@@ -508,9 +442,8 @@ def main(argv):
     log(f"{len(rows)} due for a scripted build")
     stamp = datetime.now(HOUSTON).strftime("%Y%m%d-%H%M")
     n = 0
-    # A batch of four takes about forty minutes from its first build to its
-    # last registration when the review sends for a fix, the deploy wait
-    # included, so none starts later than that.
+    # A batch of four takes about forty minutes from first build to last registration, so no
+    # batch starts later than that before the deadline.
     reserve = int(os.environ.get("PIPELINE_BATCH_MINUTES") or 40) * 60
     while rows and time.time() < deadline() - reserve:
         batch, rows = rows[:args.batch], rows[args.batch:]
