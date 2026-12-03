@@ -1,15 +1,5 @@
-"""Proves the fact sheet and the written copy keep only what is true, with no model asked.
-
-    python3 -m scripts.services.facts.__tests__.test_FactService
-
-What a model returns is stood in for here, so this runs anywhere in a second:
-a fact sheet's items are kept only when their quote is on the page they name
-and says what they claim; a written line only when every number, name and
-claim word in it is in the facts; Google reviews are read from a Places answer
-recorded in the shape Place Details (New) documents, four and five stars only,
-quoted as written with the author's first name and last initial; and the check
-refuses a review, a phone line or a written line that is not proved.
-"""
+"""Proves the fact sheet and written copy keep only what is true, with model answers faked.
+python3 -m scripts.services.facts.__tests__.test_FactService"""
 
 import io
 import json
@@ -209,9 +199,8 @@ SERVICES = """<html><body><main>
 
 
 def the_services():
-    """Words under the wrong heading go to the service they name in full, a
-    service said shorter than a described one is said once, before the fact
-    sheet and after it, and a shortened "workman's comp" is said in full."""
+    """Words under the wrong heading go to the service they name in full, a shorter name is said
+    once, and "workman's comp" is written out in full."""
     pages = [collect.read_page("https://fortress.test/services", SERVICES)]
     got = {s["title"]: s["text"] for s in compose.services_of(pages, compose.VOCAB["hvac"], "Fortress Electric", None, described_first=True)}
     assert "interlock" in (got.get("Portable Generator Interlock Installation") or ""), got
