@@ -1,7 +1,4 @@
-/**
- * Colors worked out from the brand file, so a navy club and a lime kart track
- * both get legible buttons, links and stickers without a color per brand.
- */
+/** Colors worked out from the brand file, so any brand color gets legible buttons and stickers. */
 
 function rgb(hex = '') {
   const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex).trim());
@@ -35,10 +32,7 @@ export function onColor(hex) {
   return contrast(c, [255, 255, 255]) >= contrast(c, INK) ? '#ffffff' : '#111827';
 }
 
-/**
- * `hex` as it is drawn for words on a white ground: the color itself when it
- * already reads there, otherwise darkened until it does.
- */
+/** `hex` for words on white: as it is if it reads there, else darkened until it does. */
 export function readableOnWhite(hex, target = 4.5) {
   const c = rgb(hex);
   if (!c) return hex || '#111827';
