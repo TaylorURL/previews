@@ -119,8 +119,6 @@ export function pages(b) {
   ];
 }
 
-/* ------------------------------------------------------------------ shared */
-
 function Crumbs({ trail }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
@@ -420,8 +418,6 @@ function Footer({ b }) {
     </footer>
   );
 }
-
-/* ------------------------------------------------------------------- pages */
 
 function Home({ b, cats }) {
   const rating = ratingLine(b);
@@ -948,8 +944,6 @@ function Estimate({ b, cats }) {
     </main>
   );
 }
-
-/* -------------------------------------------------------------------- root */
 
 export default function FlooringView({ b, path = '' }) {
   const cats = categoriesOf(b);
