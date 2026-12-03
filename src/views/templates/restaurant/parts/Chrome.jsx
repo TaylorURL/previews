@@ -140,10 +140,8 @@ export function Header({ b, nav, current, tel, actions, hasMenu, today }) {
   );
 }
 
-/**
- * The closing call to action, on every page but contact: the restaurant's own
- * words when the brand gives them, its address when it does not.
- */
+/** The closing call to action, on every page but contact: the restaurant's own words when the
+ * brand gives them, else its address. */
 export function Band({ b, tel, actions }) {
   const title = b.band?.title || 'Come hungry';
   const text = b.band?.text || `${b.address}, ${b.town}, ${b.state}${b.zip ? ` ${b.zip}` : ''}`;
