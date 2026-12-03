@@ -3,17 +3,16 @@
     ~/bin/with-credential.py supabase-service-role-sunday=SUPABASE_SERVICE_ROLE_KEY \\
       -- python3 -m scripts.services.letters.LetterCountService
 
-Run from the previews checkout. It only reads. For each week of sending in the
-last WEEKS weeks, and for all of them together, it counts the first preview
-letters sent by email and the people who wrote back (opt-outs counted apart),
-split again by letter version and by layout family. Payments are written as
-null: nothing yet links a payment to a letter. The answer replaces COUNTS by rename, so the file never grows,
-and the morning previews report shows one line of it (line()).
+Run from the previews checkout. It only reads. Over the last WEEKS weeks it
+counts the preview letters sent by email, the people who wrote back and the
+opt-outs. Payments are written as null: nothing yet links a payment to a
+letter. The answer replaces COUNTS by rename, so the file never grows, and the
+morning previews report shows one line of it (line()).
 
 Where each count comes from:
   letters   preview_sites.sent_at, channel email
   replies   outreach_prospects.replied_at after the letter went; the watcher
-            stamps it for a person's reply or an opt-out, never an auto-reply,
+            stamps it for a person's reply or an opt-out, never an auto-reply
   opt-outs  outreach_prospects.stage "unsubscribed", with or without
             replied_at, counted in the window of the letter's sent_at
 
@@ -26,7 +25,6 @@ import importlib.util
 import json
 import os
 import stat
-import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -64,11 +62,6 @@ def read_all(db, path):
     raise RuntimeError(f"{path.split('?')[0]} has more than {MOST_PAGES * PAGE} rows")
 
 
-def week_of(moment):
-    year, week, _ = moment.astimezone(HOUSTON).isocalendar()
-    return f"{year}-W{week:02d}"
-
-
 def tally(rows):
     # Payments are not counted: no payment row (leads, proposals, projects, Stripe)
     # carries a letter prospect's id. A real count needs the Stripe webhook to store
@@ -77,18 +70,11 @@ def tally(rows):
             "opt_outs": sum(row["opted_out"] for row in rows), "paid": None}
 
 
-def split(rows, key):
-    groups = {}
-    for row in rows:
-        groups.setdefault(row[key], []).append(row)
-    return {name: tally(group) for name, group in sorted(groups.items())}
-
-
 def count(db, now):
     start = (now.astimezone(HOUSTON) - timedelta(weeks=WEEKS - 1)).date()
     start -= timedelta(days=start.weekday())
     since = datetime(start.year, start.month, start.day, tzinfo=HOUSTON).astimezone(timezone.utc)
-    sites = read_all(db, "preview_sites?select=id,prospect_id,industry,sent_at,version:letter->version"
+    sites = read_all(db, "preview_sites?select=id,prospect_id,sent_at"
                          f"&channel=eq.email&sent_at=gte.{since.isoformat().replace('+00:00', 'Z')}&order=id")
     ids = sorted({str(site["prospect_id"]) for site in sites if site.get("prospect_id")})
     prospects = {}
@@ -103,18 +89,10 @@ def count(db, now):
         replied = db.instant(prospect.get("replied_at"))
         wrote = bool(replied and replied >= sent)
         # A link unsubscribe sets only the stage, with no time, so it counts in the
-        # week of the letter; an unsubscribe can only follow contact.
+        # window of the letter; an unsubscribe can only follow contact.
         opted_out = prospect.get("stage") == "unsubscribed"
-        rows.append({"week": week_of(sent), "version": str(site.get("version") or "older"),
-                     "industry": site.get("industry") or "unknown", "replied": wrote and not opted_out,
-                     "opted_out": opted_out})
-
-    weeks = [week_of(datetime(start.year, start.month, start.day, 12, tzinfo=HOUSTON) + timedelta(weeks=n))
-             for n in range(WEEKS)]
-    return {"written_at": now.isoformat(), "weeks_counted": WEEKS, "since": start.isoformat(),
-            "total": tally(rows),
-            "weeks": [dict(week=week, **tally([row for row in rows if row["week"] == week])) for week in weeks],
-            "by_version": split(rows, "version"), "by_industry": split(rows, "industry")}
+        rows.append({"replied": wrote and not opted_out, "opted_out": opted_out})
+    return {"written_at": now.isoformat(), "weeks_counted": WEEKS, "total": tally(rows)}
 
 
 def write(found, path=None):
