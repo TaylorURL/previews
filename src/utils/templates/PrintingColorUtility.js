@@ -1,8 +1,4 @@
-/**
- * The text color that reads on a brand color: the brand's ink on a light
- * fill, white on a dark one. Read from the brand file, so a yellow shop and
- * a navy one both get legible buttons without a color set per brand.
- */
+/** The text color that reads on a brand color: the brand's ink on a light fill, white on dark. */
 export function onColor(hex = '') {
   const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
   if (!m) return '#fff';
