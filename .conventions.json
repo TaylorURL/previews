@@ -7,7 +7,7 @@
   "keepWhy": {
     "scripts/autobuild/pipeline.py": "The Pi runs it by module name from a job this repo does not hold: bradley-t-t/intelligence error-reporting/services/previews/previews-run.sh line 55 (python3 -m scripts.autobuild.pipeline --catch-up) and previews-pipeline-run.sh line 70 (--send), installed as ~/bin on the Pi and fired by the Pi crontab line 'previews' at 10,40 past every hour. It moves to scripts/services/previews/PreviewPipelineService.py together with those lines (checklist Task 15).",
     "scripts/autobuild/parked.py": "The Pi's weekday-morning run calls it by module name: intelligence error-reporting/services/previews/previews-run.sh line 85 (python3 -m scripts.autobuild.parked), fired through previews-all-run.sh. It moves to scripts/services/previews/PreviewParkedService.py together with that line (checklist Task 15).",
-    "scripts/autobuild/__init__.py": "Makes scripts.autobuild the package the two kept modules above are run from by the Pi; deleted with them in Task 10.",
+    "scripts/autobuild/__init__.py": "Makes scripts.autobuild the package the two kept modules above are run from by the Pi; deleted with them in checklist Task 15.",
     "src/brands": "Named by jobs this repo does not hold: intelligence previews-run.sh line 76 and previews-pipeline-run.sh line 53 (git clean -fdq src/brands public/brands before each build) and error-reporting/bin/preview-letters.py line 242 (git show origin/main:src/brands/<slug>.json). It moves to src/constants/brands/ together with those lines (checklist Task 15)."
   }
 }
