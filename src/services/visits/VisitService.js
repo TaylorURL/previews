@@ -19,10 +19,8 @@ function automated() {
   return navigator.webdriver || BOTS.test(navigator.userAgent) || !navigator.languages?.length;
 }
 
-// The view is counted by the studio's API rather than straight in the
-// database, so the visit's network can be checked first: a mail scanner opening
-// the link runs a real browser and waits out any timer, and only where it
-// connects from gives it away.
+// Counted by the studio's API, not the database directly, so it can check the visit's network:
+// a mail scanner runs a real browser and waits out timers, and only its network gives it away.
 const VIEW_ENDPOINT = 'https://www.taylorurl.com/api/preview-view';
 
 function send(brand) {
@@ -34,21 +32,14 @@ function send(brand) {
   }
 }
 
-/**
- * Whether this visit is one that counts as a prospect's: a preview rather than
- * a sample, not one of the studio's own browsers, and not an automated one. The
- * view count and the behaviour tracker both ask this, so they agree on who is
- * a prospect.
- */
+/** Whether this visit is a prospect's: a preview, not the studio's own browser, not automated.
+ * The view count and the tracker both ask this, so they agree. */
 export function counts(brand) {
   return Boolean(brand?.preview) && !ours() && !automated();
 }
 
-/**
- * Calls `then` once the page has actually been looked at: on screen for a few
- * seconds, or scrolled, tapped or clicked. Anything that loads the page and
- * leaves never reaches it.
- */
+/** Calls `then` once the page is really looked at: on screen a few seconds, or scrolled,
+ * tapped or clicked. A page loaded and left never reaches it. */
 export function whenLooked(then) {
   let done = false;
   let timer = null;
@@ -70,12 +61,7 @@ export function whenLooked(then) {
   watch();
 }
 
-/**
- * Counts a prospect looking at their preview: once per visit, in a real
- * browser, after the page has actually been looked at. The studio's own
- * browsers, automated ones and anything that loads the page and leaves are not
- * counted. Fire and forget.
- */
+/** Counts a prospect viewing their preview, once per visit, after the page is really looked at. */
 const watching = new Set();
 
 export function recordView(brand) {
