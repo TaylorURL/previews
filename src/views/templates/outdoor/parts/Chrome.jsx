@@ -7,8 +7,8 @@ import { ArrowRight, ChevronDown, Clock3, Languages, Mail, MapPin, Menu, Phone, 
 import { mapsHref, telHref } from '../../../../utils/brands/BrandUtility.js';
 import { BrandLogo } from '../../../../components/brands/BrandLogo.jsx';
 import { StudioCredit } from '../../../../components/studio/StudioCredit.jsx';
-import { areaOf, askOf, list, phonesOf } from '../../../../templates/outdoor/util.js';
-import { Go, btnLine, btnMain, wrap } from '../../../../templates/outdoor/ui.jsx';
+import { areaOf, askOf, list, phonesOf } from '../../../../utils/templates/OutdoorUtility.js';
+import { Go, btnLine, btnMain, wrap } from './UI.jsx';
 
 /** The business's other lines and languages, above the header, when it has any. */
 export function LineStrip({ b }) {

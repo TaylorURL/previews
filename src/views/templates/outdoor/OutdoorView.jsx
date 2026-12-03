@@ -133,9 +133,9 @@ import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
 import { EmergencyStrip, Footer, Header, LineStrip, MobileBar } from './parts/Chrome.jsx';
 import Gallery from './parts/Gallery.jsx';
 import { HomeHero, PageHero } from './parts/Hero.jsx';
-import { AboutBlock, ClosingBand, Estimate, EstimateForm, Faqs, Promo, Reviews, Services, Steps } from '../../../templates/outdoor/Sections.jsx';
-import { Actions, Eyebrow, Unbroken, WithArrow, h2, lead, pad, wrap } from '../../../templates/outdoor/ui.jsx';
-import { areaOf, askOf, contrast, darkActionOf, deepOf, galleryOf, groupsOf, list, onColor, phonesOf } from '../../../templates/outdoor/util.js';
+import { AboutBlock, ClosingBand, Estimate, EstimateForm, Faqs, Promo, Reviews, Services, Steps } from './parts/Sections.jsx';
+import { Actions, Eyebrow, Unbroken, WithArrow, h2, lead, pad, wrap } from './parts/UI.jsx';
+import { areaOf, askOf, contrast, darkActionOf, deepOf, galleryOf, groupsOf, list, onColor, phonesOf } from '../../../utils/templates/OutdoorUtility.js';
 
 /** The pages beyond home: one per service group, about, contact. */
 export function pages(b) {

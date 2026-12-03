@@ -163,10 +163,10 @@
 import { Ticket, Trophy } from 'lucide-react';
 import { brandVars, displayVars, telHref } from '../../../utils/brands/BrandUtility.js';
 import { Facts } from '../../../components/facts/Facts.jsx';
-import { CtaBand, Footer, Header, MobileBar } from '../../../templates/recreation/chrome.jsx';
-import { onColor, readableOnWhite } from '../../../templates/recreation/color.js';
-import { AboutPage, ContactPage, HomePage, PartiesPage, ProgramPage, ProgramsPage } from '../../../templates/recreation/pages.jsx';
-import { keepQuery, list, paras } from '../../../templates/recreation/ui.jsx';
+import { CtaBand, Footer, Header, MobileBar } from './parts/Chrome.jsx';
+import { onColor, readableOnWhite } from '../../../utils/templates/RecreationColorUtility.js';
+import { AboutPage, ContactPage, HomePage, PartiesPage, ProgramPage, ProgramsPage } from './parts/Pages.jsx';
+import { keepQuery, list, paras } from './parts/UI.jsx';
 
 const KIND = {
   sports: {

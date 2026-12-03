@@ -2,8 +2,8 @@
  * The outdoor template's type, buttons and small pieces, shared by its pages.
  */
 import { ArrowRight, Phone } from 'lucide-react';
-import { telHref } from '../../utils/brands/BrandUtility.js';
-import { askOf, unbrokenWords } from './util.js';
+import { telHref } from '../../../../utils/brands/BrandUtility.js';
+import { askOf, unbrokenWords } from '../../../../utils/templates/OutdoorUtility.js';
 
 export const wrap = 'mx-auto w-full max-w-page px-gutter';
 export const pad = 'py-[clamp(4.5rem,9vw,7.5rem)]';

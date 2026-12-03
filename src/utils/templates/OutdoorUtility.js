@@ -3,8 +3,8 @@
  * the photos its gallery is made of, the words its main action uses, and the
  * colors its dark grounds and buttons are painted in.
  */
-import { luminance } from '../../utils/colors/ColorUtility.js';
-import { hexOr, mixHex } from '../../utils/colors/ColorUtility.js';
+import { luminance } from '../colors/ColorUtility.js';
+import { hexOr, mixHex } from '../colors/ColorUtility.js';
 
 export const list = (v) => (Array.isArray(v) ? v : []);
 export const groupsOf = (b) => list(b.groups).filter((g) => g?.slug && g?.title);

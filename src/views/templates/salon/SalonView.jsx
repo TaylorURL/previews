@@ -87,8 +87,8 @@ import { Img } from '../../../components/images/Img.jsx';
 import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
 import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
 import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
-import { onColor } from '../../../templates/salon/color.js';
-import { SOCIAL } from '../../../templates/salon/icons.jsx';
+import { onColor } from '../../../utils/templates/SalonColorUtility.js';
+import { SOCIAL } from './parts/Icons.jsx';
 
 const wrap = 'mx-auto w-full max-w-page px-gutter';
 const pad = 'py-[clamp(4.5rem,10vw,8.5rem)]';

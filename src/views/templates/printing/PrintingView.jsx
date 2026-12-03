@@ -156,7 +156,7 @@ import { Img } from '../../../components/images/Img.jsx';
 import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
 import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
 import { hexOr } from '../../../utils/colors/ColorUtility.js';
-import { onColor } from '../../../templates/printing/color.js';
+import { onColor } from '../../../utils/templates/PrintingColorUtility.js';
 
 const CATEGORY_ICONS = {
   card: IdCard,

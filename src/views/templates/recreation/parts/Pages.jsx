@@ -1,8 +1,8 @@
 import { ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Phone, Quote, ShieldCheck, Star, Trophy, Users } from 'lucide-react';
-import { mapsHref, ratingLine } from '../../utils/brands/BrandUtility.js';
-import { EnquiryForm } from '../../components/enquiries/EnquiryForm.jsx';
-import { Img } from '../../components/images/Img.jsx';
-import { Stars } from '../../components/reviews/ReviewQuotes.jsx';
+import { mapsHref, ratingLine } from '../../../../utils/brands/BrandUtility.js';
+import { EnquiryForm } from '../../../../components/enquiries/EnquiryForm.jsx';
+import { Img } from '../../../../components/images/Img.jsx';
+import { Stars } from '../../../../components/reviews/ReviewQuotes.jsx';
 import {
   Chips,
   Confetti,
@@ -26,7 +26,7 @@ import {
   pt,
   solid,
   wrap,
-} from './ui.jsx';
+} from './UI.jsx';
 
 const GRID = { 1: 'max-w-xl', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 xl:grid-cols-4' };
 

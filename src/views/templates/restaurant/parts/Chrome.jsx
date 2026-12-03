@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, Mail, MapPin, Menu, Navigation, Phone, X } from 'lucide-react';
-import { mapsHref } from '../../utils/brands/BrandUtility.js';
-import { BrandLogo } from '../../components/brands/BrandLogo.jsx';
-import { StudioCredit } from '../../components/studio/StudioCredit.jsx';
-import { list } from './menu.js';
-import { Eyebrow, HoursTable, Socials, away, ghost, h2, label, light, outline, solid, wrap } from './ui.jsx';
+import { mapsHref } from '../../../../utils/brands/BrandUtility.js';
+import { BrandLogo } from '../../../../components/brands/BrandLogo.jsx';
+import { StudioCredit } from '../../../../components/studio/StudioCredit.jsx';
+import { list } from '../../../../utils/templates/RestaurantMenuUtility.js';
+import { Eyebrow, HoursTable, Socials, away, ghost, h2, label, light, outline, solid, wrap } from './UI.jsx';
 
 /** The phone number on a narrow screen is just "Call"; wider, the number itself. */
 export function CallLabel({ b }) {

@@ -36,13 +36,13 @@ import {
   Users,
   Wrench,
 } from 'lucide-react';
-import { mapsHref, ratingLine, telHref } from '../../utils/brands/BrandUtility.js';
-import { EnquiryForm } from '../../components/enquiries/EnquiryForm.jsx';
-import { Img } from '../../components/images/Img.jsx';
-import { Stars } from '../../components/reviews/ReviewQuotes.jsx';
+import { mapsHref, ratingLine, telHref } from '../../../../utils/brands/BrandUtility.js';
+import { EnquiryForm } from '../../../../components/enquiries/EnquiryForm.jsx';
+import { Img } from '../../../../components/images/Img.jsx';
+import { Stars } from '../../../../components/reviews/ReviewQuotes.jsx';
 import Topo from './Topo.jsx';
-import { areaOf, askOf, list, phonesOf } from './util.js';
-import { Eyebrow, Unbroken, WithArrow, display, h2, lead, pad, wrap } from './ui.jsx';
+import { areaOf, askOf, list, phonesOf } from '../../../../utils/templates/OutdoorUtility.js';
+import { Eyebrow, Unbroken, WithArrow, display, h2, lead, pad, wrap } from './UI.jsx';
 
 /** A highlight's icon word, as the brand file writes it, to the drawing for it; anything else gets a check. */
 const ICONS = {

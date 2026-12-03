@@ -2,8 +2,6 @@
  * Reading the hours rows of a brand file - [["Mon – Thu", "11 AM – 9 PM"], ...] -
  * as days of the week, so the page can mark today's row.
  */
-import { useEffect, useState } from 'react';
-
 const KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
 /** The days of the week (0 is Sunday) a label such as "Mon – Fri" or "Saturday" covers. */
@@ -31,17 +29,7 @@ export function daysOf(label = '') {
 export const isClosed = (time) => !time || /closed/i.test(time);
 
 /** Today's day of the week where the restaurant is, in Houston. */
-function todayInHouston(now = new Date()) {
+export function todayInHouston(now = new Date()) {
   const name = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'America/Chicago' }).format(now);
   return KEYS.indexOf(name.slice(0, 3).toLowerCase());
-}
-
-/**
- * Today's day of the week, known only once the page is in a browser, so the
- * prerendered page and the live one agree on first paint.
- */
-export function useToday() {
-  const [today, setToday] = useState(null);
-  useEffect(() => setToday(todayInHouston()), []);
-  return today;
 }

@@ -181,11 +181,11 @@ import { EnquiryForm } from '../../../components/enquiries/EnquiryForm.jsx';
 import { Facts } from '../../../components/facts/Facts.jsx';
 import { Img } from '../../../components/images/Img.jsx';
 import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
-import { Band, CallLabel, Footer, Header, MobileBar } from '../../../templates/restaurant/chrome.jsx';
-import { hexOr, liftOn, mix, onColor, readable } from '../../../templates/restaurant/color.js';
-import { useToday } from '../../../templates/restaurant/hours.js';
-import { featuredOf, list, paragraphs, priceOf, sectionsOf } from '../../../templates/restaurant/menu.js';
-import { Eyebrow, HoursTable, Socials, Tags, away, ghost, h2, hasSocial, label, outline, pad, solid, wrap } from '../../../templates/restaurant/ui.jsx';
+import { Band, CallLabel, Footer, Header, MobileBar } from './parts/Chrome.jsx';
+import { hexOr, liftOn, mix, onColor, readable } from '../../../utils/templates/RestaurantColorUtility.js';
+import { useRestaurantToday } from '../../../hooks/templates/useRestaurantToday.js';
+import { featuredOf, list, paragraphs, priceOf, sectionsOf } from '../../../utils/templates/RestaurantMenuUtility.js';
+import { Eyebrow, HoursTable, Socials, Tags, away, ghost, h2, hasSocial, label, outline, pad, solid, wrap } from './parts/UI.jsx';
 
 const hasAbout = (b) => Boolean(b.about?.title && paragraphs(b.about.text).length);
 const offersCatering = (b) => Boolean(b.catering?.text || b.serviceOptions?.catering);
@@ -810,7 +810,7 @@ function ContactPage({ b, tel, today }) {
 /* ------------------------------------------------------------------- root */
 
 export default function RestaurantView({ b, path = '' }) {
-  const today = useToday();
+  const today = useRestaurantToday();
   const tel = telHref(b.phone);
   const sections = sectionsOf(b);
   const hasMenu = sections.length > 0;

@@ -164,7 +164,7 @@ import {
   telling,
   toneOf,
 } from '../../../utils/brands/BrandFactUtility.js';
-import { onCharcoal, onColor, townId } from '../../../templates/roofing/color.js';
+import { onCharcoal, onColor, townId } from '../../../utils/templates/RoofingColorUtility.js';
 
 const GROUPS = [
   ['residential', 'Residential'],

@@ -1,6 +1,6 @@
 import { Star } from 'lucide-react';
-import { daysOf, isClosed } from './hours.js';
-import { list } from './menu.js';
+import { daysOf, isClosed } from '../../../../utils/templates/RestaurantHoursUtility.js';
+import { list } from '../../../../utils/templates/RestaurantMenuUtility.js';
 
 export const wrap = 'mx-auto w-full max-w-page px-gutter';
 export const pad = 'py-[clamp(4rem,8vw,7rem)]';

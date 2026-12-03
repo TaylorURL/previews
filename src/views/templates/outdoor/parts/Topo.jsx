@@ -4,7 +4,7 @@
  * words over it at a low strength, and shaped by the business's own name, so
  * each site's lines are its own and the same on every page.
  */
-import { seedOf } from './util.js';
+import { seedOf } from '../../../../utils/templates/OutdoorUtility.js';
 
 const W = 1600;
 const H = 900;

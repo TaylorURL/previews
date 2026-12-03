@@ -44,7 +44,7 @@
  *                   title     Title Case name: "Auto Insurance", "Bookkeeping".
  *                   audience  optional. "individuals" | "businesses". Groups the grid and the mega menu.
  *                             When no service names one, the grid is one ungrouped list.
- *                   icon      optional. A key from src/templates/professional/icons.js ("car", "house", "calculator"...).
+ *                   icon      optional. A key from src/utils/templates/ProfessionalIconUtility.js ("car", "house", "calculator"...).
  *                   summary   one short line for the mega menu, under 50 characters.
  *                   text      one or two sentences for the service card.
  *                   lead      optional. The opening paragraph of the service's own page. Falls back to text. A service with
@@ -98,7 +98,7 @@ import {
   toneOf,
 } from '../../../utils/brands/BrandFactUtility.js';
 import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
-import { iconFor } from '../../../templates/professional/icons.js';
+import { iconFor } from '../../../utils/templates/ProfessionalIconUtility.js';
 
 const KIND = {
   insurance: { cta: 'Get a Quote', affiliations: 'Carriers we represent', talk: 'an agent', credentials: 'Licensed and appointed' },
