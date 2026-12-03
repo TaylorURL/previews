@@ -1,8 +1,5 @@
-/**
- * The text color that reads on a brand's primary: the brand's own ground on a
- * light primary, white on a dark one. Read from the brand file, so a gold
- * shop and a red one both get legible buttons without a color per brand.
- */
+/** The text color that reads on a brand's primary: the brand's ground on a light primary, white
+ * on a dark one. */
 export function onColor(hex = '') {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return '#fff';
