@@ -1,12 +1,5 @@
-/**
- * The strip across the top of a prospect's preview. It stays on screen the
- * whole time, so nobody who is forwarded the link takes the page for the
- * business's own site.
- *
- * A brand file with `"draft": true` is a rough draft built on request (the
- * Facebook offer, ~/bin/fb-previews-run.sh on the Pi) rather than an outreach
- * preview, and its strip says so. Every other preview reads as it always has.
- */
+/** Stays on screen so nobody forwarded the link takes the page for the business's own site.
+ * A `"draft": true` brand (a rough draft built on request) gets its own wording. */
 export default function PreviewBar({ b }) {
   const claim = `https://www.taylorurl.com/start?ref=preview&business=${encodeURIComponent(b.name)}`;
   const name = b.name.replace(/\.$/, '');
