@@ -1,8 +1,5 @@
-/**
- * The icons the industrial template draws: a capability group's, keyed by the
- * same words the hvac brand files use (so a file moved across keeps its
- * icons), and an industry's or a highlight's, read off its name.
- */
+/** Icons for the industrial template. Capability groups use the same keys as hvac brand files,
+ * so a file moved across keeps its icons; industries and highlights are read off their names. */
 import {
   Anchor,
   BadgeCheck,
@@ -137,10 +134,8 @@ const INDUSTRY = [
   [/mro|maintenance|repair/i, Wrench],
 ];
 
-/**
- * An industry's icon, read off its name; a client's building when nothing
- * fits, since a bare hex head reads as a missing picture.
- */
+/** An industry's icon, read off its name. Falls back to a building, since a bare hex head looks
+ * like a missing picture. */
 export function industryIcon(name) {
   return INDUSTRY.find(([re]) => re.test(name))?.[1] || Building2;
 }
