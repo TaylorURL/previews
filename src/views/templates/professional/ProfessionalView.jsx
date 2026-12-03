@@ -53,7 +53,7 @@
  *                   imageAlt  optional, with image.
  *                   covers    optional. [{ title, text }] what the service includes, two to six.
  *                   questions optional. [{ q, a }] questions about this service.
- *   process       optional. { title, text (optional), steps: [{ title, text }] } the "how we work" timeline, 2 to 5 steps.
+ *   process       optional. { title, text (optional), steps: [{ title, text }] } the "how it works" timeline, 2 to 5 steps.
  *   affiliations  optional. { title (optional), items: [strings] } carriers, underwriters or memberships, as text badges.
  *                 Only names the brand's own site lists.
  *   about         { title, text (string or [paragraphs]), image (optional), imageAlt (optional),
@@ -136,11 +136,8 @@ function columns(n, most) {
 const list = (value) => (Array.isArray(value) ? value : []);
 const paras = (value) => (Array.isArray(value) ? value : value ? [value] : []);
 
-/**
- * A title lowered to run inside a sentence. Names keep their capitals: an
- * initialism ("IRS"), the town, and an honorific with the name after it
- * ("Dr. Kwak's approach").
- */
+/** A title lowered to run in a sentence. Names keep their capitals: an initialism ("IRS"), the
+ * town, and an honorific with a name ("Dr. Kwak's approach"). */
 function lowerName(title, town) {
   const honorific = /^(Dr|Mr|Mrs|Ms|Mx)\.?$/;
   const words = title.split(' ');
@@ -153,11 +150,8 @@ function lowerName(title, town) {
 /** A group's label read as who it is for ("For Businesses"); a label that already says "For…" is kept, not doubled. */
 const forGroup = (label) => (/^for\b/i.test(label) ? label : `For ${label}`);
 
-/**
- * The accent as the template draws it: small labels and icons on the white,
- * cream and surface grounds, so a pale accent (a lime, a sky blue) is darkened
- * until it reads on every one of them.
- */
+/** The accent for small labels and icons, darkened until it reads on the white, cream and
+ * surface grounds (a lime or sky blue would not). */
 function readableAccent(brand) {
   const contrast = (a, b) => {
     const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
@@ -218,8 +212,6 @@ export function pages(b) {
   out.push('contact');
   return out;
 }
-
-/* ------------------------------------------------------------------ header */
 
 function TopBar({ b, tel }) {
   const first = list(b.hours)[0];
@@ -502,8 +494,6 @@ function Header({ b, path, k, groups, nav, tel, ctaLabel }) {
   );
 }
 
-/* ---------------------------------------------------------------- sections */
-
 function Crumbs({ trail }) {
   // The trail keeps to one line: a long page title wraps in its own place
   // beside the links, so no "/" is left hanging at the end of a line.
@@ -616,11 +606,8 @@ function OfficePanel({ b, tel, ctaLabel, k, below = null }) {
   );
 }
 
-/**
- * What an office of this kind is trusted for, set under its details in a
- * hero with no photo: an insurance agency's carriers or a title company's
- * underwriters (the affiliations its own site lists), else its credentials.
- */
+/** What this kind of office is trusted for, under its details in a hero with no photo: the
+ * carriers or underwriters its site lists, else its credentials. */
 function KindProof({ b, k }) {
   const names = list(b.affiliations?.items);
   const creds = credentialsOf(b);
@@ -724,22 +711,8 @@ function HeroWords({ b, tel, ctaLabel, classic }) {
   );
 }
 
-/**
- * The home page's opening, in the style the brand asks for (heroStyle):
- *
- *   split  the photo drawn in its own shape beside the words (above them on
- *          a phone), not stretched down the band's height, so a wide photo
- *          keeps a sign's lettering at its edge, with the Google rating
- *          pinned to its corner. The default with a photo.
- *   photo  the photo across the band behind the words, under a wash of the
- *          brand's deep color; on a phone it stands whole above them.
- *   type   no photo: the brand's deep color with depth (a gradient, a glow
- *          of its accent, fine arcs from the corner), and beside the words,
- *          on a card set off by a fine frame, what this kind of office
- *          is trusted for: the owner where the brand names one, else the
- *          office's details with its carriers, underwriters or credentials.
- *          The default without a photo.
- */
+/** The home opening in the brand's heroStyle: split (photo beside the words), photo (photo
+ * behind them) or type (no photo; the owner or the office's details on a framed card). */
 function Hero({ b, tel, ctaLabel, k }) {
   const style = heroStyleOf(b);
   const classic = toneOf(b) === 'classic';
@@ -1121,11 +1094,8 @@ function HighlightBand({ b }) {
   );
 }
 
-/**
- * Who you would be working with and what stands behind them: the owner (their
- * photo where there is one, their role and their own words) beside the credentials (licenses, admissions, certifications,
- * appointments) the office's own site lists. Either stands alone.
- */
+/** The owner (photo, role, own words) beside the credentials the office's site lists.
+ * Either one can stand alone. */
 function OwnerBand({ b, k, ctaLabel, className = '' }) {
   const owner = ownerOf(b);
   const creds = credentialsOf(b);
@@ -1231,11 +1201,8 @@ function OwnerBand({ b, k, ctaLabel, className = '' }) {
   );
 }
 
-/**
- * A testimonial their site gives without a name is credited to a client of the
- * business, so the caption never reads as a bare "Website testimonial". One
- * quote on its own is set larger and centred against the rating column.
- */
+/** An unnamed testimonial is credited to a client of the business, never a bare "Website
+ * testimonial". A lone quote is set larger, centred against the rating column. */
 function Reviews({ b, className = '', max = 3 }) {
   const reviews = reviewsOf(b).slice(0, max).map((r) => (String(r.author || '').trim() ? r : { ...r, author: `A ${b.shortName || b.name} client` }));
   const rated = b.rating && b.reviewCount;
@@ -1360,8 +1327,6 @@ function OfficeCard({ b, tel, ctaLabel, k }) {
     </aside>
   );
 }
-
-/* ------------------------------------------------------------------- pages */
 
 function HomePage(props) {
   const { b, groups, k, hasTeam } = props;
@@ -1509,26 +1474,20 @@ function ServicePage(props) {
 function TeamPage(props) {
   const { b } = props;
   const all = list(b.team);
-  // People the site gives only a name and role for are listed together under the
-  // full cards, so their cards do not stand empty beside a colleague's bio or photo.
-  // They keep the cards' rule and name style, so they read as the same team, not as an afterthought.
+  // People with only a name and role are listed together under the full cards, in the same
+  // style, so their cards do not stand empty beside a colleague's bio or photo.
   const full = all.filter((p) => p.bio || p.image);
   const named = full.length ? all.filter((p) => !p.bio && !p.image) : [];
   const team = full.length ? full : all;
-  // Portrait cards only when everyone has a photo; otherwise the people are drawn
-  // as their names and words, since a box of initials where a portrait should be
-  // reads as a placeholder. Those who do have a photo show it small and round beside their name,
-  // and every card's name stands in a band of that photo's height, so the names and words of the
-  // people with and without one start level across the row.
+  // Portrait cards only when everyone has a photo; a box of initials looks like a placeholder.
+  // Otherwise photos are small and round by the name, and names line up across the row.
   const photos = team.every((p) => p.image);
   const some = !photos && team.some((p) => p.image);
   // One person alone spans the row, the photo or name beside the words, so a
   // single card does not sit at the left of an empty band.
   const alone = team.length === 1;
-  // The row takes as many columns as there are people, up to three, so a team of two
-  // fills its band rather than leaving a third of it blank where a card would be. Where three
-  // would leave one card alone on the last row and two come out even (four sit two and two),
-  // the row takes two, so no card stands by itself beside an empty gap.
+  // Up to three columns, one per person; where three would leave one card alone but two come
+  // out even, use two, so no card stands beside a gap.
   const lone = team.length % 3 === 1 && team.length % 2 === 0;
   const cols = alone ? '' : team.length === 2 || lone ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
   const row = photos
@@ -1770,8 +1729,6 @@ function ContactPage(props) {
   );
 }
 
-/* ------------------------------------------------------------------ footer */
-
 function Footer({ b, nav, tel }) {
   const hours = list(b.hours);
   const linkCls = 'inline-flex min-h-11 min-w-11 items-center text-muted no-underline hover:text-primary';
@@ -1837,8 +1794,6 @@ function Footer({ b, nav, tel }) {
     </footer>
   );
 }
-
-/* -------------------------------------------------------------------- root */
 
 export default function ProfessionalView({ b, path = '' }) {
   const k = { ...(KIND[b.kind] || KIND.insurance), ...(b.talk ? { talk: b.talk } : {}) };
