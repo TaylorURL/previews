@@ -1,15 +1,5 @@
-"""The built home page looked at as a reader sees it, from the pictures PreviewLayoutService.mjs takes.
-
-    look(result) -> problems
-
-`result` is one business's entry from PreviewLayoutService.mjs run with a shots directory.
-The logo is read from the screenshot itself, so what is judged is what the
-browser drew: whether the logo sits in a box of another color than the header
-behind it, and whether enough of it stands out from that header to read. Then,
-when the vision check is on, the top of the page at desktop and phone size and
-the whole desktop page are shown to it, and anything it finds wrong with the
-logo or the photos is a problem too.
-"""
+"""Checks the built home page from PreviewLayoutService.mjs's screenshots: whether the logo sits
+in an odd box or fades into the header, and what the vision check finds wrong."""
 
 import os
 import tempfile
