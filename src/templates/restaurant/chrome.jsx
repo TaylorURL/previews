@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, Mail, MapPin, Menu, Navigation, Phone, X } from 'lucide-react';
-import { mapsHref } from '../../site.js';
+import { mapsHref } from '../../utils/brands/BrandUtility.js';
 import { BrandLogo, StudioCredit } from '../shared.jsx';
 import { list } from './menu.js';
 import { Eyebrow, HoursTable, Socials, away, ghost, h2, label, light, outline, solid, wrap } from './ui.jsx';

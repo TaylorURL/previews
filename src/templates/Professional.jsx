@@ -67,7 +67,8 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, Clock, ExternalLink, Mail, MapPin, Menu, Phone, Plus, X } from 'lucide-react';
-import { brandVars, displayVars, luminance, mapsHref, telHref } from '../site.js';
+import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
+import { luminance } from '../utils/colors/ColorUtility.js';
 import {
   BrandLogo,
   Credentials,

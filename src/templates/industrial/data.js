@@ -6,7 +6,7 @@
  * of `facts` is drawn in its section instead of the facts block, never twice
  * and never reworded.
  */
-import { luminance } from '../../site.js';
+import { luminance } from '../../utils/colors/ColorUtility.js';
 import { extraPhonesOf, hexOr, mixHex, phonesOf } from '../shared.jsx';
 
 export const list = (v) => (Array.isArray(v) ? v : []);

@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
-import { loadBrand, resolvePath, resolveSlug } from './site.js';
+import { loadBrand, resolvePath, resolveSlug } from './services/brands/BrandService.js';
 import './index.css';
 
 async function start() {

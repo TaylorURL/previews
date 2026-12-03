@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../site.js';
+import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
 import { Img, Logo, Stars, Facts, hexOr, StudioCredit } from './shared.jsx';
 import { onColor } from './barber/color.js';
 

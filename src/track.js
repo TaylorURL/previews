@@ -14,7 +14,7 @@
  * touched anywhere in this file.
  */
 
-import { counts, whenLooked } from './site.js';
+import { counts, whenLooked } from './services/visits/VisitService.js';
 
 const ENDPOINT = 'https://www.taylorurl.com/api/preview-events';
 const SESSION_GAP_MS = 30 * 60 * 1000;

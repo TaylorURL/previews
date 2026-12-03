@@ -37,7 +37,8 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react';
-import { luminance, pic, telHref } from '../site.js';
+import { pic, telHref } from '../utils/brands/BrandUtility.js';
+import { luminance } from '../utils/colors/ColorUtility.js';
 
 export function Stars({ value = 5, size = 16, className = 'text-star' }) {
   const full = Math.round(value);

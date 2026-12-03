@@ -3,7 +3,7 @@
  * brand file's optional fields, trimming a long paragraph to whole sentences,
  * and the colors the template derives from the brand's own.
  */
-import { luminance } from '../../site.js';
+import { luminance } from '../../utils/colors/ColorUtility.js';
 import { hexOr, mixHex } from '../shared.jsx';
 
 export const list = (value) => (Array.isArray(value) ? value.filter((v) => v !== null && v !== undefined && v !== '') : []);

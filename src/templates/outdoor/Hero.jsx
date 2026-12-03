@@ -3,7 +3,7 @@
  * opening every other page has.
  */
 import { ArrowRight, BadgeCheck, CalendarCheck, ChevronRight, MapPin } from 'lucide-react';
-import { ratingLine } from '../../site.js';
+import { ratingLine } from '../../utils/brands/BrandUtility.js';
 import { Img, Stars } from '../shared.jsx';
 import Topo from './Topo.jsx';
 import { areaOf, groupsOf, heroStyleOf, list } from './util.js';

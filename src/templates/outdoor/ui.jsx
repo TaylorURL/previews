@@ -2,7 +2,7 @@
  * The outdoor template's type, buttons and small pieces, shared by its pages.
  */
 import { ArrowRight, Phone } from 'lucide-react';
-import { telHref } from '../../site.js';
+import { telHref } from '../../utils/brands/BrandUtility.js';
 import { askOf, unbrokenWords } from './util.js';
 
 export const wrap = 'mx-auto w-full max-w-page px-gutter';

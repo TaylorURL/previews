@@ -176,7 +176,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import { brandVars, displayVars, mapsHref, ratingLine, telHref } from '../site.js';
+import { brandVars, displayVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
 import {
   BrandLogo,
   Credentials,

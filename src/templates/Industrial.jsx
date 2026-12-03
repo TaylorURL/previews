@@ -89,7 +89,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, Clock3, Mail, MapPin, Menu, Phone, Plus, Quote, ShieldCheck, Siren, X } from 'lucide-react';
-import { brandVars, displayVars, mapsHref, telHref } from '../site.js';
+import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
 import { BrandLogo, EnquiryForm, Facts, Img, Stars, StudioCredit, sourceOf } from './shared.jsx';
 import { condensed, gather, headlineSize, heroStyleOf, list, nn, palette, specsOf, split, stateCode } from './industrial/data.js';
 import { groupIcon, highlightIcon, industryIcon } from './industrial/icons.js';

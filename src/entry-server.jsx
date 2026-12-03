@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
-import { SAMPLES, SLUGS } from './site.js';
+import { SAMPLES, SLUGS } from './services/brands/BrandService.js';
 import { pathsFor } from './templates.js';
 
 export { SAMPLES, SLUGS, pathsFor };

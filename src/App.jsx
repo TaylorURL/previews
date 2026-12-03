@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { counts, recordView } from './site.js';
+import { counts, recordView } from './services/visits/VisitService.js';
 import PreviewBar from './PreviewBar.jsx';
 import { TEMPLATES } from './templates.js';
 

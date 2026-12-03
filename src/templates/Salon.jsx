@@ -80,7 +80,7 @@
  */
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Mail, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../site.js';
+import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
 import { BrandLogo, Img, Stars, Facts, hexOr, mixHex, StudioCredit } from './shared.jsx';
 import { onColor } from './salon/color.js';
 import { SOCIAL } from './salon/icons.jsx';

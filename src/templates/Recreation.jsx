@@ -161,7 +161,7 @@
  *                 it: [{ heading, text } or { heading, items: [strings] }] (see Facts in shared.jsx)
  */
 import { Ticket, Trophy } from 'lucide-react';
-import { brandVars, displayVars, telHref } from '../site.js';
+import { brandVars, displayVars, telHref } from '../utils/brands/BrandUtility.js';
 import { Facts } from './shared.jsx';
 import { CtaBand, Footer, Header, MobileBar } from './recreation/chrome.jsx';
 import { onColor, readableOnWhite } from './recreation/color.js';

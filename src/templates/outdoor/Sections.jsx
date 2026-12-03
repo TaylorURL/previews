@@ -36,7 +36,7 @@ import {
   Users,
   Wrench,
 } from 'lucide-react';
-import { mapsHref, ratingLine, telHref } from '../../site.js';
+import { mapsHref, ratingLine, telHref } from '../../utils/brands/BrandUtility.js';
 import { EnquiryForm, Img, Stars } from '../shared.jsx';
 import Topo from './Topo.jsx';
 import { areaOf, askOf, list, phonesOf } from './util.js';

@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarDays, Check, Clock, Mail, MapPin, Phone, Quote, ShieldCheck, Star, Trophy, Users } from 'lucide-react';
-import { mapsHref, ratingLine } from '../../site.js';
+import { mapsHref, ratingLine } from '../../utils/brands/BrandUtility.js';
 import { EnquiryForm, Img, Stars } from '../shared.jsx';
 import {
   Chips,

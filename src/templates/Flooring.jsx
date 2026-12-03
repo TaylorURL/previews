@@ -89,7 +89,7 @@
 
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../site.js';
+import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
 import { EnquiryForm, Img, Stars, Facts, StudioCredit } from './shared.jsx';
 import Header from './flooring/Header.jsx';
 import { BrandMark, Eyebrow, MASONRY, h2, light, outline, pad, solid, wrap } from './flooring/parts.jsx';

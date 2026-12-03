@@ -176,7 +176,7 @@
  * social links and the enquiry form.
  */
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChefHat, Clock, Mail, MapPin, Navigation, Phone, ShoppingBag, Store, Truck, UtensilsCrossed } from 'lucide-react';
-import { brandVars, displayVars, mapsHref, telHref } from '../site.js';
+import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
 import { EnquiryForm, Facts, Img, Stars } from './shared.jsx';
 import { Band, CallLabel, Footer, Header, MobileBar } from './restaurant/chrome.jsx';
 import { hexOr, liftOn, mix, onColor, readable } from './restaurant/color.js';

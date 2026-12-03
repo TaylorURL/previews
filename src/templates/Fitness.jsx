@@ -107,7 +107,7 @@ import { BrandLogo, Facts, hexOr, mixHex, StudioCredit } from './shared.jsx';
  */
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Menu, Phone, X } from 'lucide-react';
-import { brandVars, mapsHref, telHref } from '../site.js';
+import { brandVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
 import { hotColor, onColor } from './fitness/color.js';
 import { Btn, cut, display, hot, onPrimary, solid, weekOf, wrap } from './fitness/ui.jsx';
 import { ClassPage, ClassesPage, CoachesPage, ContactPage, HomePage, MembershipPage, SchedulePage } from './fitness/pages.jsx';

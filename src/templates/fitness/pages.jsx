@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
-import { mapsHref, ratingLine } from '../../site.js';
+import { mapsHref, ratingLine } from '../../utils/brands/BrandUtility.js';
 import { EnquiryForm, Img, Stars } from '../shared.jsx';
 import {
   Btn,

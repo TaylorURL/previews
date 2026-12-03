@@ -125,7 +125,7 @@
  *   facts              As Facts in shared.jsx, above the home page's footer
  */
 import { Check, Clock3, Mail, MapPin, Phone, ShieldCheck, Siren } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../site.js';
+import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
 import { Facts, Img, Stars, hexOr, mixHex } from './shared.jsx';
 import { EmergencyStrip, Footer, Header, LineStrip, MobileBar } from './outdoor/Chrome.jsx';
 import Gallery from './outdoor/Gallery.jsx';

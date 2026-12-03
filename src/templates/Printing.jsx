@@ -148,7 +148,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../site.js';
+import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
 import { BrandLogo, EnquiryForm, Img, Stars, Facts, hexOr, StudioCredit } from './shared.jsx';
 import { onColor } from './printing/color.js';
 

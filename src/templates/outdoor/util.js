@@ -3,7 +3,7 @@
  * the photos its gallery is made of, the words its main action uses, and the
  * colors its dark grounds and buttons are painted in.
  */
-import { luminance } from '../../site.js';
+import { luminance } from '../../utils/colors/ColorUtility.js';
 import { hexOr, mixHex } from '../shared.jsx';
 
 export const list = (v) => (Array.isArray(v) ? v : []);

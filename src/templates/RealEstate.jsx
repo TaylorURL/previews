@@ -20,7 +20,7 @@ import {
   Waves,
   X,
 } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../site.js';
+import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
 import { BrandLogo, EnquiryForm, Img, Stars, Facts, hexOr, mixHex, StudioCredit } from './shared.jsx';
 
 const U = 'https://images.unsplash.com/';

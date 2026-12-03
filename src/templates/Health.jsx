@@ -116,7 +116,7 @@ import {
   Stethoscope,
   X,
 } from 'lucide-react';
-import { brandVars, displayVars, mapsHref, telHref } from '../site.js';
+import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
 import { BrandLogo, EnquiryForm, Facts, Img, phonesOf, Stars, StudioCredit } from './shared.jsx';
 import { Backdrop, MapArt, Orbit } from './health/art.jsx';
 import { highlightIcon, kindIcon, treatmentIcon } from './health/icons.jsx';
