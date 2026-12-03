@@ -132,7 +132,8 @@ The faults, each with the screenshot it was seen in (open them with Read):
 Fix each where it comes from, so it cannot come back for any business:
 - A fault from the design or code (source "template") is fixed in the template, its parts under \
 src/views/templates/, the shared components (src/components/, src/services/, src/utils/) or the build's rules \
-(scripts/services/brands/BrandComposeService.py, BrandBuildService.py, ImageService.py, LogoService.py). Fix the cause for every business on the \
+(scripts/services/brands/BrandComposeService.py, BrandBuildService.py, scripts/services/images/ImageService.py, \
+scripts/services/logos/LogoService.py). Fix the cause for every business on the \
 template, not the one site.
 - A fault in one business's own material (source "business") is fixed in the builder rule that let it \
 through where there is one, so the next business is spared it too, and in that business's brand file, \
