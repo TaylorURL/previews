@@ -1,27 +1,5 @@
-"""Builds one prospect's brand file and pictures in a checkout.
-
-    build(prospect, root) -> (brand, evidence)   or raises Parked(reason)
-
-`prospect` is a row from preview_candidates. The phone, address, rating and
-review count come from that row, which was filled from the Google listing when
-the prospect was found. Everything else comes from the business's own website,
-read twice: by the regex readers in BrandComposeService.py, for their services, about text
-and description in their own words, and by a model (FactService.py) that turns their
-pages into a fact sheet whose every item is proved word for word on the page it
-came from. The copy - the headline, the lead, the about section, highlights,
-steps and the blurbs their site leaves out - is written from that sheet
-(CopyService.py), and every sentence of it is proved against the sheet before it is
-used. Without the model (PREVIEW_WRITE=off, no `claude` command, a failed
-call) the brand is made from their own words, as before there was a sheet.
-
-Reviews are quoted only word for word: up to three recent Google reviews when
-PLACES_API_KEY is set and the row has a place_id (the raw answer is kept as
-evidence), else the testimonials on their own site.
-
-`evidence` is what the checks prove the brand against: the stored listing
-values, the text of every page read, the fact sheet, the written lines with the
-facts they cite, and the Places answer.
-"""
+"""Builds one business's brand file and pictures from its listing and its own website.
+Every fact, quote and line of copy is checked against the site first."""
 
 import colorsys
 import glob
@@ -57,9 +35,8 @@ class Parked(Exception):
 
 
 class NoLogo(Parked):
-    """No logo of their own sits cleanly. The draft is still built, with the
-    business's name set in type where the logo goes; a missing logo never
-    stops a draft."""
+    """No logo of their own fits cleanly. The draft is still built, with the name in type
+    where the logo goes."""
 
 
 def _sample(root, template):
@@ -113,11 +90,8 @@ TRADE_WORD = re.compile("|".join(compose.TRADE_WORDS.values()), re.I)
 
 
 def _names_another(img, name, own_only=False):
-    """True when a picture's alt text or file name names someone other than the
-    business: a membership or training mark ('LVI', 'Las Vegas Institute') or
-    a carrier's ('Mercury Insurance'). A trade's own word ('insurance',
-    'roofing') is shared by every business in it, so it names no one. With
-    own_only, one that names no one ('logo-2.png') is someone else's too."""
+    """True when a picture's alt text or file name names another business, such as a training
+    group or an insurer. With own_only, a picture that names nobody counts too."""
     own = compose.bare_name(name).split()
     joined = "".join(own)
     initials = {"".join(w[0] for w in own), "t" + "".join(w[0] for w in own)}
@@ -138,18 +112,14 @@ def _plain(img):
 
 
 def _logo(pages, business, name, scratch, notes):
-    """The logo, from the business's own structured data, a file named for it
-    in its header, an SVG drawn in its header, the header's pictures, or a file
-    named for it elsewhere on the page that names no one else: the first that
-    sits cleanly once its ground is cut away or matched."""
+    """The logo: the first candidate (site data, header files, header SVG, named files) that
+    sits cleanly once its background is cut away or matched."""
     candidates = []
     found = business.get("logo")
     if isinstance(found, dict):
         found = found.get("url")
-    # Structured data a site theme brought with it describes the theme's demo
-    # company, so a logo in it is tried only when its name is the business's.
-    # The site's maker can leave its own mark there under the business's name,
-    # so one whose file name says it is someone else's is not tried either.
+    # Site data from a theme can describe the theme's demo company, so its logo is only tried
+    # when the name matches and the file name does not point elsewhere.
     owner = business.get("name")
     if isinstance(owner, str) and _names_another({"alt": owner, "src": ""}, name):
         found = None
@@ -158,15 +128,12 @@ def _logo(pages, business, name, scratch, notes):
     if isinstance(found, str):
         candidates.append(("url", found))
     home = pages[0]
-    # A picture named a logo is as often a mark the business shows for a body
-    # it trained with or belongs to, so one whose name says it is someone
-    # else's is never tried, and one below the header is tried last.
+    # A picture named "logo" is often a group the business belongs to, so one named for
+    # someone else is skipped, and one below the header is tried last.
     named = [img for img in home.images if "logo" in img["hint"] or "logo" in img["alt"].lower()]
     others = {img["src"] for img in named if _names_another(img, name)}
-    # So is a picture in the header not named a logo whose alt text or file
-    # name says in plain words that it is someone else's (a financing
-    # partner's mark beside the menu); a file name of hashes and numbers
-    # names no one.
+    # Header pictures whose alt text or file name plainly names another company (a lender's
+    # badge) are skipped too.
     others |= {img["src"] for img in home.images if img["header"] and _names_another(_plain(img), name)}
     for img in named:
         if img["header"] and img["src"] not in others:
@@ -240,9 +207,8 @@ def _photo_candidates(pages, logo_src):
     return list(dict.fromkeys(urls))
 
 
-# Fewer pictures than this in their pages' own markup, or none wide enough
-# for the hero, and their pages are drawn in a browser for the photos put on
-# them by script, loaded as they are scrolled to, or set as backgrounds.
+# With fewer pictures than this in the page code, or none wide enough for the hero, the
+# pages are opened in a browser to find photos added by script.
 DRAW_BELOW = 4
 DRAWN_DOWNLOADS = 20
 # A picture drawn smaller than this on their page, from a file no bigger, is
@@ -320,19 +286,8 @@ def _downloads(urls, until):
 
 
 def _photos(pages, logo_src, logo_image, scratch, notes, root, slug, earlier=None):
-    """Their own photos, each judged by its pixels and then by the look, best first.
-
-    Returns [{"image", "source", "metrics", "score", "look"}] of the photos
-    worth showing, the strongest first. Anything blurry, enlarged, crushed by
-    compression, flat like a graphic, a cut-out, a duplicate or the logo again
-    is left out, as is anything the vision check refuses.
-
-    The pictures in their pages' markup are tried first. Where those are
-    few, or none is wide and sharp enough for the hero, the pages are drawn in
-    a browser (WebsitePhotoService.mjs) and every picture it shows is tried too. Where
-    still none fits the hero, `earlier` (the photos of this business's own
-    earlier preview, which came from their site) is tried last.
-    """
+    """The business's own photos, judged by pixels and by the vision check, best first.
+    Blurry, enlarged, flat, cut-out, repeated or logo pictures are left out."""
     logo_prints = quality.fingerprints(logo_image.convert("RGB")) if logo_image is not None else None
     shown = _shown_elsewhere(root, slug, (earlier or {}).get("slugs") or ())
     kept, refused, tried = [], [], set()
@@ -352,9 +307,8 @@ def _photos(pages, logo_src, logo_image, scratch, notes, root, slug, earlier=Non
             refused.append(f"{url.rsplit('/', 1)[-1][:40]}: {why[0]}")
             return
         stamp = images.ahash(image)
-        # A stock photo another preview already shows. The check allows two
-        # bits between the saved files; the source before saving drifts a
-        # little further, so this is looser to stay ahead of it.
+        # A stock photo another preview already shows. Allows a little more difference than the
+        # saved-file check, since the source drifts before saving.
         if any(images.distance(stamp, h) <= 4 for h in shown):
             refused.append(f"{url.rsplit('/', 1)[-1][:40]}: already on another preview")
             return
@@ -436,10 +390,8 @@ def _photos(pages, logo_src, logo_image, scratch, notes, root, slug, earlier=Non
 
 
 def _earlier(root, slug, name):
-    """The photos this business's own preview already shows, when there is
-    one: the brand file at this slug, or at the slug its name alone gives,
-    that carries its name. Those came from its own site when that preview was
-    built. {"slugs": [...], "photos": [(path, image)]}, the hero's first, or None."""
+    """The photos this business's earlier preview already shows, if one exists under its slug
+    or name: {"slugs": [...], "photos": [(path, image)]}, hero first, or None."""
     from ...utils.slugs.SlugUtility import slug_for
     for other in dict.fromkeys([slug, slug_for(name, None, root)]):
         path = os.path.join(root, "src", "brands", f"{other}.json")
@@ -475,29 +427,23 @@ JOB_WORDS = {"service", "services", "repair", "repairs", "install", "installatio
              "maintenance", "company", "contractor", "contractors", "residential", "commercial", "emergency"}
 
 
-# Machines a photo can show that are a line of work of their own; one no
-# service of theirs names (an ice machine on an air conditioner's site) is not
-# a picture of any service they offer.
+# Machines that are a trade of their own (an ice machine on an AC site). If no service
+# names them, the photo shows no service the business offers.
 SIDE_LINES = (r"\bice (?:machine|maker)", r"\brefrigerat", r"\bfreezer", r"\bgenerator", r"\bwater heater",
               r"\bpools?\b", r"\bhot tub", r"\bsolar", r"\bappliance")
 
-# Built work a photo can show that is a trade of its own (a paver walkway on a
-# tree service's site, an epoxy garage floor on a fence builder's): one no
-# service of theirs names, in a photo the look says shows nothing of their own
-# trade, is not a picture of any service they offer. The file name is not
-# asked, as a theme's ("Landscaping-Img6") is not.
+# Built work from another trade (a paver walkway on a tree service's site). If no service
+# names it and the vision check sees nothing of their trade, it is left out.
 OTHER_WORK = (r"\bwalkway", r"\bpavers?\b", r"\bpatios?\b", r"\bdecks?\b", r"\bpergola", r"\bretaining walls?\b",
               r"\bdriveway", r"\bfenc", r"\bepoxy", r"\bgarage floors?\b")
 
-# What the look says of a photo whose person is cut to an arm and a torso
-# ("Person is cropped to body parts, so it works better as a secondary
-# image"): fine on a card, but the hero draws it large and first.
+# Vision notes that mean a photo is cropped to body parts: fine on a card, but not as the
+# large first picture in the hero.
 OFF_HERO = (r"\bbody parts?\b", r"\bsecondary\b", r"\bheadless\b", r"\bhead(?:s)? (?:is |are )?(?:cut|cropped)",
             r"\b(?:no|without a) (?:head|face)\b", r"\bfaceless\b")
 
-# The trade's own work under names that do not say the trade: a concrete
-# contractor's driveway, parking lot or foundation is a pour like any other,
-# so a photo of their trade at large belongs on that page too.
+# The trade's own work under other names (a concrete driveway or slab), so those photos
+# fit the trade's pages too.
 TRADE_WORK = {"concrete": r"driveway|parking|foundation|\bslab|sidewalk|patio|flatwork|\bcurb|\bsteps\b"}
 
 
@@ -514,10 +460,8 @@ def _said(item):
 
 
 def build(prospect, root, slug):
-    """A business it cannot finish raises Parked carrying, as `known`, what it
-    had already made of them: the brand so far, the logo's and the photos'
-    sources, and the services and words it found. The run that finishes the
-    business by hand starts from that rather than from nothing."""
+    """A business it cannot finish raises Parked with what it already made in `known`, so the
+    manual finish starts from that, not from nothing."""
     known = {}
     try:
         return _build(prospect, root, slug, known)
@@ -543,10 +487,8 @@ def _build(prospect, root, slug, known):
     css = collect.css_text(pages)
     sample = _sample(root, template)
 
-    # A listing name can end on a stray stop ("Driven Industrial Specialists
-    # Corp,"); a comma, colon or dash there ends no name. Nor does a bar end
-    # one: what follows it is search words ("Bay Area Auto | Auto Repair Near
-    # Webster, TX"), not the business's name.
+    # Cleans the listing name: drops a trailing comma, colon or dash, and anything after a
+    # bar, which is search words, not the name.
     name = compose.plain(prospect["name"]).split("|")[0].rstrip(" ,;:-") or compose.plain(prospect["name"])
     short = compose.short_name(name)
     phone = compose.us_phone(prospect.get("phone"))
@@ -586,14 +528,8 @@ def _build(prospect, root, slug, known):
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
-    # The hero takes the strongest photo wide and sharp enough for it; the
-    # rest go where a card-sized picture is drawn. Too few good ones and the
-    # page is drawn without them rather than with weak ones.
-    # A photo that fills the hero as a 16:9 band is taken first, as before the
-    # hero had a split style; else the best one its split frame takes.
-    # Each is measured again as saved, as the check before landing measures
-    # it: a photo just over the line can fall under it once recompressed, and
-    # then the next one is taken instead.
+    # The hero gets the best photo that fits it, a 16:9 one first; the rest go to cards. Each
+    # is measured again as saved, and the next is used if it drops below the line.
     names, failed = [], []
 
     def place(item, slot):
@@ -636,10 +572,8 @@ def _build(prospect, root, slug, known):
     if sheet is None and not facts.available():
         notes.append(f"no fact sheet: {facts.last_error or 'writing is switched off or the claude command is missing'}")
     known["facts"] = {k: v for k, v in (sheet or {}).items() if k != "pages"}
-    # A site that sets them in another state again and again ("a local roofing
-    # company out of Kansas City, MO" for a roofer in Crosby, TX) was written
-    # for another place, or is another business of the same name: what it says
-    # of the work is not known to be theirs.
+    # A site that keeps naming another state may be written for another place or another
+    # business, so what it says about the work is not trusted.
     if sheet and sheet.get("elsewhere", 0) >= 5 and sheet["elsewhere"] * 4 >= sheet.get("read", 0):
         raise Parked(f"their website sets them outside {state} {sheet['elsewhere']} times, where their Google listing is; "
                      "it may be another business's site")
@@ -660,10 +594,8 @@ def _build(prospect, root, slug, known):
             if blurb:
                 s["text"], s["short"], s["written"] = blurb["text"], blurb.get("short") or None, True
     if shape == "professional":
-        # Where most services are described the grid draws cards with their
-        # words, so a service named alone is left out rather than drawn as a
-        # card and a page with nothing in them; where most are named alone
-        # the grid draws them all as a list of links.
+        # When most services have descriptions, the grid shows cards, so a name-only service is
+        # left out. When most are name-only, the grid shows them all as links.
         described = [s for s in services if s["text"]]
         if len(described) * 2 > len(services):
             services = described
@@ -685,9 +617,8 @@ def _build(prospect, root, slug, known):
     if not since:
         founded = [h["number"] for h in (sheet or {}).get("highlights") or [] if h.get("kind") == "founded" and 1850 < int(h.get("number") or 0) <= 2026]
         since = min(founded, default=None)
-    # A year that puts them at it far longer than they say themselves
-    # ("Established 1966" beside "over 16 years of experience") is a slip on
-    # one side, and the preview would print both, so it gives no year.
+    # A founding year far older than the site's own "years of experience" is a mistake
+    # somewhere, so no year is shown.
     years = [int(m.group(1)) for m in compose.YEARS.finditer(text)]
     years += [int(h["number"]) for h in (sheet or {}).get("highlights") or [] if h.get("kind") == "years_in_business" and str(h.get("number") or "").isdigit()]
     if since and years and time.localtime().tm_year - since > max(years) + 5:
@@ -726,9 +657,8 @@ def _build(prospect, root, slug, known):
         **compose.font_block(fonts, sample),
         **logo_fields,
     }
-    # How the hero is drawn: across a wide, strong photo; beside a decent one;
-    # in type where there is none. Classic where their own headings are set
-    # in a serif or the site reads as a traditional firm, else bold.
+    # Hero style: across a wide, strong photo, beside a decent one, or in type with none.
+    # Classic for serif headings or traditional firms, else bold.
     brand["heroStyle"] = _hero_style(hero_pick)
     brand["tone"] = "classic" if compose.heading_serif(css, fonts) or ((sheet or {}).get("tone") or {}).get("value") == "classic" else "bold"
     # From here the brand is what a park leaves behind, as far as it got.
@@ -767,12 +697,8 @@ def _build(prospect, root, slug, known):
     brand["serviceArea"] = areas
     _facts_fields(brand, sheet, copy, google, phone, template, state)
 
-    # The about section is drawn on the home page under the hero, so it takes
-    # the first spare photo that is not another shot of the hero's scene.
-    # The roofing and hvac About pages also draw it as their hero, across half
-    # the page, so there it must be sharp enough for the hero slot, not just a card.
-    # The professional About page draws it as its hero too; on these three a
-    # photo the look says is cut at a head is left to the cards, as in the hero.
+    # The about section takes the first spare photo that is not the hero's scene. On roofing,
+    # hvac and professional it is also the About page hero, so it must be hero-sharp.
     pictures = dict(names)
     about_image = next((n for n in spare if not (hero_pick and images.same_scene(pictures[n]["image"], hero_pick["image"]))
                         and (shape not in ("roofing", "hvac") or _fits(pictures[n], "hero"))
@@ -798,9 +724,8 @@ def _build(prospect, root, slug, known):
             if icon:
                 item["icon"] = icon
             items.append(item)
-        # The grid draws its services as cards unless most have no line of
-        # their own (ServiceGrid in ProfessionalView.jsx), and a name alone among
-        # described cards is a card with nothing under its title; it is left out.
+        # The grid shows cards unless most services have no text, so a name-only service among
+        # described cards would be an empty card; it is left out.
         if sum(1 for item in items if not item["text"]) * 2 < len(items):
             items = [item for item in items if item["text"]]
         brand["services"] = items
@@ -809,21 +734,16 @@ def _build(prospect, root, slug, known):
         brand["about"] = about_block()
 
     elif shape == "roofing":
-        # A service page leads on the service's text under its heading, so its
-        # body carries only the sentences that text has not already said.
-        # A single short sentence left over would sit alone on the page under
-        # the heading; it stays in the text the heading leads on instead.
+        # A service page body keeps only sentences the heading text has not said. A single short
+        # leftover sentence stays in the heading text instead.
         def untold(text):
             return " ".join(compose.sentences(text)[len(compose.sentences(compose.trim(text, 170))):])
 
         def lone(rest):
             return len(compose.sentences(rest)) == 1 and len(rest) < 120
 
-        # A description of one long sentence has no trim() short enough for the
-        # card; its opening clause, as gist() finds it, stands for it there and
-        # the whole sentence stays in the body, so the service is not a bare tile.
-        # A short line that is only the service's name says nothing under it;
-        # the card then takes the opening of its text, as one with no line does.
+        # A one-sentence description too long for a card uses its opening clause there and keeps
+        # the full sentence in the body. A line that only repeats the name is replaced.
         def named(s):
             return compose.plain(s.get("short") or "").lower() == compose.plain(s["title"]).lower()
         items = [
@@ -834,9 +754,8 @@ def _build(prospect, root, slug, known):
              **({"body": [rest]} if rest and not lone(rest) else {})}
             for s in services
         ]
-        # Where most services are described the home grid draws them as cards,
-        # and a service their site only names is a page with nothing under its
-        # heading but the inspection card; it is left out, as on professional.
+        # When most services have descriptions, a name-only service would be a nearly empty page,
+        # so it is left out, as on professional.
         if sum(1 for item in items if not item["text"]) * 2 < len(items):
             items = [item for item in items if item["text"]]
         brand["services"] = items
@@ -849,21 +768,11 @@ def _build(prospect, root, slug, known):
         if ask:
             brand["ask"] = ask
         groups = []
-        # The about section takes its spare photo; each group one of the others
-        # of its own, and none shares a picture. A group page draws its
-        # photo beside the heading at near half the page, so only one sharp
-        # enough for a wide slot goes there; a group without one shows its
-        # services in that place instead.
+        # The about section takes its spare photo, then each group page gets its own, with no
+        # repeats. Only photos sharp enough for a wide slot go on group pages.
         wide = [n for n, item in names if n in spare and n != about_image and _fits(item, "wide")]
-        # A photo whose file name or look names one service's own word (a
-        # generator, a panel) shows that service, so it goes to that service's
-        # page or to none; the others go in order to the pages left.
-        # A photo of a machine none of their services is of goes to no page, and
-        # so does one of another trade's built work that never names theirs.
-        # A photo that names no service shows their trade at large (a
-        # painter's living room), so it goes only to a page whose service
-        # names that trade, not to a side job named for something else (a
-        # fence, a deck, pressure washing).
+        # A photo that names one service goes to that service's page or none; one of another
+        # trade goes nowhere; a general trade photo goes only to a page named for that trade.
         trade = compose.TRADE_WORDS.get(kind) if kind else compose.VOCAB["hvac"]
         if kind in TRADE_WORK:
             trade = f"{trade}|{TRADE_WORK[kind]}"
@@ -882,16 +791,14 @@ def _build(prospect, root, slug, known):
                 named.setdefault(owner, n)
         told = set()
         for i, s in enumerate(services[:5]):
-            # One description under a second heading ("Comprehensive Welding
-            # Repairs", "Welding Equipment Repair") is one service told twice,
-            # so only the first heading gets a page.
+            # One description under two headings is one service, so only the first heading gets a
+            # page.
             if not s["text"] or facts.normal(s["text"]) in told:
                 continue
             told.add(facts.normal(s["text"]))
             icon = next((k for k, p in compose.ICONS.get(kind) or compose.ICONS["hvac"] if re.search(p, s["title"], re.I)), "wrench")
-            # The intro is their description whole, but put right as the
-            # summary's is ("STACKABLE METAL RACKS will Optimize the vertical
-            # space, If you have..." takes the sentence's case and its stop).
+            # The intro is the full description, with its case and punctuation fixed the same way as
+            # the summary's.
             intro = compose.trim(s["text"], 2 * len(s["text"])) or s["text"]
             # A description with no card line short enough is the card's whole,
             # put right too ("installation , routine" closes up).
@@ -940,9 +847,8 @@ def _build(prospect, root, slug, known):
 
 
 def _with_facts(services, sheet, name, shape, notes):
-    """The regex's services, each undescribed one given the description the
-    fact sheet proved for it, or the fact sheet's own where the regex found
-    fewer than two."""
+    """The regex's services, with missing descriptions filled from the fact sheet, or the fact
+    sheet's own list when the regex found fewer than two."""
     if not sheet:
         return services
     found = []
@@ -968,16 +874,14 @@ def _with_facts(services, sheet, name, shape, notes):
     if len(services) < 2 <= len(found):
         notes.append("the services are the fact sheet's: " + ", ".join(f["title"] for f in found[:8]))
         services = found[:8]
-    # A heading the check refuses as no service ("Nationwide Ship-in Balancing
-    # and Machining" reads as a page aimed at a town) is left out here rather
-    # than parking the business for it.
+    # A heading the check would refuse as not a service (one aimed at a town) is left out
+    # here instead of parking the business.
     refused = [s["title"] for s in services if compose.NOT_A_SERVICE_SHAPE.search(s["title"]) or compose.names_the_business(s["title"], name)]
     if refused:
         notes.append("left out headings the check refuses as services: " + ", ".join(refused))
         services = [s for s in services if s["title"] not in refused]
-    # A heading that is only one of the industries they serve ("Steel" beside
-    # "Food & Beverage" and "Petrochemical") names who they work for, not a
-    # service; the industries band names it, and it is no capability page.
+    # A heading that only names an industry served ("Steel") is a customer group, not a
+    # service; the industries band shows it instead.
     served = {facts.normal(re.sub(r"^the\s+|\s+(?:industry|industries|sectors?)$", "", compose.plain(i["name"]), flags=re.I))
               for i in sheet.get("industries") or []}
     industry = [s["title"] for s in services if facts.normal(s["title"]) in served]
@@ -990,13 +894,8 @@ def _with_facts(services, sheet, name, shape, notes):
 
 
 def _hero_style(pick):
-    """photo for a wide, sharp photo the look rated strong; split for any
-    other the hero can take; type with none.
-
-    The photo style spreads the picture across the whole band under the
-    brand's deep wash, so it also needs one sharp from edge to edge, not a
-    close-up on a soft, out-of-focus ground (its blur fills the band), and one
-    not mostly pale (the thin wash at the right turns white to a faded tint)."""
+    """photo for a wide, sharp photo rated strong and not mostly pale; split for any other the
+    hero can use; type when there is none."""
     if not pick:
         return "type"
     m = pick["metrics"]
@@ -1018,9 +917,8 @@ DOCTOR = lambda p: bool(
 
 
 def _facts_fields(brand, sheet, copy, google, phone, template, state):
-    """The brand's fields that come straight from the proved fact sheet and
-    the written copy: highlights, steps, phone lines, languages, reviews,
-    credentials, the owner, industries and states served."""
+    """The brand fields taken straight from the checked fact sheet and written copy:
+    highlights, steps, phones, languages, reviews, credentials, owner, industries, states."""
     if copy:
         if copy.get("highlights"):
             brand["highlights"] = copy["highlights"]
@@ -1040,10 +938,8 @@ def _facts_fields(brand, sheet, copy, google, phone, template, state):
         if not any(digits(p["number"]) == digits(phone) for p in out):
             out.insert(0, {"label": "Main", "number": phone})
         brand["phones"] = out[:4]
-        # The listing's number is the one a customer is shown first, unless their
-        # own site says it is the line for job seekers or a fax: then the first
-        # line their site gives customers leads, and the listing's stays below it
-        # under its own label.
+        # The listing's number is shown first, unless their site labels it as a jobs or fax line;
+        # then the site's first customer line leads and the listing's stays below it.
         listed = next((p for p in brand["phones"] if digits(p["number"]) == digits(phone)), None)
         if listed and compose.NOT_A_CUSTOMER_LINE.search(listed["label"]):
             main = next((p for p in brand["phones"] if not compose.NOT_A_CUSTOMER_LINE.search(p["label"])), None)
@@ -1072,17 +968,16 @@ def _facts_fields(brand, sheet, copy, google, phone, template, state):
         if compose.SPONSORSHIP.search(said) or compose.AWARD_COUNT.match(c["label"]) or (template != "professional" and compose.BONDER.search(said)):
             continue
         entry = {"label": c["label"]}
-        # A detail that only says how their site shows it ("Shown as a badge
-        # on our website") is left out, and the name stands alone.
+        # A detail that only says how the site displays it (as a badge) is left out, and the name
+        # stands alone.
         if c.get("detail") and facts.normal(c["detail"]) != facts.normal(c["label"]) and not compose.SITE_SHOWN.search(c["detail"]):
             # Their words are put right as a description's are ("workman's
             # comp", which reads as cut off, is said in full).
             entry["detail"] = c["detail"]
             for wrong, right in compose.MISSPELT.items():
                 entry["detail"] = re.sub(wrong, right, entry["detail"])
-            # A short detail that says the name again inside it ("Certified in
-            # 3-A & FDA Weld Specs" under "3-A & FDA Weld Specs") is the name
-            # said in full, so it stands as the name, alone.
+            # A short detail that just repeats the name inside it is the full name, so it replaces
+            # the name and stands alone.
             if facts.normal(c["label"]) in facts.normal(entry["detail"]) and len(entry["detail"]) <= 60 and not re.search(r"[.!?;]\s", entry["detail"]):
                 entry = {"label": entry["detail"].rstrip(".")}
         if entry not in credentials:
@@ -1111,11 +1006,8 @@ def _facts_fields(brand, sheet, copy, google, phone, template, state):
             if told:
                 block["text"] = " ".join(told)
         brand["owner"] = block
-    # Who they work for says something of an industrial firm; of a
-    # landscaper it only says "homes and businesses".
-    # One named as a sector ("Energy industry") is the sector's name, and one
-    # of two sectors said as one ("Petrochemical and maritime industry") is
-    # the two by their own names; a trade that is one ("Oil and gas") stays.
+    # Industries served matter for industrial firms, not for landscapers. A sector name drops
+    # "industry", and two sectors said as one are split; "Oil and gas" stays.
     def sectors(name):
         bare = re.fullmatch(r"(?:the\s+)?(.+?)\s+(?:industry|industries|sectors?)", name, re.I)
         if not bare:
