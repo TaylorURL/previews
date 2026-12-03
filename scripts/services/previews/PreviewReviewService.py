@@ -230,9 +230,8 @@ def _side_by_side(parts, gap=24):
 
 
 def pictures(slug, site, folder):
-    """The site's pages cut into the pictures the model is shown, with what
-    each shows: the whole home page at both sizes, and the top of each other
-    page at both sizes side by side."""
+    """The site's pages cut into the pictures the model sees: the whole home page at both sizes,
+    and the top of every other page at both sizes side by side."""
     out = []
     home = site.get("home") or {}
     if home.get("desktop"):
@@ -387,9 +386,8 @@ def dispatch(template, findings, budget):
         "--json-schema", json.dumps(FIX_SCHEMA), prompt,
     ]
     try:
-        # In a session of its own, so a timeout ends the build or browser the
-        # agent started too: one left running goes on writing dist/ while the
-        # comparison photographs it, and the preview answers 404.
+        # Runs in its own session so a timeout also stops any build or browser the agent started;
+        # one left running would keep writing dist/ while it is photographed.
         agent = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                  stdin=subprocess.DEVNULL, env=_env(), start_new_session=True)
         try:
@@ -417,10 +415,8 @@ SELFTESTS = ("scripts.services.facts.__tests__.test_FactService", "scripts.servi
 
 
 def _build(changed=()):
-    """Whether the site still builds and the builder still loads: a fix in
-    BrandComposeService.py or BrandBuildService.py that no longer imports would stop the next run. A
-    fix that changed the builder must also pass its self-tests, which hold
-    what every business's build depends on."""
+    """Whether the site still builds and the builder still imports. A fix to the builder must
+    also pass its self-tests, which hold what every business's build depends on."""
     done = subprocess.run([sys.executable, "-c", "import scripts.autobuild.pipeline, scripts.services.previews.PreviewGateService, scripts.services.letters.LetterService"],
                           cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if done.returncode != 0:
@@ -463,10 +459,8 @@ def _measured(slugs):
 
 
 def fix(findings, deadline):
-    """Sends an agent for each template's findings, one after another, keeping
-    a change only when the site still builds, every business on that template
-    still draws, and the layout check measures nothing new on the sites it was
-    fixing. Returns the fixes kept and the paths they changed."""
+    """Sends an agent for each template's findings in turn, keeping a change only if the site
+    builds, every business on it draws, and the layout check finds nothing new."""
     by_template = {}
     for f in findings:
         by_template.setdefault(template_of(f["slug"]), []).append(f)
@@ -482,9 +476,8 @@ def fix(findings, deadline):
         log(f"sending an agent for {len(items)} finding(s) on {template}")
         answer, change = dispatch(template, items, budget)
         if answer is None:
-            # Its changes were taken back, but a build it ran may have left
-            # dist/ drawn from them, or half drawn: dist/ is built again from
-            # the tree as it stands before anything is photographed from it.
+            # Its changes were undone, but a build it ran may have left dist/ from them, so dist/ is
+            # rebuilt before anything is photographed.
             _build()
             continue
         if not change or not change[0]:
@@ -531,9 +524,8 @@ def stamp(slug, compared):
 
 
 def passed(slug):
-    """Whether the review passed this site as its brand file now stands. A
-    stamp from before the comparison with the business's own site was part of
-    the review does not count, so such a site is looked at again."""
+    """Whether the review passed this site as its brand file now stands. A stamp from before the
+    review compared it with the business's own site does not count."""
     try:
         with open(stamp_path(slug)) as handle:
             mark = json.load(handle)
@@ -544,9 +536,8 @@ def passed(slug):
 
 
 def businesses_for(slugs):
-    """{slug: {"name", "trade", "town", "website"}} for the sites the database
-    knows, by the preview's slug or the business's name; for the review run by
-    hand, which is given slugs alone. Empty without the service-role key."""
+    """{slug: {"name", "trade", "town", "website"}} from the database, by slug or business name,
+    for a review run by hand. Empty without the service-role key."""
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     if not key:
         return {}
@@ -579,13 +570,8 @@ def businesses_for(slugs):
 
 
 def run(slugs, fix_faults=True, deadline=None, businesses=None):
-    """Looks at every page of each site, fixes what it finds where it comes
-    from, and looks once more; then sets each site with nothing wrong beside
-    the business's own website, once. businesses is {slug: the prospect's row}
-    (its name, trade, town and website), looked up when not given. Returns
-    {"problems": {slug: [sentences]}, "fixes": [sentences], "changed": [paths],
-    "versus": {slug: its comparison, as the run's report carries it}}; a site
-    missing from problems passed and is stamped."""
+    """Checks every page of each site, fixes what it finds at the source and checks again. Then
+    compares each clean site with the business's own. Returns the problems, fixes and changes."""
     deadline = deadline or time.time() + 60 * 60
     for slug in slugs:
         if os.path.exists(stamp_path(slug)):
