@@ -82,7 +82,7 @@
  *   expectTitle    headline over them (default "What to expect")
  *   makes          ["Ford", "Toyota", ...] makes serviced; adds the Makes page,
  *                  the makes section and the Make choice in the forms
- *   makesTitle     headline over them (default "Cars, trucks and SUVs we work on")
+ *   makesTitle     headline over them (the view sets a default)
  *   makesText      a sentence about them
  *
  *   about          the About page; the home page shows its first paragraph
@@ -138,8 +138,6 @@ export function pages(b) {
     'appointment',
   ].filter(Boolean);
 }
-
-/* ------------------------------------------------------------------ parts */
 
 function PageHero({ b, crumbs, eyebrow, title, lead, image, imageAlt, actions }) {
   return (
@@ -469,8 +467,6 @@ function AboutTeaser({ b }) {
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ pages */
 
 function Home({ b, tel }) {
   const rating = ratingLine(b);
@@ -819,8 +815,6 @@ function AppointmentPage({ b, tel, today }) {
     </>
   );
 }
-
-/* ------------------------------------------------------------------- root */
 
 export default function AutoRepairView({ b, path = '' }) {
   const tel = telHref(b.phone);
