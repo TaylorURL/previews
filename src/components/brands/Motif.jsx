@@ -7,15 +7,8 @@ function patternTile(kind) {
   return { size: 44, body: <path d="M44 0H0V44" fill="none" stroke="#fff" strokeOpacity="0.08" strokeWidth="1" /> };
 }
 
-/**
- * The ground of a hero with no photo, the brand's own colors with depth: a
- * gradient from `from` to `to`, a glow of `glow` from the top right and a
- * fainter one of `glow2` low on the left, a fine `pattern` ('grid', 'dots',
- * 'diagonal' or 'none') that fades out toward the words, and the template's
- * own `motif` (a Motif, or any drawing in currentColor) laid over the right.
- * The classic tone draws all of it quieter. It is a backdrop only: hidden from
- * readers, behind the hero's content, which sets `isolate` on its section.
- */
+/** Backdrop of a hero with no photo: gradient, two glows, a fine `pattern` and an optional
+ * `motif`, quieter in the classic tone. Hidden from readers; the hero's section sets `isolate`. */
 export function TypeGround({ from, to, glow, glow2, pattern = 'grid', motif = null, tone = 'bold', className = '' }) {
   const id = `tg${useId().replace(/[^a-z0-9]/gi, '')}`;
   const quiet = tone === 'classic';
@@ -42,12 +35,8 @@ export function TypeGround({ from, to, glow, glow2, pattern = 'grid', motif = nu
   );
 }
 
-/**
- * A large line drawing for the right of a type hero, in currentColor, so the
- * template colors it: 'chevrons' (nested roof lines), 'rings' (circles spreading
- * from the right edge, as air or sound does) or 'arcs' (fine arcs from the top
- * right corner, as an engraved certificate's). `accent` colors one line of it.
- */
+/** A large line drawing in currentColor for the right of a type hero: 'chevrons', 'rings' or
+ * 'arcs'. `accent` colors one line of it. */
 export function Motif({ kind = 'rings', className = '', accent = null, strokeWidth = 1.25, fade = false }) {
   // `fade` lets the drawing die away toward the left, so lines that run under the words end softly, not cut.
   const mask = fade ? { maskImage: 'linear-gradient(to right, transparent 0%, #000 55%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, #000 55%)' } : undefined;
