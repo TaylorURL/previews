@@ -1,10 +1,5 @@
-"""The third letter, filled from what the brand file already holds.
-
-It is one fixed letter: the business's name, town and main service, the
-address of its draft, and only those things on the draft that are really
-theirs. `{url}` stands for the preview's address and the picture of the site
-goes under the first paragraph.
-"""
+"""The third letter, filled from the brand file: name, town, main service, the draft's address
+and only what on it is really theirs. `{url}` is the preview's address."""
 
 import re
 from datetime import datetime
