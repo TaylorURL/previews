@@ -911,27 +911,3 @@ export function Motif({ kind = 'rings', className = '', accent = null, strokeWid
     </svg>
   );
 }
-
-/**
- * The business's mark drawn large and faint, as a type hero's watermark: its
- * one-color cut painted in `color` when the mark is about as tall as it is wide
- * (a long wordmark that large reads as a banner, not a mark), else the first
- * letter of its name in the heading face, unless `letter` is false. `size` is
- * a CSS length; `className` places it.
- */
-export function Watermark({ b, color = '#ffffff', size = '420px', className = '', letter = true }) {
-  const brand = b?.brand || {};
-  const ratio = Number(brand.logoRatio) || (brand.logoWidth && brand.logoHeight ? brand.logoWidth / brand.logoHeight : 0);
-  if (brand.logo && brand.logoMono && ratio > 0 && ratio <= 1.6) {
-    const cut = `url(${brand.logoMono}) center / contain no-repeat`;
-    return <span aria-hidden="true" className={`pointer-events-none absolute block ${className}`} style={{ width: size, height: `calc(${size} / ${ratio})`, WebkitMask: cut, mask: cut, backgroundColor: color }} />;
-  }
-  if (!letter) return null;
-  const initial = initialsOf(b?.shortName || b?.name).slice(0, 1);
-  if (!initial) return null;
-  return (
-    <span aria-hidden="true" className={`pointer-events-none absolute block select-none font-heading font-bold leading-[0.8] ${className}`} style={{ color, fontSize: size }}>
-      {initial}
-    </span>
-  );
-}

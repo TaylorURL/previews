@@ -13,8 +13,6 @@ a cartoon) is asked of the vision check in vision.py.
     same_picture(a, b)          -> the same photo, cropped or not
 """
 
-import io
-
 import numpy as np
 from PIL import Image
 
@@ -230,9 +228,3 @@ def fingerprints(image):
 def same_picture(a, b, limit=10):
     """True when two fingerprints are one photo, whole or cropped from the middle."""
     return any(int((x != y).sum()) <= limit for x in a for y in b)
-
-
-def from_bytes(data):
-    image = Image.open(io.BytesIO(data))
-    image.load()
-    return image
