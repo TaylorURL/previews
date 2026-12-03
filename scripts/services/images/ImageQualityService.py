@@ -14,21 +14,18 @@ SLOTS = {
 }
 
 # The cut-offs, set against the photos already on previews and against the
-# same photos blurred, enlarged and recompressed (see quality_selftest.py).
+# same photos blurred, enlarged and recompressed.
 SHARP_MIN = 0.016     # finest-detail share; a photo blurred by 1px or enlarged 3x sits under it
 DETAIL_MIN = 7.0      # Laplacian spread at 1024px; only a plainly blurred picture sits under it...
-FOCUS_MIN = 12.0      # ...and has no part this sharp: a portrait or a close-up on a soft, out-of-focus
-                      # ground (a dentist before a blurred garden) is spread low but sharp where it matters.
-                      # A photo blurred by 1.5px sits at 11, by 2px at 7.
+FOCUS_MIN = 12.0      # ...and has no part this sharp: a portrait on a soft, out-of-focus ground is spread
+                      # low but sharp where it matters. Blurred by 1.5px a photo sits at 11, by 2px at 7.
 BLOCKY_MAX = 1.42     # 8px JPEG grid against everywhere else; quality 25 sits over it...
-BLOCK_STEP_MIN = 1.2  # ...and the grid's step is this many gray levels or more. A soft photo has
-                      # A soft photo's faint grid (0.4 to 1.0) reads as blocks by ratio alone;
-                      # sharp at quality 30 steps 3.5, soft at 60 steps 1.3.
+BLOCK_STEP_MIN = 1.2  # ...and the grid's step is this many gray levels or more, since a soft photo's faint
+                      # grid reads as blocks by ratio alone. Sharp at quality 30 steps 3.5, soft at 60 1.3.
 JPEG_QUALITY_MIN = 45
 FLAT_MAX = 0.5        # share of the picture that is one flat color: flyers, logos, cut-outs...
-DEAD_MIN = 0.25       # ...when this much of it is filled dead flat, as a graphic is; a plain wall or
-                      # backdrop behind a person in a photograph is smooth but never dead (under 0.11
-                      # for a practice's own portraits), and the look judges those
+DEAD_MIN = 0.25       # ...when this much of it is dead flat, as a graphic is. A plain wall behind a person
+                      # is smooth but never dead (under 0.11 in portraits); the vision look judges those.
 FLAT_ANYWAY = 0.8     # flatter than this and it is a panel of color whatever its grain
 GRAPHIC_COLORS = 160  # a picture this short of colors with any flat ground is a graphic
 CROP_KEEP_MIN = 0.58  # share of the picture a slot may keep after cropping
