@@ -1,8 +1,3 @@
-/**
- * The home page's sections after the work: what the business does, why it,
- * how it goes, what customers say, the questions, where it works and the
- * estimate form, and the closing band.
- */
 import {
   ArrowRight,
   Award,
@@ -115,8 +110,6 @@ const grounds = (ground) =>
   ground === 'paper' ? { bg: 'bg-[color:var(--paper)]', card: 'bg-white', chip: 'bg-white' } : { bg: 'bg-white', card: 'bg-[color:var(--paper)]', chip: 'bg-[color:var(--paper)]' };
 const iconOf = (word) => ICONS[String(word || '').toLowerCase().trim()] || BadgeCheck;
 
-/* ---------------------------------------------------------------- services */
-
 export function Services({ b, groups, ground = 'paper' }) {
   if (!groups.length) return null;
   const ask = askOf(b);
@@ -170,8 +163,6 @@ export function Services({ b, groups, ground = 'paper' }) {
   );
 }
 
-/* ------------------------------------------------------------------- promo */
-
 export function Promo({ b, ground = 'white' }) {
   const p = b.promo;
   if (!p?.title) return null;
@@ -215,13 +206,8 @@ export function Promo({ b, ground = 'white' }) {
   );
 }
 
-/* ------------------------------------------------------- about, highlights */
-
-/**
- * Who the business is: its about words, the owner when the brand names one,
- * and the things that set it apart (highlights, else the about section's own
- * promises). The about photo stands beside the words.
- */
+/** The about words, the owner when named, and what sets the business apart (highlights, else
+ * the about promises), with the about photo beside them. */
 export function AboutBlock({ b, spare, ground = 'white' }) {
   const g0 = grounds(ground);
   const about = b.about;
@@ -306,8 +292,6 @@ function AboutWords({ b }) {
   );
 }
 
-/* ------------------------------------------------------------------- steps */
-
 export function Steps({ b, ground = 'paper' }) {
   const g0 = grounds(ground);
   const steps = list(b.steps).filter((s) => s?.title).slice(0, 4);
@@ -331,8 +315,6 @@ export function Steps({ b, ground = 'paper' }) {
     </section>
   );
 }
-
-/* ----------------------------------------------------------------- reviews */
 
 function RatingSummary({ b, className = '' }) {
   if (!ratingLine(b)) return null;
@@ -399,8 +381,6 @@ export function Reviews({ b, max = 3, ground = 'white' }) {
   );
 }
 
-/* -------------------------------------------------------------------- faqs */
-
 export function Faqs({ b, ground = 'paper' }) {
   const g0 = grounds(ground);
   const faqs = list(b.faqs).filter((f) => f?.q && f?.a);
@@ -432,8 +412,6 @@ export function Faqs({ b, ground = 'paper' }) {
     </section>
   );
 }
-
-/* ---------------------------------------------------- area and the estimate */
 
 const field =
   'min-h-[54px] rounded-2xl border border-ink/15 bg-white px-4 py-3 text-[16px] font-normal text-ink focus:border-[color:var(--pt)] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[color:var(--pt)]';
@@ -527,8 +505,6 @@ export function Estimate({ b, groups, ground = 'white' }) {
   );
 }
 
-/* ----------------------------------------------------------------- closing */
-
 export function ClosingBand({ b, title, text }) {
   const ask = askOf(b);
   return (
@@ -562,4 +538,3 @@ export function ClosingBand({ b, title, text }) {
     </section>
   );
 }
-
