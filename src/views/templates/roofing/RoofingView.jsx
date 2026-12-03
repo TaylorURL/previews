@@ -82,7 +82,7 @@
  *
  *   materials     optional  the manufacturers the roofer installs, set as text
  *                           badges on the home, replacement and about pages
- *     title       required  "Shingles we install"
+ *     title       required  "Shingle roofs"
  *     text        optional  one sentence
  *     brands      required  ["GAF", "Owens Corning", ...] - only names the
  *                           roofer actually lists
@@ -226,8 +226,6 @@ function Eyebrow({ children, dark = false }) {
     </p>
   );
 }
-
-/* ------------------------------------------------------------------ header */
 
 function UtilityBar({ b, tel }) {
   const first = list(b.hours)[0];
@@ -590,8 +588,6 @@ function Header({ b, tel }) {
   );
 }
 
-/* --------------------------------------------------------------- sections */
-
 function Promises({ items, dark = false }) {
   if (!items.length) return null;
   return (
@@ -608,12 +604,8 @@ function Promises({ items, dark = false }) {
   );
 }
 
-/**
- * The free inspection at a glance, for a hero with no photo: the number, the
- * hours, the rating, and the promises the roofer makes, or, with none, the
- * work it does, each linked to its page, so the card is never a phone number
- * alone on a white box.
- */
+/** The free inspection at a glance for a hero with no photo: number, hours, rating and promises,
+ * or else the services, each linked, so the card is never a phone number alone. */
 function HeroPanel({ b, tel, rating, promises, services = [] }) {
   const first = list(b.hours)[0];
   const work = promises.length ? [] : services.slice(0, 4);
@@ -697,18 +689,8 @@ function HeroWords({ b, tel, classic, after = null }) {
   );
 }
 
-/**
- * The home page's opening, in the style the brand asks for (heroStyle):
- *
- *   photo  the photo is the band's ground from lg up, under the charcoal
- *          wash, with the rating and promises in a card beside the words; on
- *          a phone it stands whole above them. The default with a photo.
- *   split  the words beside the photo, framed with the template's cut
- *          corner, the rating pinned to it and the promises under the calls.
- *   type   no photo: the brand's colors with depth, roof lines drawn in from
- *          the right and fading out under the words, and the inspection
- *          card. The default without one.
- */
+/** The home opening in the brand's heroStyle: photo (behind the words from lg up; default with
+ * a photo), split (photo beside the words) or type (no photo; drawn roof lines and the card). */
 function HomeHero({ b, tel, rating }) {
   const promises = list(b.promises).slice(0, 4);
   const style = heroStyleOf(b, 'photo');
@@ -998,20 +980,8 @@ function ServiceTile({ s }) {
   );
 }
 
-/**
- * The services as cards when most of them carry words of their own, and as
- * plain tiles when most do not, so no card stands empty beside a full one.
- * Worded services fill rows of three cards, or of four where four or eight
- * would leave one over or threes would leave one alone (seven, ten) and fours
- * would not, and a short last row sits centred under the full ones at the
- * same card width, so a worded service is never set apart as a tile; every
- * service without words follows as tiles, a lone one across the whole width
- * rather than half of it. A card without a photo beside cards with one stands empty
- * down to its link, so the photos are drawn only when every card has one. A
- * card's group tag sits above its heading where it has no photo, so the tags
- * are drawn only when every such card has one, and the headings in a row stay
- * level.
- */
+/** Services with their own words are cards in rows of three or four, short last row centred;
+ * the rest follow as tiles. Photos and tags only when every card has one, so rows stay level. */
 function HomeServices({ services }) {
   const worded = services.filter((s) => s.text);
   if (worded.length * 2 < services.length) {
@@ -1144,13 +1114,8 @@ function ProjectCard({ p, wide = false }) {
   );
 }
 
-/**
- * Two projects, or five, would leave the last row a column short, so the
- * heading takes the first column of the row. One project sits under the
- * heading across the whole row, its photo beside its words, so it leaves
- * no empty column under the heading and no small photo off to one side.
- * Several photos are never drawn wider than a third of the page.
- */
+/** Two or five projects put the heading in the first column so no row is short; one project
+ * runs across under it, photo beside words. Photos are never wider than a third of the page. */
 function Projects({ items, title = 'Recent roofs', className = '' }) {
   if (!items.length) return null;
   const inline = items.length % 3 === 2;
@@ -1271,9 +1236,8 @@ function CredentialsBand({ b, className = 'bg-white' }) {
   // One credential would be a small card in a corner of its column, so it
   // takes the whole column, set larger, level with the heading.
   const one = items.length === 1;
-  // An odd count in two columns leaves the last card alone beside an empty
-  // slot, so it pairs cards only when they come out even, and otherwise
-  // stacks them full-width down the column.
+  // Pairs cards only when the count is even, so no card sits alone beside an empty slot;
+  // otherwise they stack full width.
   const pairs = items.length % 2 === 0;
   return (
     <section aria-labelledby="credentials" className={`${className} ${pad}`}>
@@ -1353,11 +1317,8 @@ function AboutBand({ b }) {
   );
   return (
     <section className={`bg-ink text-white ${topClip} pb-[clamp(4rem,9vw,7rem)] pt-[calc(clamp(28px,5vw,88px)+clamp(3.5rem,8vw,6rem))]`}>
-      {/* Without a photo the heading takes the left half and the words the right, so neither half is left empty.
-          With one the heading runs across the top and the photo sits beside the words: under the heading
-          it made the left half the heading's height taller than the words, and left the right half empty.
-          The heading sits at the top of its half, level with the words: centred on their height it was pushed
-          down beside the values and left a dark empty block above it. */}
+      {/* No photo: heading left, words right. A photo: heading across the top, photo beside
+         the words. Either way no half is left empty. */}
       <div
         className={`${wrap} grid items-start ${a.image ? 'gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-20' : 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20'}`}
       >
@@ -1626,8 +1587,6 @@ function Footer({ b, tel }) {
   );
 }
 
-/* ------------------------------------------------------------------ pages */
-
 function HomePage({ b, tel, rating, stormHref }) {
   const services = servicesOf(b);
   // The bands between the services and the projects take turns on the pale
@@ -1739,10 +1698,8 @@ function ServicePage({ b, tel, s }) {
   const steps = list(b.claim?.steps);
   const promises = list(b.promises);
   const group = groupOf(s) === 'general' ? `Roofing in ${b.town}` : GROUPS.find(([key]) => key === groupOf(s))[1];
-  // A service their site only names has no words for its page; the
-  // inspection card then runs across the page instead of beside an empty column.
-  // A sentence or two would leave the column beside the card mostly white, so
-  // the card then runs across under them; so it does under a checklist of one to three short points.
+  // A service with no words, or only a sentence or two or one to three points, gets the
+  // inspection card across the page instead of beside a mostly empty column.
   const told = list(s.body).length > 0 || list(s.points).length > 0 || list(s.faqs).length > 0;
   const said = list(s.points).length > 3 || list(s.faqs).length > 0 || list(s.body).join(' ').length > 320;
   // An inspection their own words put a price on is not called free.
@@ -1957,10 +1914,8 @@ function AboutPage({ b, tel }) {
   // The first paragraph leads the hero and the rest tell the story. A lone
   // paragraph tells the story, so the story is never a label over nothing.
   const lone = list(a.text).length < 2;
-  // The hero takes the business's hero photo, not its about one: the hero's
-  // half-panel is cut on a diagonal and filled, which loses the people at the
-  // edges of a wide group photo, while the about photo is the one chosen to be
-  // shown whole in the band on the home page.
+  // The hero uses the hero photo, not the about one: its diagonal cut would crop the edges of a
+  // wide group photo, which the about band shows whole.
   return (
     <>
       <PageHero
@@ -2095,13 +2050,8 @@ function ContactPage({ b, tel }) {
   );
 }
 
-/* ------------------------------------------------------------------- root */
-
-/**
- * On localhost and preview URLs the business and page are named by ?b= and
- * ?p=, so a root-relative link would lose them. Clicks are rewritten there;
- * a prerendered page has neither and its links are left alone.
- */
+/** On localhost and preview URLs, ?b= and ?p= name the business and page, so clicks are
+ * rewritten to keep them. A prerendered page has neither and its links are left alone. */
 function keepQuery(event) {
   const a = event.target.closest?.('a[href^="/"]');
   if (!a || event.defaultPrevented || event.metaKey || event.ctrlKey) return;
