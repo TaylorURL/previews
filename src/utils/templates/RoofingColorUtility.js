@@ -1,8 +1,4 @@
-/**
- * The text color that reads on a brand color: the brand's ink on a light
- * one, white on a dark one. Read from the brand file, so a yellow roofer and
- * a navy one both get legible buttons without a color per brand.
- */
+/** The text color that reads on a brand color: the brand's ink on a light one, white on dark. */
 export function onColor(hex = '') {
   const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
   if (!m) return '#fff';
@@ -29,12 +25,8 @@ const lumOf = (rgb) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-/**
- * The accent as the charcoal grounds draw it: lightened toward white until it
- * reads there at 6 to 1. An accent that only just clears the charcoal sits
- * where neither a white nor an ink label reads on it, and a phone number set
- * in it is dim; lifted, it is bright on the charcoal and takes an ink label.
- */
+/** The accent on the charcoal grounds, lightened until it reads at 6:1. Just clearing the
+ * charcoal is not enough: a phone number in it looks dim and no label reads on it. */
 export function onCharcoal(hex = '', ink = '') {
   const rgb = rgbOf(hex);
   const ground = rgbOf(ink);
