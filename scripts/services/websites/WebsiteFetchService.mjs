@@ -1,10 +1,5 @@
-// One page of a business's own website as a browser draws it, for a site
-// whose words are put on the page by script and so are missing from what a
-// plain fetch reads (WebsiteService.py, copy()).
-//
-//   node scripts/services/websites/WebsiteFetchService.mjs <url>
-//
-// Prints the drawn page's HTML; exits 1 when it would not open.
+// One page of a site as a browser draws it, for sites that add their words by script. Exits 1
+// if it will not open. Usage: node scripts/services/websites/WebsiteFetchService.mjs <url>
 
 import { chromium } from 'playwright-core';
 import { browserPath } from '../../constants/browsers/ChromiumConfig.mjs';
