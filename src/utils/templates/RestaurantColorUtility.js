@@ -1,7 +1,4 @@
-/**
- * Colors worked out from the brand file, so a pale brand and a dark one both
- * get legible buttons, text and bands without a color per restaurant.
- */
+/** Colors worked out from the brand file, so a pale brand and a dark one both read. */
 
 export function rgb(hex = '') {
   const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
@@ -46,10 +43,7 @@ export function onColor(hex, ink = '#1c1410') {
   return contrast(c, [255, 255, 255]) >= contrast(c, k) ? '#ffffff' : ink;
 }
 
-/**
- * `hex` as it should be drawn against `ground`: itself when it already reads
- * there, otherwise moved toward `toward` (black or white) until it does.
- */
+/** `hex` drawn on `ground`: as it is if it reads, else moved toward `toward` until it does. */
 export function readable(hex, ground, toward = '#000000', target = 4.5) {
   const c = rgb(hex);
   const g = rgb(ground);
