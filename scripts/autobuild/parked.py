@@ -1,41 +1,5 @@
-"""The morning run: the businesses the scripted run parked, finished by hand
-from where the script left them, then checked, reviewed, landed, proved live
-and sent the way the scripted run does it.
-
-    ~/bin/with-credential.py \\
-      supabase-service-role-sunday=SUPABASE_SERVICE_ROLE_KEY \\
-      taylorurl-cron-secret=CRON_SECRET \\
-      google-pagespeed-api-key=PAGESPEED_API_KEY \\
-      google-places-api-key=PLACES_API_KEY \\
-      -- python3 -m scripts.autobuild.parked [--batch N] [--limit N] [--dry]
-
-Run from a worktree of the previews repository cut from origin/main, with
-ROUTINE_DEADLINE_EPOCH saying when it is stopped.
-
-Only the building needs a model, so only the building has one. For each batch
-the run restores what the script made of every business (DraftService.py) - or has
-the script build it again when it kept nothing, which now and then simply
-passes - and files a copy of the business's website beside it. Then one
-builder per business, a short `claude -p` of its own started from that draft
-and that copy, fixes what the business was parked for, fills in the rest, and
-writes the letter. Everything after is this script: the checks every brand
-file must pass (one more builder turn for a business that fails them), the
-build, the review that looks at every page and fixes what it finds, landing,
-the deploy wait, registering, the picture, the preview-first letters and
-sending. No turn stays open while a deploy finishes or a clock runs down.
-
-A letter's site is built only while the mailbox is near it (LetterService.py
-backlog): a run that finds enough letters already waiting builds nothing and
-says so, and a run stops starting batches once the wait is long enough.
-
-The review passes only a site clearly better than the business's own website
-(PreviewVersusService.py); one that is not stays parked with why, and each comparison's
-scores are in the report's "versus", the run's lowest in "versus_lowest".
-
-The run's last line is the routine's status for routine-deliver.py:
-`ROUTINE-STATUS: ok`, or `ROUTINE-STATUS: attention <why>` when the run broke,
-or when it found parked businesses, had room to build and finished none.
-"""
+"""The morning run: finishes the businesses the scripted run parked, then checks, reviews,
+lands and sends them. Run with python3 -m scripts.autobuild.parked [--batch N] [--dry]."""
 
 import os
 
@@ -70,9 +34,8 @@ MODEL = os.environ.get("PREVIEW_BUILD_MODEL") or "claude-opus-5-5"
 EFFORT = os.environ.get("PREVIEW_BUILD_EFFORT") or "high"
 BUILD_MINUTES = int(os.environ.get("PREVIEW_BUILD_MINUTES") or 25)
 FIX_MINUTES = int(os.environ.get("PREVIEW_FIX_TURN_MINUTES") or 10)
-# What a batch needs from its first builder to its last letter: the builders,
-# a fixing turn, the build and checks, two looks by the review with its fixes,
-# landing, the deploy wait and the letters.
+# Minutes a batch needs from its first builder to its last letter: builders, a fix turn,
+# build, checks, two reviews, landing, the deploy wait and the letters.
 BATCH_MINUTES = int(os.environ.get("PREVIEW_BATCH_MINUTES") or 75)
 LETTERS = os.environ.get("PREVIEW_LETTERS") or os.path.expanduser("~/bin/preview-letters.py")
 # A trial run (--dry) builds, checks and reviews, and changes nothing anyone else sees.
@@ -83,10 +46,8 @@ WRITING_PASS = os.path.expanduser("~/bin/writing-pass.py")
 SECRETS = ("SUPABASE_SERVICE_ROLE_KEY", "CRON_SECRET", "PAGESPEED_API_KEY", "PLACES_API_KEY", "GOOGLE_PLACES_API_KEY",
            "RESEND_API_KEY", "GITHUB_PERSONAL_ACCESS_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
 EXAMPLES = {"plumbing": "wedgeworthplumbing", "barber": "houranisbarbershop", "realestate": "styledrealestate"}
-# A business parked for not being clearly better than its own site waits this
-# long before it is built again, instead of a builder turn every morning. A
-# fail parks it again and restarts the wait. The reason's opening words come
-# from versus.problem() itself, so the two cannot drift apart.
+# A business parked for not beating its own site waits this long before it is rebuilt. A
+# fail restarts the wait. The reason text comes from versus.problem() so they match.
 VERSUS_HOLD_DAYS = 30
 VERSUS_FAIL = versus.problem({"verdict": "fail", "ours": {"overall": 0}, "theirs": {"loaded": False},
                               "reasons": []}).split(" (")[0]
@@ -232,9 +193,8 @@ def prepare(row):
             item["letter"] = json.load(handle)
     except (OSError, ValueError):
         pass
-    # A site an earlier run landed and never registered is taken as it is,
-    # the way the scripted run takes one, rather than built again under a
-    # second name.
+    # A site an earlier run landed but never registered is used as it is, not built again
+    # under a second name.
     for slug in dict.fromkeys(([draft["slug"]] if draft else []) + [slug_for(row["name"], None, ROOT)]):
         landed = os.path.join(ROOT, "src", "brands", f"{slug}.json")
         if os.path.exists(landed) and brand_name(landed) == name:
