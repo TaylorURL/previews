@@ -2,9 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Display type weighted for its face: a serif heading reads at its regular
-   weight, a sans one needs its bold to carry at display sizes. The template
-   root sets the two variables from the brand's heading font. */
+/* Display type weighted for its face: a serif heading at regular weight, a sans one bold.
+   The template root sets both variables from the brand's heading font. */
 @layer utilities {
   .font-display {
     font-weight: var(--display-weight, 700);
