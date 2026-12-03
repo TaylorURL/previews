@@ -1,23 +1,5 @@
-"""What a customer can read on a business's own website that its preview does not say.
-
-    python3 -m scripts.services.previews.PreviewGateService facts <slug> <site.json>
-
-Every preview must carry what their own site tells a customer: their phones and
-addresses, license numbers, hours, the year they began, what they guarantee,
-how they can be paid, who they are certified by, where else they can be found.
-A second reader going over their whole site again used to catch what the
-builder left out; this does the same from the copy of their site the builder
-was given (collect.copy), in a second rather than a quarter of an hour, and
-names each thing it finds missing with the page it is on.
-
-It reads two kinds of thing. Facts with a shape - a phone number, an email, a
-license number, a year, a payment method, a certifying body - are missing when
-the preview's own words do not hold them. The home page's headings, and any
-question their site answers, are missing when most of their words are nowhere
-on the preview: a section of their site or an answer the preview has no place
-for yet. Each is for the builder to carry onto the preview or to say why not
-(out of date, or plainly wrong on their own site).
-"""
+"""Finds what a business's own site tells a customer that its preview leaves out (phones, hours,
+licenses, guarantees, headings, answers), each named with the page it is on."""
 
 import json
 import re
@@ -160,9 +142,8 @@ def missing(brand, site, most=60, headings=15):
                 path = re.sub(r"^https?://(www\.)?", "", href).split("?")[0].rstrip("/")
                 if _alnum(path) not in squashed:
                     add(f"their page at {href}", url)
-        # A section of the home page, or a question they answer anywhere: an
-        # inner page's headings are mostly the steps and selling points of
-        # one service, which are its page's to say rather than the preview's.
+        # Only home page headings and answered questions count: an inner page's headings belong
+        # to that service's page, not the preview.
         for line in page["headings"]:
             line = " ".join(line.split())
             if not line or len(line) > 120 or GENERIC.match(line.strip(" :.!?")) or STEP.match(line):
