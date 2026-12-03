@@ -1,14 +1,5 @@
-// Every page of each named business's built site, photographed whole at
-// desktop and phone size, for the review (PreviewReviewService.py) and the agents it sends
-// to fix what the review finds.
-//
-//   node scripts/services/previews/PreviewShootService.mjs <dir> <slug>...
-//
-// Serves dist/ itself, so it needs `npm run build` first. Writes
-// <dir>/<slug>/<page>-desktop.png and <page>-phone.png, where <page> is
-// "home" or the page's path with its slashes turned to dashes, and prints
-// { "<slug>": { "<page>": { "path", "desktop", "phone" } } }. A page that does
-// not open is left out and named in the slug's "errors".
+// Shoots every page of each built site (npm run build first) at desktop and phone size, for the
+// review. node scripts/services/previews/PreviewShootService.mjs <dir> <slug>...
 
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -60,10 +51,8 @@ try {
         try {
           await page.goto(`http://127.0.0.1:${port}${path}?staff`, { waitUntil: 'networkidle', timeout: 45000 });
           await page.evaluate(() => document.fonts.ready);
-          // Every lazy picture is brought into view once, so each one is drawn,
-          // and then every picture on the page is waited for. Without the wait
-          // a picture low on a long page is still decoding when the shot is
-          // taken, and the review sees an empty panel that a reader never does.
+          // Scrolls every lazy picture into view and waits for all of them, so a picture low on the
+          // page is drawn before the shot is taken.
           await page.evaluate(async () => {
             for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); }
             window.scrollTo(0, 0);
