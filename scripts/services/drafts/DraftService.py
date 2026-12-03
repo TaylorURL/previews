@@ -70,9 +70,8 @@ def _photos(evidence, known):
 
 
 def save(row, slug, root, reason, known=None, evidence=None, letter=None):
-    """Keeps what the checkout at `root` holds of this business, and why it is
-    not finished. Whatever the folder held before - a copy of their site, a
-    letter - is kept unless this brings a newer one."""
+    """Keeps this business's work from the checkout at `root` and why it is not done. Older files
+    in the folder (a site copy, a letter) stay unless this brings newer ones."""
     target = folder(row["id"])
     staging = target + ".new"
     shutil.rmtree(staging, ignore_errors=True)
@@ -124,9 +123,8 @@ def keep_copy(prospect_id, site, markdown):
 
 
 def restore(prospect_id, root, slug=None):
-    """Puts the draft's brand file and pictures into the checkout at `root`,
-    under its own slug or the one given (the paths in its brand file follow),
-    and returns its record; None when there is no draft."""
+    """Puts the draft's brand file and pictures into the checkout at `root`, under its own slug
+    or the given one, and returns its record; None when there is no draft."""
     draft = read(prospect_id)
     if not draft:
         return None
