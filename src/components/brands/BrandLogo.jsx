@@ -5,41 +5,22 @@ import { hexOr, luminance } from '../../utils/colors/ColorUtility.js';
 // own colors; below this it is drawn as its one-color cut.
 const READS = 0.75;
 
-/**
- * The logo, sized by its shape rather than squeezed into a box: the build
- * writes logoHeight (and logoWidth, logoRatio) from the file, so a badge is
- * drawn taller than a long wordmark and neither is centered inside empty
- * space. A brand file from before that keeps its width as a ceiling. The
- * header is 82% of the size on a phone.
- *
- * The logo never brings a box or a ground of its own: the build cuts its
- * background away, and the template's header and footer keep their own
- * colors. `ground` is the color behind the mark where it is drawn. Where
- * enough of the mark stands out from it, the mark is drawn in its own colors;
- * where it does not (a dark mark on a dark footer, a white mark on a white
- * header), its one-color cut (logoMono) is painted in the ink of that spot,
- * white on a dark ground and the brand's ink on a light one, unless `ink`
- * names another. A mark with no name in it (logoName) carries the name beside
- * it.
- */
+/** The logo sized by its shape, never boxed. `ground` is the color behind it; where too little
+ * of the mark stands out there, its one-color cut is painted in `ink` (white on dark). */
 export function BrandLogo({ b, className = '', textClass = '', scale = 1, ground = '#ffffff', ink = null }) {
   const brand = b.brand;
-  // Marked so the layout check can tell a header that sets the name in type
-  // from one that has no mark at all: a brand with no logo of its own is drawn
-  // this way on purpose, and that is not a header missing its logo.
+  // Marked so the layout check can tell a name set in type on purpose from a header missing its
+  // logo.
   const name = <span data-logo-name="" className={`block font-heading text-[22px] font-bold leading-tight ${textClass}`}>{b.shortName}</span>;
   if (!brand.logo) return name;
   const backdrop = hexOr(ground, '#ffffff');
-  // A mark that does not stand even on the ground it was made for is set in
-  // mid tones (gray letters beside an orange one) that sink into every
-  // ground: on a dark footer they clear the bar yet look washed out beside the
-  // cut the header draws. It is drawn as its cut wherever it goes.
+  // A mark that does not stand even on its own ground is in mid tones that sink everywhere: always
+  // draw its cut.
   const own = logoStands(brand, backdrop) >= READS && logoStands(brand, hexOr(brand.logoGround, '#ffffff')) >= READS;
   if (!own && !brand.logoMono) return name;
   const src = own ? brand.logo : brand.logoMono;
-  // On a pale tint, the white a mark carries at its rim (a keyline drawn for
-  // a dark ground, a patch left from its own) is multiplied into the ground
-  // rather than standing off it as a fringe; on white it is drawn as it is.
+  // On a pale tint, multiply the mark so the white at its rim does not stand off the ground as a
+  // fringe.
   const pale = luminance(backdrop) >= 0.8 && backdrop.toLowerCase() !== '#ffffff';
   const hidden = own ? (pale ? 'mix-blend-multiply' : '') : 'opacity-0';
   let mark;
@@ -79,9 +60,8 @@ export function BrandLogo({ b, className = '', textClass = '', scale = 1, ground
     );
   }
   if (!brand.logoName) return mark;
-  // A symbol with no name in it carries the name beside it, set in type. On a
-  // phone the name wraps onto a second line rather than being cut short; a
-  // long name is set smaller, so its lines stay inside the header's height.
+  // A symbol with no name in it carries the name beside it; a long name is set smaller so it fits
+  // the header.
   const size = b.shortName.length > 24 ? 'text-[13px] leading-[1.15] lg:text-[16px]' : 'text-[17px] leading-[1.1] lg:text-[21px]';
   return (
     <span className="flex w-fit min-w-0 items-center gap-3">
