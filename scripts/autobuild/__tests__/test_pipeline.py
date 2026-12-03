@@ -1,25 +1,5 @@
-"""Proves land() leaves the checkout holding the sites it just landed.
-
-    python3 -m scripts.autobuild.__tests__.test_pipeline
-
-Everything after landing reads the files that landed - the letter is written
-from the brand file, and LetterService.py's register refuses a site whose brand file
-no longer hashes to the one the review stamped - so a checkout left on the
-commit the run started from has lost the very sites it is about to register.
-On 4 November the morning run died there: FileNotFoundError on
-src/brands/75degreeachouston.json, with the site landed, live and never
-registered.
-
-This builds a throwaway repository with its own bare origin, puts one new site
-into the checkout the way a run's build does, and lands it with gh stood in
-for. Four times, since the site has to survive all of them: the merge going
-through, the merge never reaching main, the pull request behind main until main
-is merged into it, and a merge GitHub refuses once.
-
-The last two are 3 December, when main moved while the morning run built and
-GitHub refused the merge as behind. The refusal raised out of land(), the run
-ended on it, and five sites were built, reviewed and never registered or sent.
-"""
+"""python3 -m scripts.autobuild.__tests__.test_pipeline. Proves land() leaves the landed sites in the
+checkout (the letter and register read them) when merged, never merged, behind main or refused once."""
 
 import hashlib
 import json
@@ -70,9 +50,8 @@ def scratch():
 
 
 def land(mode, branch, seen):
-    """Lands the one built site with gh standing in for GitHub, answering the
-    way GitHub answers in `mode`. The sleeps go: the behind case waits on
-    `check` the way a run does, and a selftest has no reason to."""
+    """Lands the one built site with gh standing in for GitHub, answering as GitHub does in `mode`.
+    Sleeps are stubbed out, so the behind case does not wait on `check`."""
     work, bare, tree = scratch()
     pipeline.ROOT = tree
     pipeline.time = types.SimpleNamespace(time=time.time, sleep=lambda seconds: None)
@@ -93,9 +72,8 @@ def land(mode, branch, seen):
             return ""
         if args[:2] == ("pr", "merge") and not never:
             if mode == "refused" and not seen.get("refused"):
-                # GitHub's refusal, which the run has to come through rather
-                # than end on. Asking again cannot help, so the call that makes
-                # it is the one that handles it.
+                # A refusal the run must survive. Asking again cannot help, so the merge call
+                # itself handles it.
                 assert not check, "a merge that can be refused is asked with check=False"
                 seen["refused"] = True
                 return None

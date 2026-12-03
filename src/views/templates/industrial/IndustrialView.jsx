@@ -1409,9 +1409,8 @@ function MobileBar({ tel }) {
   );
 }
 
-/** Light sections take white and the pale surface in turn so two alike never meet; dark bands
- * stand between them. Each is numbered in the order it is drawn. */
-// `light` counts the light sections already above it, so one that follows a white section starts on the surface ground.
+/** Light sections take white and the pale surface in turn, so two alike never meet. `light` counts
+ * the light sections above, so one after a white section starts on the surface ground. */
 function Sequence({ items, light: above = 0 }) {
   let n = 0;
   let light = above;

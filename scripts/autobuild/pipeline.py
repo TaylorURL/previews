@@ -48,13 +48,8 @@ def git(*args, check=True):
 
 
 def gh(*args, check=True):
-    """One GitHub call, asked again after a pause when it fails: a branch pushed
-    a second ago is not always visible to the pull request API yet.
-
-    With check=False the refusal comes back as None for the caller to handle,
-    unasked again. A merge GitHub is right to refuse - the branch is behind
-    main, the base moved under it - is not a call that works the second time,
-    and raising on it threw away a whole morning's building on 3 December."""
+    """One GitHub call, asked again after a pause when it fails, since a branch just pushed can lag in
+    the API. With check=False a failure returns None at once: a refused merge does not pass on a retry."""
     for attempt in range(4):
         done = subprocess.run(["gh", *args], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
         if done.returncode == 0:
@@ -204,19 +199,8 @@ def build_batch(rows, keep=True):
 
 
 def merge(url, minutes=30, updates=3, refusals=5):
-    """Squash-merges a pull request into main once its `check` passes, and says
-    whether it merged. It waits on the pull request itself rather than asking
-    GitHub to auto-merge, so it works whether or not the repo allows that.
-
-    main's protection is strict: a branch has to hold what main holds before it
-    may merge. A run that builds for two hours is cut from the main of two
-    hours ago, so anything landing meanwhile - the twice-hourly build, a
-    session, another routine - leaves this pull request behind and GitHub
-    refuses it until it is caught up. SHIP.md step 6 is what to do then: merge
-    main into the branch, then wait for `check` again, since the tree that
-    passed is not the tree that would land. Three catch-ups is the limit; a
-    pull request falling behind faster than it can be merged is a run to report
-    rather than a loop to leave spinning."""
+    """Squash-merges a pull request once `check` passes, and says whether it merged. main's protection
+    is strict, so one behind main gets main merged in, then waits for `check` again (SHIP.md step 6)."""
     end = time.time() + minutes * 60
     while time.time() < end:
         state, ahead, check = (gh("pr", "view", url, "--json", "state,mergeStateStatus,statusCheckRollup", "--jq",
@@ -243,9 +227,8 @@ def merge(url, minutes=30, updates=3, refusals=5):
             log("check did not pass:", url)
             return False
         if check == "SUCCESS":
-            # A refusal here is GitHub's answer to the state of the moment -
-            # the base moved between the read above and this call, most of all -
-            # so the loop reads the pull request again and acts on what it says.
+            # A refusal reflects that moment (main may have moved since the read above), so the loop
+            # reads the pull request again and acts on what it says.
             if gh("pr", "merge", url, "--squash", check=False) is not None:
                 continue
             if not refusals:
