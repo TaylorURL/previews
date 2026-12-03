@@ -1,10 +1,7 @@
 import { useState } from 'react';
 
-/**
- * The enquiry form. On a preview it goes nowhere and says so on submit,
- * rather than pretending a message was sent. The template passes the
- * classes for each part in `styles`.
- */
+/** On a preview the form sends nothing and says so on submit. `styles` holds the classes for
+ * each part. */
 export function EnquiryForm({ b, fields, submitLabel, styles }) {
   const [sent, setSent] = useState(false);
   if (sent) {
