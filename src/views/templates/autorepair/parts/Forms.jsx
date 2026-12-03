@@ -7,11 +7,8 @@ const field =
   'min-h-[50px] w-full rounded-none border border-line bg-surface px-3.5 py-2.5 font-body text-[16px] font-normal text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20';
 const label = 'grid gap-1.5 text-[13px] font-bold uppercase tracking-[0.08em] text-ink';
 
-/**
- * Where a form on this site sends its reader. A prerendered page lives at
- * /<path>; a preview URL or localhost names the business and page in the
- * query instead, so the same form works in both.
- */
+/** Where a form sends its reader: a prerendered page lives at /<path>; a preview URL or
+ * localhost names the business and page in the query instead. */
 function go(path, params) {
   const here = new URLSearchParams(window.location.search);
   const query = new URLSearchParams(params);
@@ -74,11 +71,8 @@ export function QuickBook({ b }) {
   );
 }
 
-/**
- * The appointment request. On a preview it goes nowhere and says so on
- * submit, rather than pretending a request was sent. Anything the hero's
- * short form or a service page carried over in the address is filled in.
- */
+/** The appointment request. On a preview it sends nothing and says so on submit. Values the
+ * hero's short form or a service page put in the address are filled in. */
 export function AppointmentForm({ b }) {
   const [sent, setSent] = useState(false);
   const [given, setGiven] = useState(null);
