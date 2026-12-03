@@ -83,7 +83,7 @@
  *   faqs               [{ q, a }]
  *   facts              As Facts in Facts.jsx reads them. A fact headed as
  *                      one of this template's sections (Industries Served,
- *                      Certifications, Machining Equipment,
+ *                      Certifications, Machining Equipment, Locations,
  *                      How a Job Runs, Selected Projects ...) is drawn in that
  *                      section instead, never in both; the rest stay with Facts
  */

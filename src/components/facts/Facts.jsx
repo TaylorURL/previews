@@ -38,9 +38,8 @@ export function Facts({ b, title }) {
   return (
     // The container every template uses, so each block's left rule sits on the page margin.
     <section aria-label={`About ${b.name}`} className="mx-auto w-full max-w-page px-gutter">
-      {/* Three columns on desktop; below that, cards flow in two balanced columns. */}
       {/* Each block is a card on a wash of the ground it sits on, so the section reads as laid out
-          rather than as loose text: no default bullets, and a list marked with its own rule. */}
+          rather than as loose text. */}
       {title && (
         <div className="border-t pt-12" style={rule}>
           {title}
