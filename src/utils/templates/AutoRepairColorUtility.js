@@ -1,7 +1,4 @@
-/**
- * Colors worked out from the brand file, so a red shop and a navy one both get
- * legible buttons and headlines without a color per brand.
- */
+/** Colors worked out from the brand file, so any brand color gets legible buttons and headlines. */
 
 function rgb(hex = '') {
   const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
@@ -32,11 +29,7 @@ export function onColor(hex) {
   return contrast(c, [255, 255, 255]) >= 3 ? '#fff' : 'var(--ink)';
 }
 
-/**
- * The brand's primary as it should be drawn as text on a dark `ground`:
- * the primary itself when it already reads there, otherwise the primary
- * lifted toward white until it does.
- */
+/** The primary as text on a dark `ground`: as it is if it reads, else lifted toward white. */
 export function liftOn(hex, ground, target = 4.5) {
   const c = rgb(hex);
   const g = rgb(ground);
