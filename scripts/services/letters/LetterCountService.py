@@ -28,6 +28,7 @@ left as it was and goes stale. It exits 0 unless it crashed.
 import importlib.util
 import json
 import os
+import stat
 import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -37,6 +38,9 @@ WEEKS = 12
 # The report shows nothing older than this: a week's run plus two days' slack.
 STALE_DAYS = 9
 NONE_LINE = "letter counts: none this week"
+# The counts file is about 2 KB; anything far bigger is not ours.
+MOST_BYTES = 64 * 1024
+MOST_CHARS = 200
 HOUSTON = ZoneInfo("America/Chicago")
 PAGE = 1000
 # A bound on any one read's pages, so a fault upstream cannot loop for ever.
@@ -139,14 +143,26 @@ def line(path=None, now=None):
     """The report's one line from the counts file, or NONE_LINE when the file
     is missing, stale or unreadable. Never raises."""
     try:
-        with open(os.path.expanduser(path or COUNTS)) as handle:
-            found = json.load(handle)
-        written = datetime.fromisoformat(found["written_at"])
-        if (now or datetime.now(timezone.utc)) - written > timedelta(days=STALE_DAYS):
+        path = os.path.expanduser(path or COUNTS)
+        # Only a small regular file: a pipe would hang the report, a huge file eat memory.
+        info = os.stat(path)
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MOST_BYTES:
+            return NONE_LINE
+        handle = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
+        try:
+            data = os.read(handle, MOST_BYTES + 1)
+        finally:
+            os.close(handle)
+        if len(data) > MOST_BYTES:
+            return NONE_LINE
+        found = json.loads(data)
+        age = (now or datetime.now(timezone.utc)) - datetime.fromisoformat(found["written_at"])
+        if not timedelta(0) <= age <= timedelta(days=STALE_DAYS):
             return NONE_LINE
         total = found["total"]
-        return (f"letters {found['weeks_counted']} wk: sent {int(total['sent'])}, replies {int(total['replies'])}, "
+        text = (f"letters {int(found['weeks_counted'])} wk: sent {int(total['sent'])}, replies {int(total['replies'])}, "
                 f"paid {int(total['paid'])}, per 100: {float(total['per_100']):g}")
+        return text if len(text) <= MOST_CHARS and "nan" not in text and "inf" not in text else NONE_LINE
     except Exception:
         return NONE_LINE
 
