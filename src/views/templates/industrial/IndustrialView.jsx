@@ -83,7 +83,7 @@
  *   faqs               [{ q, a }]
  *   facts              As Facts.jsx reads them. A fact headed as
  *                      one of this template's sections (Industries Served,
- *                      Certifications, Machining Equipment, Our Locations,
+ *                      Certifications, Machining Equipment, Locations,
  *                      How a Job Runs, Selected Projects ...) is drawn in that
  *                      section instead, never in both; the rest stay with Facts
  */
@@ -106,8 +106,6 @@ const groupsOf = (b) => list(b.groups).filter((g) => g?.slug && g?.title);
 export function pages(b) {
   return [...groupsOf(b).map((g) => g.slug), b.about ? 'about' : null, 'contact'].filter(Boolean);
 }
-
-/* ----------------------------------------------------------------- styling */
 
 const wrap = 'mx-auto w-full max-w-page px-gutter';
 const pad = 'py-[clamp(4rem,8vw,7rem)]';
@@ -206,8 +204,6 @@ function Call({ b, tel, className, short = false }) {
     </a>
   );
 }
-
-/* ------------------------------------------------------------------ header */
 
 function TopBar({ b, g }) {
   const hours = list(b.hours)[0];
@@ -415,8 +411,6 @@ function Header({ b, g, groups, tel, current }) {
   );
 }
 
-/* -------------------------------------------------------------------- hero */
-
 const SPEC_COLS = ['', 'lg:grid-cols-1', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4'];
 
 /** The hero's foot: the year, the base, the reach, the industries, read like a drawing's title strip. */
@@ -472,10 +466,8 @@ function HeroWords({ b, tel, g }) {
   );
 }
 
-/**
- * With no photo, a drawing's title block stands beside the words: the
- * capabilities numbered down it, then the business's particulars in cells.
- */
+/** With no photo, a drawing's title block stands beside the words: capabilities numbered
+ * down it, then the business's details in cells. */
 function TitleBlock({ b, groups, specs }) {
   return (
     <div className="relative border border-white/20 bg-[color:var(--night)]/70 backdrop-blur-[2px]">
@@ -517,11 +509,8 @@ function Particulars({ b, specs }) {
   );
 }
 
-/**
- * A section through a flange, drawn in fine lines behind a hero with no
- * photo: the bolt circle, the bore, centerlines and a dimension, as on a
- * shop drawing. It is drawn, not a picture of anyone's work.
- */
+/** A flange section in fine lines behind a hero with no photo, like a shop drawing. It is
+ * drawn, not a picture of anyone's work. */
 function Drawing() {
   const bolts = Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6);
   return (
@@ -568,9 +557,8 @@ function Hero({ b, g, groups, tel, specs }) {
     return (
       <div>
         <section className="relative isolate overflow-hidden bg-[color:var(--steel)] text-white lg:flex lg:min-h-[640px] lg:items-center">
-          {/* On a phone the photo leads, whole across the screen, and the words follow on the steel below it; a tall
-              phone frame would cut a sliver from a wide photo and blow it up. From lg up the photo is the ground the
-              words are set on. */}
+          {/* On a phone the photo leads, full width, with the words below; a tall frame would
+             crop a wide photo. From lg up the photo is the ground behind the words. */}
           <div className="relative aspect-[16/10] w-full sm:aspect-[16/9] lg:absolute lg:inset-0 lg:-z-20 lg:aspect-auto">
             <Img className="absolute inset-0 h-full w-full object-cover" src={b.hero.image} alt={b.hero.imageAlt || ''} sizes="100vw" eager />
             <span className="absolute inset-x-0 bottom-0 h-[3px] bg-[color:var(--hi)] lg:hidden" aria-hidden="true" />
@@ -645,8 +633,6 @@ function Highlights({ g }) {
     </section>
   );
 }
-
-/* ---------------------------------------------------------------- sections */
 
 function Capabilities({ b, groups, n, tone }) {
   return (
@@ -759,9 +745,8 @@ function galleryOf(b, g, groups) {
   return { kind: 'groups', items: shots.slice(0, 5) };
 }
 
-/* The mosaic for each count of pictures, from two to five. The lead picture
-   stands two rows tall beside the rest where there is an odd one to lead;
-   every frame is about four by three, so none is cut down to a strip. */
+/* The mosaic for two to five pictures. An odd count lets the lead picture stand two rows tall;
+   every frame is about 4:3, so none is cut to a strip. */
 const MOSAIC = {
   2: { grid: 'sm:grid-cols-2', cells: ['', ''] },
   3: { grid: 'sm:grid-cols-2 lg:grid-cols-3', cells: ['sm:col-span-2 lg:row-span-2', '', ''] },
@@ -810,9 +795,8 @@ function Gallery({ b, g, groups, n, tone }) {
                     alt={item.alt}
                     sizes={(i === 0 ? SIZES[items.length][0] : SIZES[items.length].at(-1))}
                   />
-                  {/* Under the photo, the width of the tile and grown to the row's height, so
-                      each caption runs edge to edge and those side by side start level; over
-                      the lead photo, which stands out of flow, it sits at the foot of it. */}
+                  {/* Under the photo, the tile's width and the row's height, so captions side
+                     by side start level; over the lead photo it sits at its foot. */}
                   <span
                     className={`pointer-events-none relative flex flex-1 items-baseline gap-3 bg-[color:var(--night)] px-4 py-3 sm:px-5 ${
                       big ? 'lg:absolute lg:inset-x-0 lg:bottom-0' : ''
@@ -1145,11 +1129,8 @@ function Coverage({ b, g, n, tone }) {
   );
 }
 
-/**
- * The reviews quoted word for word. A testimonial their site gives without a
- * name is credited to a customer of the business, as the hvac Reviews section
- * does, and drops "Website testimonial", which the credit already says.
- */
+/** Reviews quoted word for word. An unnamed testimonial is credited to a customer of the
+ * business, as in the hvac template. */
 function Reviews({ b, g, n, tone }) {
   if (!g.reviews.length) return null;
   const reviews = g.reviews.map((r) =>
@@ -1313,8 +1294,6 @@ function Rfq({ b, g, groups, tel, n, title = 'Request a quote' }) {
   );
 }
 
-/* ------------------------------------------------------------------ footer */
-
 function Footer({ b, g, groups, tel, night }) {
   const head = `${mono} mb-4 text-[11px] text-white/50`;
   const credentials = g.credentials.slice(0, 4);
@@ -1430,13 +1409,8 @@ function MobileBar({ tel }) {
   );
 }
 
-/* ------------------------------------------------------------------- pages */
-
-/**
- * The light sections in turn take white and the pale surface, so two of the
- * same never meet whichever are left out; a dark band stands between them
- * on its own. Each is numbered in the order it is drawn.
- */
+/** Light sections take white and the pale surface in turn so two alike never meet; dark bands
+ * stand between them. Each is numbered in the order it is drawn. */
 // `light` counts the light sections already above it, so one that follows a white section starts on the surface ground.
 function Sequence({ items, light: above = 0 }) {
   let n = 0;
