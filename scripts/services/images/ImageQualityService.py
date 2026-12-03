@@ -1,32 +1,11 @@
-"""What a picture is worth on a preview, measured.
-
-A photo is judged for the slot it would fill: big enough for that slot without
-being stretched, sharp, not crushed by compression, a photograph rather than a
-graphic, a flyer or a cut-out, and not a copy of a picture already chosen. The
-measures are plain arithmetic on the pixels, so they run anywhere the pipeline
-does; what arithmetic cannot see (words on the picture, a watermark, a logo or
-a cartoon) is asked of the vision check in ImageVisionService.py.
-
-    metrics(image)              -> the numbers below
-    problems(m, slot)           -> why it cannot fill that slot, or []
-    score(m)                    -> how good it is, higher is better
-    same_picture(a, b)          -> the same photo, cropped or not
-"""
+"""What a picture is worth on a preview, by pixel arithmetic: big enough for its slot, sharp,
+not over-compressed, a photograph, not a copy. ImageVisionService.py sees the rest."""
 
 import numpy as np
 from PIL import Image
 
-# What each slot draws, as width over height, and the fewest source pixels it
-# needs across. The hero draws its photo in more than one shape: beside the
-# words, in a frame near square (outdoor and industrial, every phone) or in
-# the photo's own proportions up to a height (hvac, roofing, professional,
-# health), and across the whole band at 16:9 ("photo" style, which BrandBuildService.py
-# gives only a photo 1800 wide). So it takes any shape between those, and a
-# portrait no taller than 3:4, at the size the split frames draw it: up to
-# about 600 high on a desktop and a phone's width at twice its density. A
-# band is the hero as it was before it had a split style: 16:9 across the
-# page, which BrandBuildService.py still prefers when a photo fits it. A wide slot is a
-# group page's picture; a card is a service or about picture.
+# Each slot's shape (width over height, or a range the hero's frames allow) and the fewest
+# source pixels it needs across. A wide slot is a group page's; a card a service or about one.
 SLOTS = {
     "hero": {"ratio": 16 / 9, "ratios": (1.0, 16 / 9), "tallest": 0.75, "width": 1000, "height": 600},
     "band": {"ratio": 16 / 9, "width": 1400, "height": 700},
@@ -43,9 +22,8 @@ FOCUS_MIN = 12.0      # ...and has no part this sharp: a portrait or a close-up 
                       # A photo blurred by 1.5px sits at 11, by 2px at 7.
 BLOCKY_MAX = 1.42     # 8px JPEG grid against everywhere else; quality 25 sits over it...
 BLOCK_STEP_MIN = 1.2  # ...and the grid's step is this many gray levels or more. A soft photo has
-                      # so little detail between the grid lines that a step no eye sees there
-                      # (0.4 to 1.0, a frame from their video) reads as heavy blocks by the ratio
-                      # alone; a sharp photo saved at quality 30 steps 3.5, a soft one at 60 steps 1.3.
+                      # A soft photo's faint grid (0.4 to 1.0) reads as blocks by ratio alone;
+                      # sharp at quality 30 steps 3.5, soft at 60 steps 1.3.
 JPEG_QUALITY_MIN = 45
 FLAT_MAX = 0.5        # share of the picture that is one flat color: flyers, logos, cut-outs...
 DEAD_MIN = 0.25       # ...when this much of it is filled dead flat, as a graphic is; a plain wall or
@@ -157,9 +135,8 @@ def metrics(image):
 
 
 def crop_keep(ratio, slot_ratio):
-    """The share of a picture a slot of slot_ratio keeps when it fills by
-    cropping; slot_ratio may be a (narrowest, widest) range of shapes, and a
-    picture whose shape is in it keeps all of itself."""
+    """The share of a picture a slot of slot_ratio keeps when it fills by cropping; a picture
+    whose shape is in a (narrowest, widest) range keeps all of itself."""
     if isinstance(slot_ratio, tuple):
         low, high = slot_ratio
         if low <= ratio <= high:
