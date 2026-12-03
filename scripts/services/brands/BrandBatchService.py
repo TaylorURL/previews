@@ -1,14 +1,9 @@
 """python3 -m scripts.services.brands.BrandBatchService one <candidates.json> [index...]
-
-Builds the named candidates into this checkout and prints what each check said.
-"""
+Builds the named candidates into this checkout and prints what each check said."""
 import os
 
-# On a Mac, urllib reads the system proxy settings through the Network
-# framework, and a process that has done so crashes in the child of its next
-# fork. Saying there is no proxy keeps urllib off that framework entirely, so
-# the builds below can start node and git safely. It must be set before the
-# first request.
+# On a Mac, urllib reading the system proxy crashes the next forked child. No proxy keeps it
+# off that code, so the builds can start node and git. Set before the first request.
 os.environ.setdefault("no_proxy", "*")
 
 import json
