@@ -1,18 +1,5 @@
-/**
- * How a prospect uses their preview: the pages they open, how far they scroll,
- * which sections hold them, what they click, tap and linger over, and where
- * they get stuck. Loaded on its own after the page is idle, so it never stands
- * between a reader and the first frame.
- *
- * It runs only for a visit `counts()` accepts - a preview, not the studio's own
- * browser, not an automated one - and sends nothing until `whenLooked()` has
- * fired, the same gate the view count waits on, so a link scanner that loads
- * the page and leaves is never recorded. The endpoint then drops anything from
- * the studio's own connections or a preview whose letter has not gone.
- *
- * Form fields are named, never read: no value, keystroke or field content is
- * touched anywhere in this file.
- */
+/** Records how a prospect uses their preview: only visits counts() accepts, after whenLooked().
+ * Form fields are named, never read: no value or keystroke is touched here. */
 
 import { counts, whenLooked } from './VisitService.js';
 
@@ -227,7 +214,6 @@ export function track(brand, path = '') {
   push({ t: 'page', name: from ?? '', target: path });
   write('sessionStorage', 'tu_p', path);
 
-  // Active, hidden and idle time.
   let activeSince = document.visibilityState === 'visible' ? Date.now() : null;
   let activeMs = 0;
   let hiddenAt = document.visibilityState === 'visible' ? null : Date.now();
@@ -307,7 +293,6 @@ export function track(brand, path = '') {
     sections.forEach((el) => seen.observe(el));
   }
 
-  // Scroll depth milestones on this page.
   const reached = new Set();
   let ticking = false;
   addEventListener(
@@ -413,7 +398,6 @@ export function track(brand, path = '') {
     { capture: true },
   );
 
-  // Hidden tabs, and the end of the page.
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
       reportActive();
