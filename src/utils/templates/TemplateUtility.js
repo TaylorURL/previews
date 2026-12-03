@@ -1,12 +1,5 @@
-/**
- * Every template, found by folder: src/views/templates/realestate/RealEstateView.jsx
- * answers to the brand template "realestate". A template file exports its page as the
- * default, and may export `pages(b)`, the paths beyond the home page it draws
- * for that business ("services", "services/roof-repair", "about"). A template
- * that exports no `pages` is one page. Each path is prerendered on its own and
- * served at <slug>.taylorurl.com/<path>, and the page is handed it as `path`,
- * with the home page as ''.
- */
+/** Each template view is keyed by its folder ("realestate"). A view may export `pages(b)`: the
+ * paths beyond the home page, each prerendered and served at <slug>.taylorurl.com/<path>. */
 
 const modules = import.meta.glob('../../views/templates/*/*View.jsx', { eager: true });
 
