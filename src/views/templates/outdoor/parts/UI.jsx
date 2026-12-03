@@ -1,6 +1,3 @@
-/**
- * The outdoor template's type, buttons and small pieces, shared by its pages.
- */
 import { ArrowRight, Phone } from 'lucide-react';
 import { telHref } from '../../../../utils/brands/BrandUtility.js';
 import { askOf, unbrokenWords } from '../../../../utils/templates/OutdoorUtility.js';
