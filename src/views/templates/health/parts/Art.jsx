@@ -1,10 +1,5 @@
-/**
- * The health template's drawn pieces: the soft shapes behind a hero, the
- * treatments arranged around the practice's mark where a hero has no photo,
- * and the drawn street plan behind the directions card. All of it is drawn in
- * CSS and SVG from the brand's own colors; none of it is a picture of anything
- * real, so it carries no facts of its own.
- */
+/** Drawn pieces made in CSS and SVG from the brand's colors only: they picture nothing real, so
+ * they carry no facts. */
 import { MapPin } from 'lucide-react';
 import { kindIcon, treatmentIcon } from './Icons.jsx';
 
@@ -46,11 +41,8 @@ export function Backdrop({ strong = false, Mark = null }) {
 // Where the treatments sit around the mark: clear of the disc in the middle and of each other.
 const SPOTS = ['left-0 top-[9%]', 'right-0 top-[25%]', 'left-[2%] bottom-[19%]'];
 
-/**
- * A hero's picture when the practice has no photo good enough to lead: its
- * mark in the middle of soft rings, a few of its own treatments around it,
- * each a link to its page, and the office's address on a card.
- */
+/** A hero's picture when no photo is good enough to lead: the mark in soft rings, a few of its
+ * treatments around it (each a link), and the address on a card. */
 export function Orbit({ b, services, hasPage }) {
   const Mark = kindIcon(b.kind);
   const picks = services.filter((s) => s.title.length <= 26).slice(0, 3);
@@ -107,11 +99,8 @@ export function Orbit({ b, services, hasPage }) {
   );
 }
 
-/**
- * A street plan drawn for the directions card: soft blocks, a road and a pin,
- * the road named for the street of their address and the plan for their town.
- * It is no map of the real streets; it is what shows until the real one loads.
- */
+/** A drawn street plan named for their street and town, shown until the real map loads. It is
+ * not a map of the real streets. */
 export function MapArt({ street = '', town = '' }) {
   return (
     <svg aria-hidden="true" className="absolute inset-0 size-full" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" fill="none">
