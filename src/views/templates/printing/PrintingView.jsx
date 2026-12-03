@@ -214,8 +214,6 @@ export function pages(b) {
   return ['products', ...cats.map((c) => `products/${c.slug}`), 'quote', 'about', 'contact'];
 }
 
-/* ------------------------------------------------------------------ marks */
-
 /** A strip of the four brand inks, the shop's color bar. */
 function InkBar({ className = 'h-1.5' }) {
   return (
@@ -299,8 +297,6 @@ function ProductVisual({ product, category, index, sizes, eager = false, classNa
     </div>
   );
 }
-
-/* ----------------------------------------------------------------- header */
 
 function SearchLink({ className = '' }) {
   return (
@@ -637,8 +633,6 @@ function Announcement({ b }) {
   );
 }
 
-/* --------------------------------------------------------------- sections */
-
 function Crumbs({ trail }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-5">
@@ -954,8 +948,6 @@ function Footer({ b, tel }) {
     </footer>
   );
 }
-
-/* ------------------------------------------------------------------ pages */
 
 function Home({ b, cats, tel }) {
   const rating = ratingLine(b);
