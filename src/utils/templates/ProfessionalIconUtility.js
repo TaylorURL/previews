@@ -41,10 +41,7 @@ import {
   Waves,
 } from 'lucide-react';
 
-/**
- * The thin-line icons a service line may name in the brand file, by key. A
- * key not in this list falls back to the shield.
- */
+/** The thin-line icons a service may name in the brand file; an unknown key gets the shield. */
 export const ICONS = {
   anchor: Anchor,
   award: Award,
