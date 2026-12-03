@@ -1,25 +1,5 @@
-"""What came back from the preview letters, counted once a week.
-
-    ~/bin/with-credential.py supabase-service-role-sunday=SUPABASE_SERVICE_ROLE_KEY \\
-      -- python3 -m scripts.services.letters.LetterCountService
-
-Run from the previews checkout. It only reads. Over the last WEEKS weeks it
-counts the preview letters sent by email, the people who wrote back and the
-opt-outs. Payments are written as null: nothing yet links a payment to a
-letter. The answer replaces COUNTS by rename, so the file never grows, and the
-morning previews report shows one line of it (line()).
-
-Where each count comes from:
-  letters   preview_sites.sent_at, channel email
-  replies   outreach_prospects.replied_at after the letter went; the watcher
-            stamps it for a person's reply or an opt-out, never an auto-reply
-  opt-outs  outreach_prospects.stage "unsubscribed", with or without
-            replied_at, counted in the window of the letter's sent_at
-
-The last line is the routine's status: `ROUTINE-STATUS: ok`, or `attention`
-with why when the database could not be read, in which case the old file is
-left as it was and goes stale. It exits 0 unless it crashed.
-"""
+"""Weekly read-only count of preview letters sent, replies and opt-outs, written to COUNTS by
+rename. Run from the previews checkout; the last line is the ROUTINE-STATUS."""
 
 import importlib.util
 import json
@@ -33,7 +13,7 @@ WEEKS = 12
 # The report shows nothing older than this: a week's run plus two days' slack.
 STALE_DAYS = 9
 NONE_LINE = "letter counts: none this week"
-# The counts file is about 2 KB; anything far bigger is not ours.
+# The counts file is about 2 KB; anything far bigger is some other file.
 MOST_BYTES = 64 * 1024
 MOST_CHARS = 200
 HOUSTON = ZoneInfo("America/Chicago")
@@ -63,9 +43,7 @@ def read_all(db, path):
 
 
 def tally(rows):
-    # Payments are not counted: no payment row (leads, proposals, projects, Stripe)
-    # carries a letter prospect's id. A real count needs the Stripe webhook to store
-    # the prospect id on the payment it records.
+    # Payments are not counted: no payment row carries a letter prospect's id yet.
     return {"sent": len(rows), "replies": sum(row["replied"] for row in rows),
             "opt_outs": sum(row["opted_out"] for row in rows), "paid": None}
 
