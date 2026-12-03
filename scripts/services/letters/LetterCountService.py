@@ -5,9 +5,9 @@
 
 Run from the previews checkout. It only reads. For each week of sending in the
 last WEEKS weeks, and for all of them together, it counts the first preview
-letters sent by email, the people who wrote back (opt-outs counted apart), the
-payments, and payments per 100 letters, split again by letter version and by
-layout family. The answer replaces COUNTS by rename, so the file never grows,
+letters sent by email and the people who wrote back (opt-outs counted apart),
+split again by letter version and by layout family. Payments are written as
+null: nothing yet links a payment to a letter. The answer replaces COUNTS by rename, so the file never grows,
 and the morning previews report shows one line of it (line()).
 
 Where each count comes from:
@@ -15,10 +15,6 @@ Where each count comes from:
   replies   outreach_prospects.replied_at after the letter went; the watcher
             stamps it for a person's reply or an opt-out, never an auto-reply,
             and an opt-out has stage "unsubscribed"
-  payments  leads.bought_at after the letter went, on a lead whose source_ref
-            is the prospect's id or whose email is the prospect's email. The
-            Stripe webhook stamps it by email. proposals.paid_at is not used:
-            a proposal names its client in free text and no prospect.
 
 The last line is the routine's status: `ROUTINE-STATUS: ok`, or `attention`
 with why when the database could not be read, in which case the old file is
@@ -73,11 +69,11 @@ def week_of(moment):
 
 
 def tally(rows):
-    sent = len(rows)
-    paid = sum(row["paid"] for row in rows)
-    return {"sent": sent, "replies": sum(row["replied"] for row in rows),
-            "opt_outs": sum(row["opted_out"] for row in rows), "paid": paid,
-            "per_100": round(paid * 100 / sent, 1) if sent else 0.0}
+    # Payments are not counted: no payment row (leads, proposals, projects, Stripe)
+    # carries a letter prospect's id. A real count needs the Stripe webhook to store
+    # the prospect id on the payment it records.
+    return {"sent": len(rows), "replies": sum(row["replied"] for row in rows),
+            "opt_outs": sum(row["opted_out"] for row in rows), "paid": None}
 
 
 def split(rows, key):
@@ -97,19 +93,8 @@ def count(db, now):
     prospects = {}
     for at in range(0, len(ids), IDS_AT_ONCE):
         run = ",".join(ids[at:at + IDS_AT_ONCE])
-        for row in read_all(db, f"outreach_prospects?select=id,email,stage,replied_at&id=in.({run})&order=id"):
+        for row in read_all(db, f"outreach_prospects?select=id,stage,replied_at&id=in.({run})&order=id"):
             prospects[str(row["id"])] = row
-    bought = read_all(db, "leads?select=source_ref,email,bought_at&bought_at=not.is.null&order=id")
-    by_ref, by_email = {}, {}
-    for lead in bought:
-        when = db.instant(lead["bought_at"])
-        if lead.get("source_ref"):
-            ref = str(lead["source_ref"])
-            by_ref[ref] = min(when, by_ref.get(ref, when))
-        if lead.get("email"):
-            email = lead["email"].strip().lower()
-            by_email[email] = min(when, by_email.get(email, when))
-
     rows = []
     for site in sites:
         sent = db.instant(site["sent_at"])
@@ -117,10 +102,9 @@ def count(db, now):
         replied = db.instant(prospect.get("replied_at"))
         wrote = bool(replied and replied >= sent)
         opted_out = wrote and prospect.get("stage") == "unsubscribed"
-        payments = [by_ref.get(str(prospect["id"])) if prospect.get("id") else None, by_email.get((prospect.get("email") or "").strip().lower())]
         rows.append({"week": week_of(sent), "version": str(site.get("version") or "older"),
                      "industry": site.get("industry") or "unknown", "replied": wrote and not opted_out,
-                     "opted_out": opted_out, "paid": any(when and when >= sent for when in payments)})
+                     "opted_out": opted_out})
 
     weeks = [week_of(datetime(start.year, start.month, start.day, 12, tzinfo=HOUSTON) + timedelta(weeks=n))
              for n in range(WEEKS)]
@@ -160,9 +144,10 @@ def line(path=None, now=None):
         if not timedelta(0) <= age <= timedelta(days=STALE_DAYS):
             return NONE_LINE
         total = found["total"]
-        text = (f"letters {int(found['weeks_counted'])} wk: sent {int(total['sent'])}, replies {int(total['replies'])}, "
-                f"paid {int(total['paid'])}, per 100: {float(total['per_100']):g}")
-        return text if len(text) <= MOST_CHARS and "nan" not in text and "inf" not in text else NONE_LINE
+        paid = "not recorded" if total["paid"] is None else int(total["paid"])
+        text = (f"letters {int(found['weeks_counted'])} wk: sent {int(total['sent'])}, "
+                f"replies {int(total['replies'])}, paid {paid}")
+        return text if len(text) <= MOST_CHARS else NONE_LINE
     except Exception:
         return NONE_LINE
 
