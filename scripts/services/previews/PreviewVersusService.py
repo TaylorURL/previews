@@ -60,14 +60,8 @@ PICTURES = os.path.join(ROOT, ".autobuild", "versus")
 # Opus, not Fable: Fable draws on its own small share of the weekly limit, and
 # this gate runs for every preview in every review pass.
 MODEL = os.environ.get("PREVIEW_VERSUS_MODEL") or "claude-opus-5-5"
-# Calibrated on 20 previews already sent and The Salazar Law Firm's hand-built
-# one, each judged three times (the notes are in the pull request that added
-# this gate). The four clearly better than the site they replace led by 1.75
-# to 4.6 and scored 6.0 to 7.75 in every run; the other seventeen never led by
-# more than 1.25. A site's scores moved by 0.4 or less between runs, mostly.
-# Judged again with Opus on 2026-11-06: the same four led by 2.12 to 4.12 and
-# scored 6.5 to 7.5, and the other seventeen led by 1.5 at most, so the lead
-# needed is 1.75, which keeps all 21 verdicts the same as Fable's.
+# Set from 21 previews judged three times each: clearly better ones led by 1.75 or more and
+# scored 6 or more; the rest led by 1.5 at most. Rechecked with Opus on 2026-11-06.
 FLOOR = float(os.environ.get("PREVIEW_VERSUS_FLOOR") or 6.0)
 MARGIN = float(os.environ.get("PREVIEW_VERSUS_MARGIN") or 1.75)
 TIMEOUT = int(os.environ.get("PREVIEW_VERSUS_TIMEOUT") or 480)
@@ -162,9 +156,8 @@ def log(*parts):
 
 
 def capture(jobs, folder):
-    """{name: target} photographed by WebsiteCaptureService.mjs into folder: {name: shots}.
-    A target is a web address or dist:<slug>. A job the script never answered
-    for is a page that did not open."""
+    """Shoots each {name: target} with WebsiteCaptureService.mjs into folder; a target is a URL
+    or dist:<slug>. A job with no answer is a page that did not open."""
     if not jobs:
         return {}
     os.makedirs(folder, exist_ok=True)
@@ -258,11 +251,8 @@ def _record(slug, business, ours_shots, theirs_shots):
 
 
 def judge(ours_shots, theirs_shots, business):
-    """The preview against their site, one call: a record of a fixed shape with
-    each site's scores and overall, the verdict ("pass", "fail" or "skipped")
-    and one or two plain reasons. ours_shots and theirs_shots are WebsiteCaptureService.mjs's
-    answer for each; theirs_shots that is None or not ok is a site that did not
-    load. business has the slug, name, trade, town and website."""
+    """Compares the preview with the business's site in one call: each site's scores, the verdict
+    (pass, fail or skipped) and one or two reasons. A site that did not load is skipped."""
     business = business or {}
     slug = business.get("slug") or "site"
     record = _record(slug, business, ours_shots, theirs_shots)
@@ -382,10 +372,8 @@ SHARED = re.compile(r"(^|\.)(facebook|instagram|linktr|yelp|nextdoor|google|wixs
 
 
 def home(url):
-    """The home page of the website on file: the listing often links a contact
-    or service page, or carries tracking tags, and the letter is about the home
-    page. A page on a shared site (a Facebook page, a Wix site under a path)
-    keeps its path."""
+    """The home page of the website on file, since the listing may link an inner page or add
+    tracking tags. A page on a shared site (Facebook, a Wix path) keeps its path."""
     url = (url or "").strip()
     if not url:
         return ""
@@ -416,11 +404,8 @@ def _theirs_kept(slug, url):
 
 
 def compare(slugs, businesses, ours=None):
-    """Each preview against its business's own site: {slug: record}, each kept
-    in .autobuild/<slug>.versus.json. businesses is {slug: {"name", "trade",
-    "town", "website"}}; a slug with no business known is skipped. ours is
-    {slug: target} for where each preview is photographed from, the built one
-    in dist/ when not given."""
+    """Each preview against its business's own site, {slug: record}, saved in
+    .autobuild/<slug>.versus.json. A slug with no known business is skipped."""
     _prune()
     ours = ours or {}
     records, jobs = {}, {}
