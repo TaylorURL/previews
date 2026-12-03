@@ -1,15 +1,5 @@
-"""One business's brand file, made from what was collected about it.
-
-The copy is the business's own words wherever there are words: service names as
-their site gives them, their own descriptions, their own about text trimmed and
-never rewritten, and Google reviews quoted as written. The only sentences this
-file writes itself are the frames a template needs around those facts - a
-headline of their name, town and main service - and every one of those states
-only something the collected data already says.
-
-A field with nothing real to put in it is left out. Where a template cannot do
-without it, the business is parked with the reason rather than padded.
-"""
+"""One business's brand file, built from what was collected about it. The copy is the
+business's own words; empty fields are left out, or the business is parked."""
 
 import json
 import os
@@ -22,18 +12,16 @@ from ..images import ImageService as images
 # Templates this file can fill. Any other is parked for a person or a session.
 AUTOMATED = {"professional", "roofing", "hvac", "outdoor", "industrial", "health"}
 
-# The brand file shape each template takes: the outdoor and industrial
-# layouts draw an hvac brand file (groups of services, the ask, the service
-# area), and the health layout a professional one (services, about, kind).
+# The brand file shape each template takes: outdoor and industrial use the hvac shape,
+# health uses the professional one.
 SHAPE = {"outdoor": "hvac", "industrial": "hvac", "health": "professional"}
 
 
 def shape_of(template):
     return SHAPE.get(template, template)
 
-# The trades a template is drawn for beyond its own, each under a kind that
-# names its vocabulary, its label and its icons. The template itself comes from
-# the prospect's industry, which preview_candidates() works out from the trade.
+# Trades a template draws beyond its own, each under a kind that sets its words, label
+# and icons. The template comes from the prospect's industry.
 KIND = {
     "insurance agency": "insurance",
     "accountant": "accounting",
@@ -56,9 +44,8 @@ KIND = {
     "storage": "storage",
 }
 
-# What the hvac template asks a visitor to do, where the trade does not book a
-# visit: work priced before it starts takes a request for a quote, and storage
-# takes a reservation. A kind not named here books service.
+# What the hvac template asks a visitor to do when the trade does not book visits: quoted
+# work asks for a quote, storage for a reservation. Others book service.
 ASK = {
     "landscaping": "quote",
     "painting": "quote",
@@ -178,18 +165,13 @@ ICONS = {
                      ("calculator", r"tax|bookkeeping|payroll|accounting|audit"), ("file", r"title|closing|escrow")],
 }
 
-# The roofing template's menu columns, each the label over its list on the
-# services page and the eyebrow of its pages. A service whose title names
-# none is left without one, and the template lists it under General: an
-# inspection or a gutter is not only a home's. A building of many homes
-# (multi-family, apartments, condos) is roofed as a commercial job, not a house's.
+# The roofing template's menu columns. A service that names none goes under General.
+# Multi-family buildings count as commercial, not houses.
 ROOF_GROUPS = [("commercial", r"commercial|industrial|multi[- ]?family|apartment|condo"), ("storm", r"storm|hail|insurance|claim|emergency"),
                ("residential", r"residential|\bhomes?\b|\bhouses?\b")]
 
-# The words that name each trade as a business would of itself. A site built on
-# a theme for another trade can keep the theme's copy ("a team of 30 plumbing
-# professionals" on a pool cleaner's site), so a paragraph that sells another
-# trade's services and never names its own is the theme's, not theirs.
+# The words each trade uses for itself. A paragraph that sells another trade and never
+# names its own is leftover theme copy, not the business's.
 TRADE_WORDS = {
     "roofing": r"\broof",
     "hvac": r"\bhvac\b|air condition|heating|furnace|cooling|mechanical|plumb|electric",
@@ -249,9 +231,8 @@ REGION = re.compile(r"(?:the\s+)?(?:(?:[\w.'’-]+\s+){0,3}(?:Coast|Coastal Bend
 
 
 def placed_elsewhere(text, town=None, state=None, towns=()):
-    """True when the words set them in another state ("Kansas City's trusted
-    roofing contractor", "out of Kansas City, MO") and never in their own town
-    or state: a site written for another place, or a theme's demo copy."""
+    """True when the words place the business in another state and never in its own town or
+    state: copy written for another place, or a theme's demo text."""
     if not state or state not in STATES:
         return False
     # A town near them, even one named for another state ("Missouri City"), sets them here.
@@ -265,9 +246,8 @@ def placed_elsewhere(text, town=None, state=None, towns=()):
     return bool(re.search(rf"\b(?:{'|'.join(others)})\b|,\s*(?:{'|'.join(codes)})\b", text))
 
 
-# Spam slipped into a hacked page sells medicine ("...consulting with a
-# healthcare professional about generic Clonidine" on an accountant's). Only a
-# trade that cares for health or insures it has reason to speak of it.
+# Spam on a hacked page sells medicine. Only health and insurance trades have reason to
+# mention it.
 MEDICINE = re.compile(r"\b(?:medications?|medicines?|prescriptions?|pharmac(?:y|ies|ists?)|pills?|dosages?|hypertension|blood pressure|viagra|cialis|levitra|tramadol|xanax|clonidine)\b", re.I)
 HEALTH_KINDS = {"dental", "chiropractic", "insurance"}
 
@@ -283,17 +263,11 @@ SINCE = re.compile(r"\b(?:since|established|founded|est\.?|serving [^.]{0,40} si
 YEARS = re.compile(r"\b(\d{1,3})\+?\s+years?\s+(?:of\s+)?(?:experience|in business|serving|in the (?:industry|business))", re.I)
 LICENSE = re.compile(r"\b((?:TDLR|TACLA|TECL|TDI|NPN|License|Lic\.)\s*(?:No\.?|#|Number)\s*:?\s*[A-Z]{0,6}-?\d[\w-]{3,})", re.I)
 NOT_A_SERVICE = re.compile(r"\b(guide|tips?|season|vs\.?|versus|how|why|patient education|what|when|where|your|schedule|consult|consultation|request|quotes?|checklist|estimator|calculator|quiz(?:zes)?|types of|signs (?:of|that|you)|causes? of|(?:needed|required) for|(?:benefits?|advantages|importance) of|our|blog|news|faqs?|frequently asked|questions?|costs?|prices?|pricing|understanding|near me|reviews?|testimonials?|careers?|financing|coupons?|specials?|offer|% off|\$|free|contact|call|about|portal|login|pay|apply|learn|read|welcome|meet|experts?|areas?|locations?|view|more|projects?|types?|gallery|portfolio|resources?|(?<!chain[- ])links?|trusted|best|top|leading|most|#1|number one|award|privacy|terms|glossary|forms|payments?|order|explore|steps|chart|options|by the numbers|excellence|one-stop|you can|solutions?|division|team|crews?|staff|professionals?|pros|painters?|technicians?|office|branch|powered|serving|products|vice president|vp|agents?|assistants?|hygienists?|dentists?|orthodontists?|periodontists?|endodontists?|prosthodontists?|surgeons?|physicians?|providers?|receptionists?|coordinators?|managers?|industry|page|apps?|directory|companies|contractors?|finance a|overview|info|dangers?)\b", re.I)
-# A heading that asks the reader in ("Ask a Medicare Question"), greets them
-# where they stand ("Already on Medicare", "New to Medicare"), shelves their
-# material ("Medicare Video Library") or dates their deadlines ("Medicare
-# Enrollment Periods") is a page of their site for the reader, not a service.
-# So is one that warns them ("Don't wait until a roof replacement").
+# A heading aimed at the reader (a question form, a library, deadlines, a warning) is a
+# page of the site, not a service.
 FOR_THE_READER = re.compile(r"^(?:ask|already on|new to|don['’]t|do not)\b|\blibrary\b|\benrol(?:l)?ment periods?\b", re.I)
-# A heading that is only the agency or the title a service is about ("IRS",
-# "CPA") is a fragment of one, and one that ends on the kind of business they
-# are ("Tax and Accounting Firm", "Independent Insurance Agency") says who
-# they are; neither is a service. Nor is one that heads the list of who they
-# work for ("Industries We Serve", "Clients Served").
+# A heading that is only an agency or title ("IRS"), names the kind of firm, or heads the
+# list of industries served is not a service.
 WHO_NOT_WHAT = re.compile(r"^(?:IRS|CPAs?|CFO|LLC)$|\b(?:firm|agency)$|^(?:industries|markets|sectors|clients|customers)\s+(?:we\s+)?serve[ds]?$", re.I)
 # Names that keep their capitals inside a sentence ("Medicare supplements").
 PROPER = ("Medicare Advantage", "Medicare", "Medicaid")
@@ -302,11 +276,8 @@ ACRONYMS = {"IRS", "CFO", "CPA", "CPAS", "HVAC", "AC", "A/C", "TPO", "LLC", "QB"
 # A business's own name, or anything carrying a corporate suffix, is never
 # one of its services.
 CORPORATE = re.compile(r"\b(llc|l\.l\.c|inc|incorporated|corp|corporation|ltd|pllc|co|company)\b", re.I)
-# A numbered step, an emoji or a trademark sign, a page aimed at a town
-# ("... Houston, TX", "... in Pasadena"), a product's one-word brand name
-# ("ClosingLock") and a person's name with its initial ("Nicholas M. Wills"),
-# with or without a title after it ("Charles H. Mansour, Closing Attorney"),
-# are headings on their site, not services they sell.
+# Numbered steps, emoji, trademark signs, town pages, one-word product names and people's
+# names with initials are headings, not services.
 NOT_A_SERVICE_SHAPE = re.compile(r"^\d+\.\s|[^\w\s&'\u2019,./()\-\u2013+]|,\s*[A-Za-z]{2}$|\b(?i:tx|texas)$|\bin [A-Z][a-z]|^[A-Z][a-z]+[A-Z]\w*$|^[A-Z][a-z]+ [A-Z]\. [A-Z][a-z]+(?:,|$)")
 # The state's cities outside the area the builder draws its towns from.
 CITIES = ["Austin", "Dallas", "San Antonio", "Fort Worth", "El Paso", "Corpus Christi", "Arlington", "Plano", "Lubbock",
@@ -320,10 +291,8 @@ def bare_name(text):
 
 
 def names_the_business(title, own):
-    """True when a heading is the business's own name or carries it. A name in
-    parts ("Farmers Insurance - Paula Smith", a carrier's agency and the agent
-    who runs it) is carried by its later part too ("Paula Smith Insurance"),
-    where that part names a person or a firm and not the trade."""
+    """True when a heading is or contains the business's own name. For a two-part name (an
+    insurer and its agent), the later part counts too if it names a person or firm."""
     if CORPORATE.search(title):
         return True
     for i, part in enumerate(re.split(r"\s+[-–—|]\s+", own or "")):
@@ -341,9 +310,8 @@ def names_the_business(title, own):
 # An address at one of these is a person's own, not another business's.
 FREE_MAIL = re.compile(r"@(gmail|yahoo|hotmail|outlook|live|msn|aol|icloud|me|att|sbcglobal|comcast|bellsouth|ymail|protonmail)\.", re.I)
 MAILTO = re.compile(r"^mailto:([^?\s]+@[^?\s]+)", re.I)
-# An address for investors, the press, job seekers or the website itself is not
-# where a customer asks for work, however the box is prefixed ('corporatehumanresources@').
-# legal@ is not among them: at a law firm it is the address clients write to.
+# Addresses for investors, the press, jobs or the website are not for customers, however
+# prefixed. legal@ is kept: a law firm's clients write to it.
 NOT_FOR_CUSTOMERS = re.compile(r"^(ir|investors?|investor[._-]?relations|shareholders?|media|press|pr|careers?|jobs|recruiting|hr|privacy|compliance|ethics|webmaster|no-?reply|do-?not-?reply"
                                r"|[^@]*(human[._-]?resources|recruit(ing|ment|er)?|careers|hiring|payroll)[^@]*)@", re.I)
 # A site theme's stand-in address, left in with their domain after it
@@ -361,12 +329,8 @@ NOT_A_CUSTOMER_LINE = re.compile(r"hir(e|ing)|careers?|\bjobs?\b|employ|recruit|
 
 
 def email_of(stored, pages, business):
-    """The email the contact page lists: the one stored from the listing where
-    it is at their own website's domain, a free mail address, or one their own
-    pages list, and otherwise the first their pages list at their own domain.
-    An address at another business's domain (a listing that carries the email
-    of a practice they share a building or an owner with), or one meant for
-    investors, the press or job seekers, is never shown."""
+    """The contact email: the listing's if it is on the site's domain or a free mail service,
+    else the first on the site's domain. Never another firm's or a press or jobs address."""
     host = collect.site_host(pages[0].url)
     listed = [m.group(1).lower() for page in pages for href, _ in page.links if (m := MAILTO.match(href.strip()))]
     if isinstance(business.get("email"), str):
@@ -393,9 +357,8 @@ FONTS = [
 ]
 
 
-# A control character their page carries ("our customers \x03to complete")
-# has no glyph and draws as a box; it stands for a space, and a zero-width
-# mark or byte-order mark for nothing.
+# A control character in page text has no glyph and draws as a box; it becomes a space,
+# and a zero-width or byte-order mark becomes nothing.
 UNDRAWN = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 ZERO_WIDTH = re.compile(r"[​⁠﻿]")
 # A space their markup leaves after an apostrophe ("Immaculate’ s Waterpark
@@ -404,9 +367,8 @@ APOSTROPHE_S = re.compile(r"(?<=\w['’])\s+(?=s\b)")
 # A list item's bullet set in its text ("◦ Audits of entities...") is their
 # page's markup, not their words.
 BULLET = re.compile(r"^[•◦▪▫‣⁃●○■□]\s*")
-# An emoji in a quote ("Raymond is the best🙏.") has no glyph in the site's
-# fonts and draws as a box; it stands for nothing, and so do the joiner,
-# variation selector and keycap mark it is built with.
+# An emoji in a quote has no glyph in the site's fonts and draws as a box, so it is
+# removed along with its joiners and selectors.
 EMOJI = re.compile("[\U0001F000-\U0001FAFF⌀-⏿☀-➿⬀-⯿‍︎️⃣]")
 
 
@@ -420,9 +382,8 @@ def unemoji(text):
 
 
 def us_phone(text):
-    """A US number written the way the Google listing writes one, "(832)
-    339-5799". The businesses on the text line carry theirs the way the texting
-    service stores it ("+18323395799"); any other writing is left as it is."""
+    """A US number written the way the Google listing writes it, "(832) 339-5799". Numbers
+    stored as "+18323395799" are converted; any other form is left alone."""
     number = plain(text)
     bare = re.fullmatch(r"\+?1?(\d{10})", re.sub(r"[\s.-]", "", number))
     if not bare:
@@ -446,25 +407,23 @@ def sentences(text):
     return out
 
 
-# A sentence that opens on a subordinating word and never reaches a comma is a
-# leading clause whose point was in the next one ("As patients are becoming
-# aware... health. They have their parameters...").
+# A sentence that opens on a word like "as" or "because" and never reaches a comma is a
+# leading clause whose point is in the next sentence.
 FRAGMENT = re.compile(r"(?:as|because|although|though|whereas|while|unless|whether)\b[^,;:–—]*$", re.I)
 
 # A clause that opens on one of these leads into a sentence rather than being one.
 LEADING = re.compile(r"(?:at|in|on|for|with|from|by|through|throughout|since|after|before|during|when|whenever|if|once|as|because|although|though|whereas|while|unless|whether|to|whatever)\b", re.I)
 
-# A sentence that announces a list ("We centered our company around three
-# major aspects.") has its point in the sentences after it.
+# A sentence that announces a list ("three major aspects") has its point in the
+# sentences after it.
 ANNOUNCES = re.compile(r"\b(?:two|three|four|five|six|seven|several|a few|the following)\s+(?:\w+\s+)?(?:aspects|things|reasons|ways|steps|principles|values|pillars|parts|goals|points|qualities)[.:]?$", re.I)
 
 # A sentence that sets up a case ("Suppose you have a cracked tooth.") has its
 # point in the sentence after it.
 SUPPOSES = re.compile(r"(?:suppose|supposing|imagine|picture this|let's say|let us say)\b", re.I)
 
-# A paragraph that opens on its block's headline, run in without a stop ("Give
-# Your Roof a New Lease on Life Your roof has always..."), starts its sentence
-# where a capitalised opener meets a lowercase word; the headline is cut away.
+# A paragraph that runs its block's headline into its first sentence without a stop has
+# the headline cut where a capitalised run meets a lowercase word.
 RUN_IN = re.compile(r"^(?:(?:[A-Z][\w'’-]*,?|a|an|the|and|or|of|on|in|for|to|with|at|by|&)\s+){3,}[A-Z][\w'’-]*\s+(?=(?:Your|Our|We|You|At|When|If|This|It|Whether|With)\s+[a-z])")
 
 # Misspellings their page makes of a common word, put right.
@@ -494,12 +453,8 @@ SHORTENED = {"etc", "vs", "approx", "incl", "est", "ft", "sq", "no", "st", "dr",
 
 
 def trim(text, limit):
-    """Their words, cut at a sentence boundary and never mid-sentence. A space
-    their page leaves before a comma or stop is closed up, one it leaves out
-    after them ("pool service.Innovative Pools", "service,maintenance") is put
-    in, and a last sentence that stops on a comma, a list their page cut off,
-    is left out, as is one that is only a leading clause, the announcement
-    of a list or the setting up of a case the cut parted from its point."""
+    """The text cut at a sentence end, never mid-sentence. Spacing around commas and stops is
+    fixed, and a last sentence left unfinished or leading nowhere is dropped."""
     text = re.sub(r"\s+([,.;:!?])", r"\1", plain(text))
     # A web address ("pools.com") and a figure ("1,200") keep theirs: a stop
     # opens up only before a capital, and either only after a word.
@@ -513,15 +468,13 @@ def trim(text, limit):
     # Rainforest Dental") takes its capital, unless the stop ends a shortening.
     text = re.sub(r"\b([A-Za-z]{2,})([.!?] )([a-z])",
                   lambda m: m.group(0) if m.group(1).lower() in SHORTENED else m.group(1) + m.group(2) + m.group(3).upper(), text)
-    # A sentence their page runs into the next without its stop ("What you
-    # find is amazing It's almost a museum") takes one where a lowercase word
-    # meets a capitalised pronoun's shortening, which opens no name or title.
+    # Two sentences run together without a stop get one where a lowercase word meets a
+    # capitalised contraction like "It's".
     text = re.sub(r"\b([a-z]{2,})(?= (?:It|We|They|You|He|She|There)['’](?:s|re|ve|ll|d)\b)", r"\1.", text)
     for wrong, right in MISSPELT.items():
         text = re.sub(wrong, right, text)
-    # Three or more words their page sets in capitals before the sentence goes
-    # on in lowercase ("STACKABLE METAL RACKS will...") shout; they take the
-    # sentence's case, an initialism keeping its capitals.
+    # Three or more words in capitals before the sentence goes on in lowercase are put in
+    # sentence case; initialisms keep their capitals.
     def hush(m):
         said = " ".join(w if w in ACRONYMS else w.lower() for w in m.group(0).split())
         opens = not m.start() or re.search(r"[.!?]\s$", text[:m.start()])
@@ -529,9 +482,8 @@ def trim(text, limit):
     text = SHOUTED.sub(hush, text)
     # A word after a helping verb opens no name ("will Optimize the space").
     text = re.sub(r"\b(will|can|could|would|should|may|might|must) ([A-Z])([a-z]+)\b", lambda m: f"{m.group(1)} {m.group(2).lower()}{m.group(3)}", text)
-    # A sentence their page runs on after a comma with its capital ("the
-    # vertical space, If you have...") takes its stop, unless the clause before
-    # the comma only leads into it ("At our shop, If you...").
+    # A sentence that runs on after a comma with a capital "If" or "When" gets a stop,
+    # unless the clause before only leads into it.
     text = re.sub(r"(^|(?<=[.!?] ))([^.!?]*?[a-z]), (If|When) (?=you\b|your\b)",
                   lambda m: m.group(0) if LEADING.match(m.group(2)) else f"{m.group(1)}{m.group(2)}. {m.group(3)} ", text)
     # A name that ends in a plural ("Aloha Swimming Pools's expert services")
@@ -548,15 +500,8 @@ def trim(text, limit):
 
 
 def gist(text, limit):
-    """trim() for a card's line: when even the first sentence is too long, its
-    opening clause, if it reads as a sentence of its own, stands for it. One
-    that opens on a preposition or a subordinating word ("At our chiropractic
-    clinic, we offer...") only sets the scene for the sentence, so it doesn't.
-    A cut inside a list ("We believe maintaining timely, complete, and accurate
-    books...") leaves the sentence without its point, so the clause runs on to
-    the first stop after the list is closed. So does a cut before a pair's
-    second half ("We offer an array of payroll, and human resource services"),
-    unless that half opens a clause of its own ("..., and we file them")."""
+    """trim() for a card's line. When the first sentence is too long, its opening clause is used
+    if it stands alone; a cut inside a list or pair runs on to the next stop."""
     cut = trim(text, limit)
     if cut or not sentences(text):
         return cut
@@ -577,8 +522,7 @@ def gist(text, limit):
                       or re.match(r"(?:and|or)\s(?!(?:we|you|they|it|he|she|our|their|then|so)\b)", rest, re.I))
         if not listed:
             break
-    # A clause that opens a pair ("We pride ourselves on not only offering
-    # storage units in Pasadena") has its point in the half after "but".
+    # A clause with "not only" has its point in the half after "but".
     if re.search(r"\bnot only\b", head, re.I) and not re.search(r"\bbut\b", head, re.I):
         return ""
     return head + "." if len(head.split()) >= 4 and len(head) < limit else ""
@@ -590,12 +534,8 @@ ANSWERS = re.compile(r"(?:if (?:so|not|yes|you do|that's the case)\b|(?:yes|no)[
 
 
 def card_line(text, limit):
-    """gist() for a service card, after the hook their description opens on.
-    A short first sentence with no comma ("Texas sun is hard on a house.",
-    "There's a reason this list is short.") leads into the description and
-    says nothing of the work on its own; the card starts after it. One the
-    next sentence answers ("Do you run a business? If so, ...") stays, or the
-    card would answer a question it never asked."""
+    """gist() for a service card, after the description's opening hook. A short first sentence
+    with no comma is skipped, unless the next one answers it."""
     said = sentences(text)
     while len(said) > 1 and len(said[0].split()) <= 9 and not re.search(r"[,;:–—]", said[0]) and not ANSWERS.match(said[1]):
         said = said[1:]
@@ -667,9 +607,8 @@ def address_parts(prospect):
     return street, town or prospect.get("town"), state, zip_
 
 
-# Fewer reviews than this and the rating says little, so the page and the
-# letter leave it out rather than show it. It decides only what is shown: a
-# business with no reviews at all still gets its preview.
+# With fewer reviews than this the rating means little, so it is not shown. It only
+# affects what is shown; a business with no reviews still gets a preview.
 RATING_SHOWN_FROM = 5
 
 
@@ -705,9 +644,8 @@ def _clock(text):
 
 
 def hours_of(business):
-    """Opening hours as the business's own structured data states them, or
-    nothing. Only the schema.org forms are read; prose hours are left alone
-    rather than guessed at."""
+    """Opening hours from the business's schema.org data, or nothing. Hours written in prose
+    are not guessed at."""
     week = {}
     for spec in business.get("openingHoursSpecification") or []:
         if not isinstance(spec, dict):
@@ -763,50 +701,34 @@ def page_text(pages):
 
 
 def services_of(pages, vocab, own=None, town=None, described_first=False, towns=()):
-    """Their own service names, with their own description where the site gives one.
-
-    A menu lists a site's services before any page describes them, so the
-    first eight found are often names alone. A template that draws a service
-    only with its description asks for the described ones first, so a site
-    that describes its work further down is not parked for describing none.
-    """
+    """The business's own service names, with its own descriptions where the site gives them.
+    Templates that need descriptions get the described ones first."""
     pattern = re.compile(vocab, re.I)
-    # "Houston Bookkeeping" and "Tax Preparation (Houston)" are pages written
-    # for a search engine, and "Houston Weather and Commercial Exteriors" an
-    # article about the area; the service under them is listed on its own. A
-    # town whose name is a word ("Spring Cleanup") is left to the word.
-    # So are "Austin Car Accident Lawyers" and "Dallas Car Accident Lawyers",
-    # pages for the state's other cities, far from where they are.
+    # Headings that pair a town with a service are search pages; the service is listed on its
+    # own. Town names that are also words (Spring) are left as words.
     near = [t for t in [town, *towns, *CITIES] if t and t not in ("Spring", "Liberty", "Highlands", "Humble", "Cove")]
     local = re.compile(rf"\b(?:{'|'.join(re.escape(t) for t in near)})\b", re.I) if near else None
-    # A description's sentence that sets the work in another town ("...brings
-    # your dreams to life in Kingwood") was written for that town's page, and
-    # is left out. A town that opens a sentence ("Spring is...") is a word.
+    # A description sentence that places the work in another town was written for that
+    # town's page and is left out. A town that opens a sentence is a word.
     others = [t for t in towns if t != town]
     elsewhere = re.compile(rf"(?<=\s)(?:{'|'.join(re.escape(t) for t in others)})\b") if others else None
-    # So is one that sends the reader to a link of their page ("Click the
-    # link below for details"), which the preview does not have, and one left
-    # without its full stop where that link was cut away. So is one that points
-    # at the list their page sets after it ("Made by the following Ball Screw
-    # Manufactures and others."), which the description, a paragraph, leaves out.
+    # So is a sentence that points to a link, button or form below, or to a list that
+    # follows, since the preview has none of them.
     pointer = re.compile(r"\bclick\b|\b(?:link|button|form)s? (?:below|above)\b|\bthe following\b(?!\s+(?:day|week|month|year|morning)s?\b)|\b(?:listed|shown) below\b", re.I)
     # A pointer tacked on after a dash ("...and tax projection services –
     # click to learn more.") is cut away, and the sentence before it kept.
     tacked = re.compile(r"\s*[–—-]\s*(?:click|tap)\b[^.!?]*(?=[.!?]$)", re.I)
-    # A sentence that opens on their offer ("10% off any repair or $100 off
-    # any system for teachers...") or names a coupon is the deal set by the
-    # heading, not the work.
+    # A sentence that opens on an offer ("10% off") or names a coupon is a deal, not the
+    # work.
     offer = re.compile(r"^(?:take |get |save )?(?:\d+\s?%|\$\d[\d,]*) off\b|\bcoupons?\b", re.I)
     # A short sentence that only promises to bring the reader's vision to life
     # ("AJ's will bring you vision to life.") is a slogan that names no work.
     slogan = re.compile(r"^(?:\S+\s){0,5}brings? (?:your?|the) (?:visions?|dreams?|ideas?) to life\b[^.!?]{0,20}[.!?]$", re.I)
-    # A sentence under a label ("Color: They are brown with black...") is a
-    # line of a fact sheet about the subject, not a description of the work.
-    # Their page can drop the space after it ("Primer:drywall primer over...").
+    # A sentence under a label ("Color: brown with black") is a fact sheet line, not a
+    # description of the work.
     label = re.compile(r"^[A-Z][a-z]+(?: [a-z]+)?:\s?")
-    # A sentence that hands the work to a named company ("With Aquatic
-    # Service, you don't have to!") was copied from that company's site
-    # unless the name is their own.
+    # A sentence that credits the work to a named company was copied from that company's
+    # site, unless the name is the business's own.
     credit = re.compile(r"^(?i:with|at|call|choose|trust)\s+((?:[A-Z][\w'’&]*\s?){1,5}),\s*(?:you|we)\b")
     stranger = lambda s: bool(own) and bool(credit.match(s)) and not names_the_business(credit.match(s).group(1), own)
     found = {}
@@ -820,8 +742,8 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
         # "Finishing the Job with Stump Grinding" is a line about the work
         # with the service at its end; the service is what it is done with.
         name = re.sub(r"^\w+ing (?:the|your|our|a|an|every) .+? (?:with|by|through) ", "", name, flags=re.I)
-        # "We Do Seamless Gutters" is the service said in their own voice; the
-        # service is what they do.
+        # A heading that opens with a first-person verb ("... Do Seamless Gutters") is cut to
+        # the service itself.
         name = re.sub(r"^we (?:also )?(?:do|offer|provide|install|specialize in) (?=\w)", "", name, flags=re.I)
         # "Ductwork Is Not an Afterthought" is a sentence about the service
         # it opens on; the service is what it is said of.
@@ -833,13 +755,8 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
             return
         if not pattern.search(name) or re.search(r"[?!@]|\d{3}", name) or NOT_A_SERVICE.search(name) or FOR_THE_READER.search(name) or WHO_NOT_WHAT.search(name) or re.match(r"(on|for|with|to|in|at|from|and|i|my|we)\b", name, re.I):
             return
-        # A heading that opens on a bidding verb ("Find Storage", "Rent a Unit",
-        # "Select a Fence Style", "Keep the Wheels Turning", "Upgrade to a Roof
-        # That Lasts", "Compare AC Equipment", "Take the Life Insurance Quiz",
-        # "Prevent Pool Problems Before They Start") is a call to action or a slogan, not a service, and one that names a
-        # warranty ("Warranty on Fence Materials") is a promise. So is one that
-        # sorts their listings ("Filter Units", "Search Sizes"); a part named
-        # for its work ("Filter Cleaning") is still a service.
+        # A heading that opens on a call to action ("Find Storage", "Compare AC Equipment") or
+        # names a warranty or a listing filter is not a service.
         if re.match(r"(find|rent|reserve|book|get|browse|shop|keep|let|stay|click|tap|compare|explore|discover|view|take|prevent|avoid)\b|(select|choose) (a|an|the|your)\b|upgrade (to|your)\b|(filter|sort|search) (units?|results|listings|sizes|by)\b", name, re.I):
             return
         # One that ends on a full stop ("Click shingles to compare roof
@@ -850,36 +767,30 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
         # where their page broke the line, not the name of a service.
         if re.search(r"(?:\s|^)(?:&|\+|/|and|or|with|of|for)$", name, re.I):
             return
-        # One that opens on its place in their process ("Step Three
-        # Construction and Remodeling", "Phase 2: Design") is a stage of the
-        # job, not a service.
+        # A heading that opens on a step or phase ("Phase 2: Design") is a stage of the job,
+        # not a service.
         if re.match(r"(?:step|phase|stage)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b", name, re.I):
             return
         if re.search(r"\b(warrant(y|ies)|guarantees?) (on|for)\b", name, re.I):
             return
-        # One that opens on a claim made of them ("Fits All Vehicles", "Keeps
-        # Your Home Cool") or on what the reader gains ("Saving Money with a
-        # Repair") is a selling point, not a service.
+        # A heading that opens on a claim ("Fits All Vehicles") or a benefit ("Saving Money")
+        # is a selling point, not a service.
         if re.match(r"(fits|keeps|suits|offers|provides|protects|helps|makes|saves|saving|gives|delivers|lets)\b", name, re.I):
             return
         # So is one that praises what they work with ("High-Quality Materials
         # and Equipment", "Quality Parts and Equipment"); it sells the job.
         if re.match(r"(?:(?:high|top|premium|best)[- ]?quality|quality|premium|durable|reliable) (?:materials?|parts|equipment|tools|supplies|products)\b", name, re.I):
             return
-        # One that praises the trade as a whole ("Quality Roofing and
-        # Remodeling Services", "Reliable Roofing Solutions", "Consistent and
-        # Reliable Pool Service") is the heading over their services, said as
-        # a slogan.
+        # A heading that praises the trade as a whole ("Reliable Roofing Solutions") is a
+        # slogan over the services.
         if re.match(r"(?:(?:high|top|best)[- ]?quality|quality|premium|reliable|trusted|dependable|affordable|consistent)\s", name, re.I) and re.search(r"\b(?:services?|solutions)$", name, re.I):
             return
-        # So is one that opens on praise of the work ("Extraordinary Real
-        # Estate Closings", "Exceptional Roofing", "State-Of-The-Art Dental
-        # Technologies"), whatever it ends on.
+        # So is one that opens on praise of the work ("Exceptional Roofing"), whatever it ends
+        # on.
         if re.match(r"(?:extraordinary|exceptional|outstanding|unmatched|unparalleled|unbeatable|superb|amazing|incredible|remarkable|world[- ]class|first[- ]class|state[- ]of[- ]the[- ]art|cutting[- ]edge)\s", name, re.I):
             return
-        # So is one that opens on how they feel about the work ("Passion for
-        # Trees", "Love of the Outdoors", "Commitment to Quality"); it says
-        # who they are, not what they do.
+        # So is one about feelings for the work ("Passion for Trees"); it describes the business,
+        # not a service.
         if re.match(r"(?:passion|love|commitment|dedication|devotion|pride|respect)\s+(?:for|of|to|in)\s", name, re.I):
             return
         # One that gathers the rest ("All Accounting Services", "Other Tax
@@ -894,26 +805,16 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
         # "Built with Care") is a slogan about it, not a service.
         if re.search(r"\b\w+(?:ed|t) (?:with|by) (?:precision|care|pride|integrity|quality|skill|expertise|excellence|confidence|experts?|professionals?)$", name, re.I):
             return
-        # A heading that opens on an article or a comparison ("A Tradition of
-        # Quality Construction", "The Need for Commercial Storage", "Better
-        # Decisions Before Construction"), or on every one of a thing ("Every
-        # Fence Tells a Story"), or on all of the trade ("Everything
-        # Electrical, Under One Roof"), or that speaks of their history, is a
-        # slogan, not a service. So is one that sells the fit of their work
-        # ("Premium Pool Services Tailored for Austin", "Effective Treatments
-        # for Every Texas Pest") or measures it against before ("Making Pools
-        # Look Better Than Ever").
+        # A heading that opens on an article, a comparison or "every", tells history, or sells
+        # the fit or improvement of the work is a slogan, not a service.
         if re.match(r"(a|an|the|every|everything|each|better|smarter|faster)\s", name, re.I) or re.search(r"\b(traditions?|legacy|decisions?|tailored|than ever|for (?:every|each)|under one roof)\b|\w+er than\b", name, re.I):
             return
-        # So is one that says how things ought to be ("Boating Should Be Fun,
-        # Not Stressful"), or sets one thing against another (", Not"), or
-        # says after a comma how the work comes ("Modern Equipment, Standard",
-        # "Quality Work, Guaranteed"), or what it comes without ("Electrical
-        # Work Without the Guesswork", "Repairs Without the Runaround").
+        # So is one that says how things should be, sets one thing against another (", Not"),
+        # or says how or without what the work comes ("Quality Work, Guaranteed").
         if re.search(r"\b(should|must|ought|deserves?|without)\b|,\s*not\b|,\s*(?:standard|included|guaranteed|built[- ]in|\w+ed)$", name, re.I):
             return
-        # One in their own voice ("Paints We Use") heads a page about how they
-        # work, not a service.
+        # A heading in the first person ("Paints ... Use") heads a page about how the business
+        # works, not a service.
         if re.search(r"\b(we|us)\b", name, re.I):
             return
         # One that says where the trouble is seen ("Termite Swarms Near
@@ -924,18 +825,12 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
         # Solutions") is the heading over their services, not one of them.
         if GENERIC_SERVICE.match(name) and re.search(r"\b(?:services|solutions)$", name, re.I):
             return
-        # One that ends on the people who do the work ("Electricians and
-        # Generator Installers", "Tax and Accounting Professionals") says who
-        # they are, not a service; one for them ("Estimating Support for
-        # Contractors") is still a service.
-        # So does one that ends on one of them ("Tax Strategy Consultant"),
-        # which is a job on their team, and so does one that ends on a rank
-        # ("Tax Manager", "Office Coordinator").
+        # A heading that ends on the people who do the work, a job title or a rank is not a
+        # service; one aimed at them ("Support for Contractors") is.
         if re.search(r"\b(?:electricians|technicians|installers|contractors|plumbers|roofers|painters|builders|remodelers|specialists|experts|professionals|pros|mechanics|welders|landscapers|exterminators|inspectors|engineers|machinists|fabricators|consultants?|advis[eo]rs?|accountants?|bookkeepers?|preparers?|managers?|directors?|supervisors?|coordinators?|assistants?|clerks?)$", name, re.I) and not re.search(r"\b(?:for|to|with)\b", name, re.I):
             return
-        # One in Spanish ("Abogadas De Accidente De Autos", "Accidentes
-        # Peatonales") is their Spanish menu's link to a service they list in
-        # English, or the lawyers for it, and the preview is in English.
+        # A Spanish heading links to a service already listed in English, and the preview is in
+        # English.
         if re.search(r"(?:^|\s)(?:de|del|los|las|y|para|con)(?=\s)|\b(?:abogad[oa]s?|accidentes|lesiones|peatonal(?:es)?)\b", name, re.I):
             return
         # Words under it that describe an opening on their team ("This
@@ -950,11 +845,8 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
         # "IRS Bank Levies" is "IRS Bank Levy" said again: a plural in -ies
         # is its word in -y.
         stem = lambda k: re.sub(r"s\b", "", re.sub(r"ies\b", "y", k))
-        # So is "Residential Painting for Homes" of "Residential Painting
-        # Services": the word for the offer and whom it is for name no work.
-        # "General Medicare" is "Medicare" said again; "general" names none.
-        # "Restorative Dental Services" is "Restorative Dentistry" said again:
-        # "dental" is the word for the trade said of the work.
+        # Filler words ("for Homes", "General", "Services") name no work, so headings that
+        # differ only by them are the same service.
         core = lambda k: re.sub(r"\bdental$", "dentistry", re.sub(r"^general |(?: (?:services?|solutions))?(?: for (?:homes?|homeowners|your home|residences?))?$", "", k))
         # "Willis & Probate" is "Wills & Probate" misspelt: one word of five
         # letters or more with a letter slipped in or dropped, the rest alike.
@@ -986,9 +878,8 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
                 add(text)
     for page in pages:
         blocks = list(page.blocks)
-        # A heading their page set on two lines ("Roof Repair &" over
-        # "Replacement") is one name; it is read whole, and the second line
-        # is not a service of its own.
+        # A heading split over two lines ("Roof Repair &" over "Replacement") is one name,
+        # read whole.
         joiner = re.compile(r"(?:\s|^)(?:&|\+|/|and|or)\s*$|,\s*$", re.I)
         i = 0
         while i + 1 < len(blocks):
@@ -1002,13 +893,11 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
             if tag in ("h2", "h3", "h4") and not header:
                 desc = None
                 for nxt_tag, nxt, _ in blocks[i + 1:i + 3]:
-                    # A contact line under the heading ("kmllc@gmail.com Brian
-                    # Knight 832-221-3003 www.knightsmarinellc.com") is who to
-                    # call, not what the service is.
+                    # A contact line under the heading is who to call, not what
+                    # the service is.
                     if nxt_tag == "p" and CONTACT_LINE.search(nxt):
                         continue
-                    # A customer's review set under it ("\"Had a really great
-                    # first experience with...") tells of their visit, not
+                    # A customer review under the heading tells of a visit, not
                     # what the service is.
                     if nxt_tag == "p" and (re.match(r"[\"“]", nxt) or re.search(r"\b[1-5]\s*stars?\b|★", nxt, re.I)):
                         continue
@@ -1024,44 +913,31 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
         for href, text in page.links:
             if "service" in href.lower() or pattern.search(href):
                 add(text)
-    # One paragraph under several headings ("ICC Machining offers assembly
-    # services..." under Reverse Engineering, Fabrication and Welding) is the
-    # site's filler, and describes none of them.
+    # One paragraph under several headings is site filler and describes none of them.
     texts = [found[k]["text"] for k in order if found[k]["text"]]
     for k in order:
         if texts.count(found[k]["text"]) > 1:
             found[k]["text"] = None
-    # Words under an emergency heading that say nothing of haste ("After your
-    # dentist reviews your x-rays...", under Emergency Dentistry) describe a
-    # visit of another kind, and describe none of the emergency work.
+    # Text under an emergency heading that says nothing about speed describes another kind
+    # of visit, not the emergency work.
     haste = re.compile(r"emergenc|urgent|immediate|right away|as soon as|same[- ]day|24|around the clock|round[- ]the[- ]clock|day or night|after hours|quick|fast|rapid|sudden|pain|injur|broken|knocked|swell|burst|leak|storm|can(?:no|')t wait|don't wait", re.I)
     for k in order:
         if found[k]["text"] and re.search(r"\b(?:emergenc|urgent)", found[k]["title"], re.I) and not haste.search(found[k]["text"]):
             found[k]["text"] = None
-    # A page that sets each card's words between its heading and the next
-    # gives a heading the next card's words ("Successful termite treatments..."
-    # under Mosquito and Wasp Control). Words that name another service and
-    # not their own heading's are that service's, and go to it where its own
-    # do not name it. Words that only pass by another service ("A self-sealing
-    # membrane installed in valleys to stop water from getting under
-    # shingles...", under Leak Barrier) are still their own heading's; the
-    # card that belongs elsewhere names its service in its opening words.
+    # Some pages give a heading the next card's text. Text that names another service and
+    # not its own heading's goes to that service, unless it only mentions it in passing.
     stems = lambda t: {w[:5] for w in re.findall(r"[a-z]{4,}", t.lower())} - {"servi", "repai", "contr"}
     named = {k: stems(found[k]["title"]) for k in order}
-    # Words that name their heading's service only as what they come after
-    # ("Placed right after extractions so you never leave without teeth...",
-    # under Tooth Extraction) describe the next card's work (immediate
-    # dentures), and describe none of their heading's.
+    # Text that names its heading's service only as what comes before it ("right after
+    # extractions") describes the next card's work, not its own.
     after = re.compile(r"\b(?:after|before|following)\s+(?:(?:the|your|an?|any)\s+)?[\w-]+", re.I)
     for k in order:
         text = found[k]["text"]
         if text and named[k] & stems(text) and not named[k] & stems(after.sub("", text)):
             found[k]["text"] = None
     moved = {}
-    # Words that name another service whole and not their own heading ("...
-    # having a generator... installation of portable generator interlock
-    # kits", under Electrical Troubleshoot & Repair) are that service's too,
-    # wherever they name it; the one they name most fully takes them.
+    # Text that names another service in full, and not its own heading, goes to the service
+    # it names most fully.
     for k in order:
         text = found[k]["text"]
         if text and not named[k] & stems(text):
@@ -1081,13 +957,8 @@ def services_of(pages, vocab, own=None, town=None, described_first=False, towns=
 
 
 def said_shorter(services):
-    """The services less any named alone whose name ends a described one's.
-
-    "Generator Installation" of "Back Up Generator Installation" is that
-    service said shorter: the described one is kept, so the grid does not
-    offer the work twice. The fact sheet describes some the page reader could
-    not, so this is asked again once it has.
-    """
+    """The services, minus any name-only one whose name ends a described one's ("Generator
+    Installation" inside "Back Up Generator Installation"), so none is offered twice."""
     stem = lambda t: re.sub(r"s\b", "", re.sub(r"ies\b", "y", " ".join(w for w in re.sub(r"[^a-z0-9 ]", " ", t.lower()).split() if w != "and")))
     described = [stem(s["title"]) for s in services if s["text"]]
     return [s for s in services if s["text"] or " " not in stem(s["title"])
@@ -1097,12 +968,8 @@ def said_shorter(services):
 def about_of(pages, name, trade=None, services=(), town=None, state=None, towns=()):
     """Their own about text: the about page first, then the home page's own paragraphs about them."""
     chosen = []
-    # A service's own words, set under its heading on their page ("Poor airflow
-    # can trap heat and moisture in your attic...", under Attic & Roof
-    # Ventilation), tell what one service is, not who they are. A service
-    # named only for the trade ("Roofing Services") can be told in their story's words.
-    # Its opening is read on to six words at least, so one that opens on a
-    # short question ("New roof? We tear off the old one...") is still known.
+    # A service's own text says what that service is, not what the business is. Its opening
+    # is read to at least six words so one that opens on a short question is still known.
     def opening(text):
         said = set()
         for s in sentences(text):
@@ -1118,25 +985,22 @@ def about_of(pages, name, trade=None, services=(), town=None, state=None, towns=
         for tag, text, header in page.blocks:
             if tag != "p" or header or len(text) < 90:
                 continue
-            # A paragraph their page set under its own small heading can run
-            # that heading into its first sentence ("Our Mission To assist
-            # individuals...", "Our Values Every day..."); the heading is left off.
+            # A paragraph can run its small heading ("Mission", "Values") into its first sentence;
+            # the heading is cut off.
             text = ABOUT_RUN_IN.sub("", text)
-            # Nor is the site's notice to an old browser ("You are currently using Internet Explorer 7/8/9, which is not supported by our site").
+            # Nor is the site's notice about an old browser.
             if re.search(r"cookie|javascript|internet explorer|\bbrowsers?\b|copyright|all rights reserved|privacy|©|% off|\$\d|off any|coupon|call (us|now|today)|click here", text, re.I):
                 continue
-            # Their contact form's own instructions ("Use the form to request an appointment") are not about them.
-            # Nor is what to put in it ("Share the building address... in our commercial request form").
-            # Nor is its fine print ("By submitting, you agree... Do not upload payment-card information").
-            # Nor is how to use a tool on their page ("Enter the property address and we'll measure the roof...").
+            # Nor are the contact form's instructions, what to put in it, its fine print, or how
+            # to use a tool on the page.
             if re.search(r"\b(?:use|fill (?:out|in)|complete|submit) (?:the|our|this)(?: \w+)? form\b|\b(?:in|on|through|via|with) (?:the|our|this)(?: [\w-]+){0,2} form\b(?! of)|\bby submitting\b|\bdo not (?:upload|submit|send|include)\b", text, re.I) \
                     or re.match(r"(?:enter|type|input|put in) (?:the|your)(?: [\w-]+){0,2} (?:address|zip(?: code)?|postcode|details|information)\b", text, re.I):
                 continue
-            # Nor is a notice of trouble on their end ("We're currently experiencing phone issues. If you can't reach us...").
+            # Nor is a notice about phone or service trouble.
             if re.search(r"\bcurrently experiencing\b|\b(?:can(?:no|')t|unable to) reach us\b|\bphones? (?:lines? )?(?:are|is) (?:down|out)\b", text.replace("’", "'"), re.I):
                 continue
-            # Nor is the site's legal disclaimer ("Attorney Advertising. This website is designed for general information only... not be construed to be formal legal advice"),
-            # or its notice that they are not another company ("We are not affiliated, associated... with the Turbo Tax... Dismiss").
+            # Nor is a legal disclaimer or a note that the business is not linked to another
+            # company.
             if re.search(r"\battorney advertising\b|\bgeneral information(?:al)? (?:only|purposes)\b|\bnot (?:be )?construed\b|\b(?:lawyer|attorney)[/-]client relationship\b|\bdoes not constitute\b|\bnot (?:in any way )?(?:affiliated|associated|endorsed)\b|\bofficially connected\b", text, re.I):
                 continue
             # Nor are its fields scraped as a paragraph ("Full Name * Phone Number * ... If you are human, leave this field blank.").
@@ -1148,12 +1012,10 @@ def about_of(pages, name, trade=None, services=(), town=None, state=None, towns=
             # A draft they never filled in ("backed by [warranty terms], in writing") is a template's words, not theirs.
             if re.search(r"\[[^\]]{2,40}\]", text):
                 continue
-            # Their call for job seekers ("Join a team... View our list of open positions") is a careers page, not their story.
+            # A call for job seekers is a careers page, not the business's story.
             if re.search(r"\bopen positions\b|\bjob openings\b|\bnow hiring\b|\bjoin (?:a|our|the) (?:team|family)\b|\bapply to (?:be|join)\b", text, re.I):
                 continue
-            # Nor is the site's foreword to its own pages ("The following pages
-            # should give you an idea of what we're all about. We hope you enjoy
-            # them!"), which the preview does not have.
+            # Nor is the site's introduction to its own pages, which the preview does not have.
             if re.search(r"\b(?:the following|these|the next|our other) pages\b|\b(?:this|our) (?:web ?site|site) (?:should|will|lets?|is designed to)\b|\bwe hope you enjoy (?:them|it|our (?:web ?site|site|pages))\b", text, re.I):
                 continue
             if not is_about and not re.search(rf"\b(we|our|{re.escape(short)})\b", text, re.I):
@@ -1162,32 +1024,23 @@ def about_of(pages, name, trade=None, services=(), town=None, state=None, towns=
             # are a few ..") lost its list; the sentences left lead into nothing.
             if not re.match(r"[A-Z0-9\"'\u201c]", text) or "\u2026" in text or re.search(r"\.\s?\.", text):
                 continue
-            # A numbered step of how they work ("1. Walkthrough and measurements
-            # We review...") is a process with its heading run in, not their story,
-            # as is a numbered item of a list of their services, its space lost
-            # ("3.Siding & Trim Installation: Enhance your home's...").
+            # A numbered step or numbered service list item ("3.Siding & Trim") is a process or
+            # list with its heading run in, not the business's story.
             if re.match(r"(?:step\s*)?\d{1,2}[.):](?:\s|[A-Z])", text, re.I):
                 continue
             # A customer's review quoted on their page ("5 Stars - ...") is not their description of themselves.
             if re.fullmatch(r"[\"\u201c].*[\"\u201d]", text, re.S) or re.search(r"\b[1-5]\s*stars?\b|\u2605", text, re.I):
                 continue
-            # Or one whose opening quote was lost and only the closing one is
-            # left ("...and our pool looks great!\"").
+            # Or a review whose opening quote mark was lost and only the closing one is
+            # left.
             if re.search(r"[.!?][\"\u201d]$", text) and text.count('"') == 1 and "\u201c" not in text:
                 continue
-            # Nor is one pasted without quotes, told in the first person about
-            # them ("I needed a unit... would recommend them to anyone").
+            # Nor is a review pasted without quotes, written in the first person and
+            # recommending the business.
             if re.search(r"\b(?:I|my|me)\b", text) and re.search(r"\brecommend(?:ed)? (?:them|him|her|this (?:place|company|business)|these guys)\b", text, re.I):
                 continue
-            # Or one that speaks of them as "they" or of their staff helping
-            # the writer ("They fix pain fast! I had accepted...", "Dr. Barlas
-            # helped... He showed me"), or tells of the writer's visit to them
-            # ("I was at Pasadena office the agent... explained to me", "I
-            # stopped by a-best insurance last Saturday... Your agent was
-            # polite"), or recommends them or thanks one of them by name ("I
-            # would highly recommend American Veteran Roofing", "Would definitely
-            # recommend...", "Thank you Daniel for a great experience"), with no
-            # "we" or "our" of their own.
+            # Or a review that talks about the business or its staff in the third person, tells of
+            # a visit, or recommends or thanks them, with no first-person plural.
             if re.search(r"\b(?:I|my|me)\b", text) and not re.search(r"\b(?:we|our|us)\b", text, re.I) and (
                 re.match(r"(?:they|these guys)\b", text, re.I)
                 or re.search(r"\b(?:helped|showed|treated|fixed|taught|walked|took care of|got) me\b", text, re.I)
@@ -1195,30 +1048,25 @@ def about_of(pages, name, trade=None, services=(), town=None, state=None, towns=
                 or re.search(r"\b(?:thank you|thanks) (?-i:[A-Z][a-z]+)\b", text, re.I)
             ):
                 continue
-            # Or one a customer signs as "we", of the owner as "he" or "she"
-            # ("We've known Scott with Highland Roofing for almost 10 years...
-            # he consistently checked on our roof").
+            # Or a review signed in the first-person plural, or about the owner in the third
+            # person.
             if re.search(r"\bwe(?:'ve|’ve| have) (?:known|used|hired|trusted) [A-Z]", text) or (
                 re.search(r"\b(?:he|she)\b", text, re.I)
                 and re.search(r"\b(?:on|to|at) (?:our|my) (?:roof|home|house|property|yard|pool)\b|\bset (?:him|her|them) apart\b|\bgave (?:us|me) peace of mind\b", text, re.I)
             ):
                 continue
-            # Or one that tells of them as "they" doing the work for the writer
-            # or of finding them ("These Ladies did an amazing job for us... they
-            # constantly work for us", "I am so glad I found Ripkowski
-            # Insurance. Just tell them what you need, and they do all the work").
+            # Or a review that tells of the business doing work for the writer, or of finding
+            # it.
             if re.search(r"\b(?:I|me|my|us)\b", text) and re.search(r"\b(?:they|them)\b", text, re.I) and (
                 re.search(r"\b(?:they|these \w+)\b[^.!?]{0,40}\bfor (?:us|me)\b", text, re.I)
                 or re.search(r"\bI found (?:them\b|[A-Z])", text)
             ):
                 continue
-            # Or one a customer writes to them as "you", thanking them ("Thank
-            # you for the clear and concise explanation... Judith and I really
-            # appreciate the efforts of you and your team members").
+            # Or a review that thanks the business directly.
             if re.search(r"\b(?:I|me|my)\b", text) and (re.match(r"(?:thank you|thanks)\b", text, re.I) or re.search(r"\byou and your (?:team|staff|crew|office)\b", text, re.I)):
                 continue
-            # Nor is their reply to one ("Hi, Tom. We must have done something
-            # right...", "Thank you so much for your kind words, Tonya!").
+            # Nor is the business's reply to a review (a greeting, or thanks for kind
+            # words).
             if re.match(r"(?:hi|hello|hey|dear)\b", text, re.I) or re.search(r"\b(?:thank you|thanks)\b[^.!?]{0,40}\b(?:kind words|review|rating|feedback)\b|\brat(?:e|ing) us\b", text, re.I):
                 continue
             if other_trade(text, trade):
@@ -1232,17 +1080,8 @@ def about_of(pages, name, trade=None, services=(), town=None, state=None, towns=
             said = set(re.findall(r"[a-z]+", text.lower()))
             if any(len(t) >= 6 and len(t & said) >= 0.8 * len(t) for t in told_of):
                 continue
-            # A sentence written around a search phrase ("searching for highly
-            # rated Deer Park dentists near me") is left out of the paragraph.
-            # A sentence their page set apart in a link or in bold is lost from
-            # the paragraph's text or left bare in it ("Did you know" gone
-            # before "Express Pool Plastering expanded our business...?", "Check
-            # out our custom pool and spa builds" with no stop), and is left
-            # out, as is one that leans on the one before it ("We also
-            # build...") once it opens the paragraph. So is a search phrase set
-            # down as a sentence, the trade run straight into a town ("Air
-            # Conditioning & Heating Company Alvin.") or into a list of towns
-            # ("Cooling tech services, Manvel, Pearland, and Houston, Texas.").
+            # Left out: sentences built around a search phrase, sentences broken by a link or bold
+            # text, one that leans on a missing sentence, and trade-plus-town search phrases.
             kept = [
                 s for s in sentences(text)
                 if not re.search(r"\bnear me\b", s, re.I) and FINISHED.search(s)
@@ -1252,27 +1091,20 @@ def about_of(pages, name, trade=None, services=(), town=None, state=None, towns=
             ]
             while kept and re.match(r"\w+ also\b", kept[0], re.I):
                 kept.pop(0)
-            # A sentence a paragraph already told says again with a word or two
-            # changed ("KleeCo specializes in advising and finding the right
-            # insurance coverage..." over "KleeCo Insurance specializes in
-            # advising and finding insurance coverage...") is told once.
+            # A sentence that repeats an earlier one with a word or two changed is kept once.
             words = lambda t: set(re.findall(r"[a-z]+", t.lower()))
             told = [words(s) for c in chosen for s in sentences(c)]
             kept = [s for s in kept if not any(min(len(words(s)), len(t)) >= 8 and len(words(s) & t) >= 0.8 * min(len(words(s)), len(t)) for t in told)]
-            # A lone sentence that opens a story it never tells ("...was born
-            # from a simple frustration and an entrepreneurial spark that
-            # changed everything") is a teaser for a page we don't have.
+            # A lone sentence that starts a story it never tells is a teaser for a page the
+            # preview does not have.
             if len(kept) == 1 and re.search(r"\b(?:was born (?:from|out of)|it all (?:started|began)|changed everything)\b", kept[0], re.I):
                 continue
             text = " ".join(kept)
             cut = trim(text, 600)
-            # Their name left on its own after the paragraph ("...advisory
-            # services.Scott Singleton Fincher & Co.") is a caption run into
-            # it, not a sentence of their story.
+            # The business name left alone after the paragraph is a caption run into it, not a
+            # sentence.
             cut = " ".join(s for s in sentences(cut) if bare_name(s) not in (bare_name(name), bare_name(short_name(name))))
-            # A paragraph their site repeats with a word or two changed
-            # ("the team at Alex Pools Service" on one page, "Alex Pools" on
-            # another) is the same paragraph, and is told once.
+            # A paragraph the site repeats with a word or two changed is kept once.
             if cut and any(len(words(cut) & words(c)) >= 0.8 * min(len(words(cut)), len(words(c))) for c in chosen):
                 continue
             if cut and cut not in chosen:
@@ -1284,16 +1116,14 @@ def about_of(pages, name, trade=None, services=(), town=None, state=None, towns=
     return chosen
 
 
-# A description made from a page's text can run its heading into the first
-# sentence ("Meet Shane Pellerin I am Attorney..."); the heading is left off.
+# A description can run its heading ("Meet ...", "Welcome to ...") into its first
+# sentence; the heading is cut off.
 HEADING_RUN_IN = re.compile(r"^(?:Meet|Welcome to|About)\s[^.!?,:;]*?\s(?=(?:I|We|Our)\s)")
-# An about paragraph's own heading ("Our Mission", "Our Story & Values") run
-# into the sentence it heads, which opens on a capital.
+# An about paragraph's own heading ("Mission", "Story & Values") run into the
+# sentence it heads, which opens on a capital.
 ABOUT_RUN_IN = re.compile(r"^(?:Our|My)\s+(?:Mission|Vision|Values|Story|History|Philosophy|Approach|Commitment|Purpose|Promise)(?:\s+(?:and|&)\s+(?:Mission|Vision|Values|Story|History|Philosophy|Approach|Commitment|Purpose|Promise))?\s+(?=[A-Z])")
-# A description that stops without a full stop was cut off by the page or the
-# search snippet ("...that has defined our Houston"), as was one that trails off
-# ("Why Commercial Fences Matter for Every Business Every...", "home insurance
-# in Houston, TX is.."), an article's teaser for a page we don't have.
+# A description without a full stop, or one that trails off, was cut off by the page or
+# search snippet; it is a teaser for a page the preview does not have.
 FINISHED = re.compile(r"(?<![.…])[.!?][\"'”)]?$")
 
 
@@ -1313,19 +1143,17 @@ def unphoned(text):
     return " ".join(s for s in sentences(text) if not PHONE.search(s))
 
 
-# A sentence that points at their website rather than their work ("Take a look
-# at our Home page.") is the site theme's filler, not something to read.
+# A sentence that points at the website rather than the work ("Take a look at the Home
+# page") is theme filler.
 SITE_TALK = re.compile(r"(?:(?:take|have) a look at|look at|check out|browse|explore|visit|welcome to)\s+(?:our|this|the)\s+(?:[\w'’-]+\s+){0,2}(?:page|site|website|web site)\b[^.!?]*[.!?]$", re.I)
 # So is the site maker's note on the page it built ("Hawkins Insurance
 # homepage redesign for home, auto and life insurance."), left in its description.
 SITE_NOTE = re.compile(r"\b(?:home ?page|web ?site|landing page)\s+(?:re-?design|mock-?up|prototype|template)\b", re.I)
-# And a credential's note on how their site shows it ("Shown as a badge on
-# our website", "Their BBB profile is linked from their website"), which the
-# preview, drawing no such badge or link, cannot bear out.
+# A credential note on how the site displays it (as a badge or a link) cannot be shown
+# by the preview, which has no such badge or link.
 SITE_SHOWN = re.compile(r"\b(?:shown|displayed|featured|pictured|seen)\b[^.!?]*\b(?:badges?|logos?|seals?|icons?|emblems?)\b|\b(?:on|from) (?:our|their|this|the) (?:home ?page|web ?site|site|page)\b", re.I)
-# And a person's line that only captions their video ("Craig Spear, founder,
-# tells the story of how it all began"; "explains the importance of the
-# family atmosphere"), which says they speak, not what they said.
+# A person's line that only captions a video ("tells the story") says they speak, not
+# what they said.
 SPEAKS_ON = re.compile(r"\b(?:tells|told|shares|recounts) (?:the|his|her|their) (?:story|journey)\b|\bexplains the importance of\b|\btalks about\b", re.I)
 # A team they sponsor ("Texas Tech Athletics – Corporate Partner") is a
 # sponsorship, not a licence or certification held.
@@ -1352,48 +1180,39 @@ def lead_of(pages, about, trade=None, services=(), town=None, state=None, towns=
             text = trim(unsited(unphoned(HEADING_RUN_IN.sub("", plain(page.meta.get(key, ""))))), 220)
             if other_trade(text, trade) or sells_medicine(text, trade) or not FINISHED.search(text):
                 continue
-            # A description that sets them in another state ("Kansas City's
-            # trusted roofing contractor" for a roofer in Crosby, TX) was
-            # written for somewhere else; under their hero it contradicts their address.
+            # A description that places the business in another state was written for somewhere
+            # else and would contradict its address.
             if placed_elsewhere(text, town, state, towns):
                 continue
             if name and (m := subject.match(text)) and not names_the_business(m.group(1), name):
                 continue
-            # A description left from the theme or another company's site
-            # ("industrial machinery, tools, and engineering services" on a
-            # scaffolding and coating contractor's) names none of their
-            # services; their own about text says what they do.
+            # A description left from a theme or another company's site names none of the
+            # services; the business's own about text is used instead.
             if services and not names_a_service(text, services):
                 continue
-            # A description the site filled from its contact form ("Contact Us
-            # ... parts@... Name(Required) First Last Email(Required)...") is
-            # the form's labels, not what they do.
+            # A description filled from the contact form's labels ("Name(Required)") is not what
+            # the business does.
             if CONTACT_LINE.search(text) or re.search(r"\(required\)", text, re.I):
                 continue
-            # A description whose list names the same place twice ("to Deer
-            # Park, TX, and TX, AZ, ME, TN, and CO") was pieced together by the
-            # site's settings, not written; their own about text says it.
+            # A description whose list names the same place twice was assembled by site settings,
+            # not written.
             if re.search(r"\b(\w+), and \1\b", text):
                 continue
-            # A description that opens on the page's title chain ("AIT -
-            # Insurance - Affordable Insurance of Texas is...") is directory
-            # copy, like one split by "|".
+            # A description that opens on the page title chain ("A - B - C is") is directory copy,
+            # like one split by "|".
             if re.search(r"\s-\s[^.!?]*\s-\s", text):
                 continue
             if len(text) >= 60 and re.match(r"[A-Z]", text) and not re.search(r"cookie|javascript|internet explorer|\bbrowsers?\b|\||near me|call us|\u2026|\.\.", text, re.I):
                 return text, f"{page.url} meta {key}"
-    # A paragraph that opens on a sentence too long for the hero gives way to
-    # the next. One that asks a question ("Who is A.J. Benys? He is a native
-    # Houstonian...") or tells of one person ("...operated his fledgling
-    # business") is about the owner, not what the business does.
+    # A paragraph that opens on a sentence too long for the hero gives way to the next. One
+    # that asks a question or is about one person is about the owner, not the business.
     told = [p for p in about if not re.search(r"\?|\b(?:He|She)\s", p) and not (re.search(r"\b(?:his|her)\b", p, re.I) and not re.search(r"\b(?:we|our|us)\b", p, re.I))]
     for paragraph in told:
         text = trim(paragraph, 220)
         if len(text) >= 60 and FINISHED.search(text):
             return text, "about text"
-    # Failing those, a paragraph's own sentences after its too-long opener,
-    # unless they tell of one person, whatever the case ("There she obtained
-    # degrees in Human Development...").
+    # Failing those, a paragraph's sentences after its too-long opener, unless they are
+    # about one person.
     for paragraph in about:
         text = trim(" ".join(sentences(paragraph)[1:]), 220)
         if len(text) >= 60 and FINISHED.search(text) and not re.search(r"\?|\b(?i:he|she|his|her)\b", text):
@@ -1497,9 +1316,8 @@ def colors_of(logo_inks, css, template):
         accent = images.shade(accent, 1.12)
         tries += 1
     if shape_of(template) == "professional":
-        # The professional template draws the accent as small labels on white,
-        # so it is darkened again until it reads there, as far as it still
-        # reads on the dark grounds.
+        # The professional template draws the accent as small labels on white, so it is
+        # darkened until it reads there, while it still reads on dark grounds.
         while images.contrast(accent, (255, 255, 255)) < 4.5 and images.contrast(images.shade(accent, 0.92), ink) >= 3 and tries < 80:
             accent = images.shade(accent, 0.92)
             tries += 1
@@ -1519,8 +1337,8 @@ def colors_of(logo_inks, css, template):
     return out
 
 
-# A service named only for the trade or the firm ("Roofing Services", "Our
-# Contractors") says nothing a headline can use.
+# A service named only for the trade or firm ("Roofing Services", "... Contractors")
+# says nothing a headline can use.
 GENERIC_SERVICE = re.compile(
     r"^(?:(?:roofing|roof|hvac|heating and air|heating|air conditioning|electrical|insurance|accounting|tax|title|"
     r"bookkeeping|cpa|legal|law|dental|chiropractic|pool|landscaping|landscape|lawn|painting|concrete|pest control|pest|"
@@ -1531,10 +1349,8 @@ HEADLINE_WORDS = 5
 
 
 def hero_line(services, town, label, trade=None, name=""):
-    """The headline a template draws under the name: the business's own two
-    leading services and its town, worded once ("Auto and home insurance in
-    Baytown", "Roof repair and roof replacement in Tomball"). With no two
-    services worth naming it is the trade and the town."""
+    """The headline under the name: the business's two leading services and its town ("Roof
+    repair and roof replacement in Tomball"), or the trade and town."""
     named = [s["title"] for s in services if not GENERIC_SERVICE.match(s["title"])]
     # Services that name their own trade lead, so a roofer whose menu opens on
     # siding is not headlined "Residential siding install".
@@ -1558,19 +1374,11 @@ def hero_line(services, town, label, trade=None, name=""):
             both = f"{tail_a[0]} and {b}"
         else:
             both = f"{a} and {b}"
-        # Two long names joined ("Outdoor sound system installation and
-        # landscape lighting installation") run the headline over five lines;
-        # the first alone is the headline.
+        # Two long names joined would run the headline over five lines, so the first is used
+        # alone.
         return both if len(both.split()) <= HEADLINE_WORDS else a
-    # A name that is a phrase of its own ("Storage for moving & life changes")
-    # can't be joined to another with "and"; the trade stands for the two,
-    # where their services name it. A listing filed under another trade
-    # ("Painting" for a builder of lighting and fences) gives way to their
-    # first service alone. One that lists the trade itself among its
-    # services ("Pest Control" beside "Mosquito and Wasp Control") is filed
-    # under its own. Under a name that already says the trade ("Sugar
-    # Roofing") the trade says nothing again; their next two names that
-    # join stand for it.
+    # When a service name cannot join with "and", or the listing trade is wrong, or the name
+    # already says the trade, the headline uses the trade or the next two services.
     if len(lower) == 2 and any(phrase(t) for t in lower):
         trade = label.lower().split()[0]
         pair = [t for t in every if not phrase(t)][:2]
@@ -1583,19 +1391,16 @@ def hero_line(services, town, label, trade=None, name=""):
     elif lower:
         what = lower[0]
     else:
-        # A service named only for the trade ("Electrical Services") still names
-        # theirs, where the label may be the template's: an electrician drawn on
-        # the hvac template is not "heating and air".
+        # A service named only for the trade ("Electrical Services") still names the real
+        # trade when the template's label is another's.
         own = [t for t in (s["title"] for s in services) if len(t.split()) > 1][:1]
         what = " ".join(w if w.upper() in ACRONYMS else w.lower() for w in own[0].split()) if own else label.lower()
     return f"{what[:1].upper()}{what[1:]} in {town}"
 
 
 def summary_line(groups, short, areas):
-    """The line under the home services heading: the services by their own
-    names and the towns they cover ("Aaron's offers panel upgrades and
-    generators across Houston, Katy and Cypress"), so it never repeats the
-    hero's lead, which is their own description of themselves."""
+    """The line under the home services heading: services by their own names and the towns
+    covered, so it never repeats the hero's lead."""
     named = [" ".join(w if (w.isupper() and len(w) > 1) or w.upper() in ACRONYMS or w in areas else w.lower() for w in g["title"].split()) for g in groups[:3]]
     # A name with its own "and" ("Repair and Upgrades") keeps the list apart with a comma.
     join = ", and " if any(re.search(r"\band\b|&", t) for t in named) else " and "
