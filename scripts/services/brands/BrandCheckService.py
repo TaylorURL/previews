@@ -1,9 +1,5 @@
-"""The checks a built brand must pass before it can go live.
-
-Each returns a list of problems, empty when the brand passes. A business with
-any problem is parked with them as the reason, and only parked businesses are
-handed to a session.
-"""
+"""The checks a built brand must pass to go live. Each returns its problems, empty when it
+passes; a brand with any is parked with them as the reason."""
 
 import glob
 import json
@@ -51,10 +47,8 @@ def shape(brand):
 
 
 def _listing_not_for_customers(brand, evidence):
-    """Whether the page may lead with another number than the listing's: their
-    site labels the listing's number as the line for job seekers or a fax, it
-    stays among the page's lines under that label, and the number shown first
-    is another of those lines (each of which is proved on their site below)."""
+    """Whether the page may lead with another number: the site labels the listing's number as a
+    jobs or fax line, it stays listed under that label, and the first number is another line."""
     digits = lambda s: re.sub(r"\D", "", str(s or ""))[-10:]
     lines = brand.get("phones") or []
     listed = any(digits(p.get("number")) == digits(evidence["phone"]) and compose.NOT_A_CUSTOMER_LINE.search(p.get("label") or "")
@@ -81,8 +75,8 @@ def _covered(text, own, lines, corpus):
     written line still supported by the fact sheet; else what is not."""
     rest = factsheet.normal(text)
     for line in sorted(lines, key=lambda l: -len(l["text"])):
-        # A headline drawn without the comma it was written with ("We look
-        # for the root cause," before its accent) is still that line.
+        # A headline drawn without its written comma ("Fast, fair repairs," before its accent) is
+        # still that line.
         said = factsheet.normal(line["text"]).strip(" .,;:!?-")
         if said and said in rest:
             missing = factsheet.supported(line["text"], corpus)
@@ -97,11 +91,8 @@ def _covered(text, own, lines, corpus):
 
 
 def written(brand, evidence):
-    """The copy, reviews and facts a brand carries beyond the listing, proved
-    against what the build read: every written sentence supported by the
-    fact sheet, every review word for word in its source, every phone line,
-    language, credential, person, industry and state on their own pages, and
-    every quote in the fact sheet on the page it names."""
+    """Proves the copy, reviews and facts beyond the listing against what the build read: each
+    sentence, review, phone, language, credential, person, industry, state and quote."""
     problems = []
     pages = evidence.get("pages") or {}
     own = "\n".join([evidence.get("text") or ""] + list(pages.values()))
@@ -289,20 +280,14 @@ def words(brand, root, slug):
             continue
         for key in ("name", "shortName"):
             name = (other.get(key) or "").strip()
-            # Whole words only: "Xpress" inside "American Express" and "Next
-            # Step" inside "next steps" name nobody. Nor does a lowercase run
-            # of the same words - "the next step depends on the system" - so
-            # the match is case-sensitive: a business's name is written the way
-            # the business writes it.
+            # Whole words, case-sensitive: "Xpress" in "American Express" or a lowercase "next step"
+            # names nobody, and a business writes its own name its own way.
             if len(name) < 6 or name.lower() in own:
                 continue
             hits = list(re.finditer(rf"\b{re.escape(name)}\b", text))
             if key == "shortName":
-                # A short name that a capitalised word extends belongs to a
-                # longer proper name of something else: the Special Needs
-                # Alliance is an association, not Alliance Industrial Group.
-                # The full name above still catches that business itself
-                # wherever it is written out.
+                # A short name followed by a capitalised word is someone else's name ("Special Needs
+                # Alliance"); the full name above still catches the business itself.
                 hits = [hit for hit in hits
                         if not re.search(r"\b[A-Z][\w&.'-]*\s+$", text[:hit.start()])
                         and not re.match(r"\s+[A-Z][\w&.'-]*", text[hit.end():])]
