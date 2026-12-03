@@ -1,7 +1,4 @@
-/**
- * Colors worked out from the brand file, so one dark template dresses a lime
- * studio and a navy one without a color per brand.
- */
+/** Colors worked out from the brand file, so one dark template suits any brand color. */
 
 function luminance(hex = '') {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
@@ -20,11 +17,8 @@ export function onColor(hex) {
   return l != null && l > 0.3 ? '#0b0b0c' : '#ffffff';
 }
 
-/**
- * The primary as it is used for words and thin marks on the near-black
- * ground. A bright primary is used as it is; a deep one is lifted toward
- * white until it reads.
- */
+/** The primary for words and thin marks on the near-black ground: a bright one as it is, a deep
+ * one lifted toward white until it reads. */
 export function hotColor(hex) {
   const l = luminance(hex);
   if (l == null || l >= 0.2) return 'var(--primary)';
