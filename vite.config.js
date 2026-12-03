@@ -2,10 +2,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-/**
- * Writes each brand's hero image and font sheet into the page's boot script,
- * so both start downloading before the bundle has even arrived.
- */
+/** Writes each brand's hero image and font sheet into the page's boot script, so both start
+ * downloading before the bundle arrives. */
 function brandBoot() {
   return {
     name: 'brand-boot',
