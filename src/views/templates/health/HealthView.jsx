@@ -28,7 +28,7 @@
  *   shortName     the name used in running copy and when there is no logo.
  *   tagline       optional. One line under the logo in the footer.
  *   phone         "(281) 555-0163" form: the Google listing's number. Every call button dials it.
- *   phones        NEW, optional. [{ label, number }] lines beyond `phone` ("Español", "Text us"), shown
+ *   phones        NEW, optional. [{ label, number }] lines beyond `phone` ("Español", "After hours"), shown
  *                 in the mobile menu, the hours and location section, the contact page and the footer.
  *   email         optional. The office address the contact page and footer list.
  *   address       street line, with suite. town, state: "Baytown", "TX". zip: optional.
@@ -180,8 +180,6 @@ export function pages(b) {
   return out;
 }
 
-/* ------------------------------------------------------------- the brand file read */
-
 /** The doctor the home page introduces, and the other doctors to name under them. */
 function doctorsOf(b) {
   const team = list(b.team);
@@ -240,8 +238,6 @@ function eyebrowOf(b, k) {
   if (own && name(own) !== name(b.name) && name(own) !== name(b.shortName)) return own;
   return `${k.care} in ${b.town}, ${b.state}`;
 }
-
-/* ------------------------------------------------------------------ pieces */
 
 function Eyebrow({ children, className = '', light = false }) {
   return (
@@ -312,8 +308,6 @@ function Rating({ b, size = 16, className = '' }) {
     </span>
   );
 }
-
-/* ------------------------------------------------------------------ header */
 
 function Header({ b, path, k, nav, tel, ctaLabel }) {
   const [drop, setDrop] = useState(false);
@@ -520,8 +514,6 @@ function Header({ b, path, k, nav, tel, ctaLabel }) {
     </header>
   );
 }
-
-/* -------------------------------------------------------------------- hero */
 
 function HeroCopy({ b, k, tel, ctaLabel }) {
   const welcome = welcomesNew(b);
@@ -733,8 +725,6 @@ function Highlights({ b }) {
     </section>
   );
 }
-
-/* ---------------------------------------------------------------- sections */
 
 function TreatmentCard({ s, kind, arrow, many }) {
   const Icon = treatmentIcon(s, kind);
@@ -1055,10 +1045,8 @@ function Doctor({ b, bg, hasTeam }) {
       </section>
     );
   }
-  // No photo: the name, the bio, the other doctors and the team link run down
-  // the left half and the credentials down the right, so each half carries
-  // words and neither is left empty under a name where a portrait would stand.
-  // With no credentials the words run in one column.
+  // No photo: name, bio and team on the left, credentials on the right, so neither half is
+  // empty; with no credentials the words run in one column.
   return (
     <section className={`py-[clamp(4rem,8vw,6.5rem)] ${bg}`}>
       <div className={wrap}>
@@ -1384,8 +1372,6 @@ function Faq({ items }) {
   );
 }
 
-/* --------------------------------------------------------------- sub-pages */
-
 function Crumbs({ trail }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6 lg:mb-10">
@@ -1454,11 +1440,8 @@ function OfficeCard({ b, tel, ctaLabel, k }) {
   );
 }
 
-/**
- * The home page's view of the brand: a hero with no photo of its own leads with
- * the practice's about photo when there is one (a patient wants to see the
- * practice), and the about section then goes without it, so it is not shown twice.
- */
+/** A hero with no photo leads with the practice's about photo when there is one, and the about
+ * section then goes without it, so it is not shown twice. */
 function borrowPhoto(b) {
   if (b.hero?.image || !b.about?.image || b.heroStyle === 'type') return b;
   return { ...b, hero: { ...b.hero, image: b.about.image, imageAlt: b.about.imageAlt || '' }, about: { ...b.about, image: null } };
@@ -1603,9 +1586,8 @@ function TeamPage(props) {
   const { b } = props;
   const team = list(b.team);
   const photos = team.some((p) => p.image);
-  // Some with a portrait and some without: each person is a row, the portrait
-  // beside the words where there is one, so nobody stands behind an empty
-  // portrait-sized box that reads as a missing photo.
+  // Some with a portrait and some without: each person is a row, so nobody stands behind an
+  // empty box that looks like a missing photo.
   const mixed = photos && team.some((p) => !p.image);
   const cols = mixed ? 'max-w-4xl' : team.length === 1 ? 'max-w-3xl' : team.length === 2 || team.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3';
   return (
@@ -1813,8 +1795,6 @@ function ContactPage(props) {
   );
 }
 
-/* ------------------------------------------------------------------ footer */
-
 function Footer({ b, k, nav, tel }) {
   const hours = list(b.hours);
   const linkCls = 'inline-flex min-h-11 items-center text-muted no-underline hover:text-primary';
@@ -1899,8 +1879,6 @@ function Footer({ b, k, nav, tel }) {
     </footer>
   );
 }
-
-/* -------------------------------------------------------------------- root */
 
 export default function HealthView({ b, path = '' }) {
   const k = KIND[b.kind] || KIND.dental;
