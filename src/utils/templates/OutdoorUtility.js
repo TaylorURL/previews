@@ -1,8 +1,3 @@
-/**
- * What the outdoor template reads off a brand file beyond its plain fields:
- * the photos its gallery is made of, the words its main action uses, and the
- * colors its dark grounds and buttons are painted in.
- */
 import { luminance } from '../colors/ColorUtility.js';
 import { hexOr, mixHex } from '../colors/ColorUtility.js';
 
@@ -10,12 +5,8 @@ export const list = (v) => (Array.isArray(v) ? v : []);
 export const groupsOf = (b) => list(b.groups).filter((g) => g?.slug && g?.title);
 const stock = (src) => /^https?:\/\/images\.unsplash\.com\//.test(String(src || ''));
 
-/**
- * The words the site asks with. Outdoor work is priced before it starts, so
- * every button asks for an estimate; it is called free only where the
- * business's own words say so (a free estimate, quote, consultation or
- * inspection anywhere in its brand file), in the word it uses.
- */
+/** The words every button asks with. Outdoor work is priced first, so it asks for an estimate,
+ * called free only where the business's own words say so. */
 export function askOf(b) {
   const said = JSON.stringify(b).match(/\bfree\s+(estimate|quote|consultation|inspection|assessment)s?\b/i);
   const noun = said ? said[1].toLowerCase() : 'estimate';
@@ -25,16 +16,8 @@ export function askOf(b) {
     : { act: `Get ${article} Estimate`, get: `Get ${article} estimate`, noun, free: false };
 }
 
-/**
- * The photos the home page's gallery shows: the business's own projects when
- * the brand file lists them, else the photos it already carries for its
- * service groups and its about section. Never the hero's photo, which the
- * hero shows, never one photo twice, and on a preview never a stock photo.
- * The about photo never joins it: the gallery is headed as the business's
- * work, and a tile captioned 'About us' is a menu link, not a piece of work;
- * that photo stays with the about section. A gallery of one photo is no
- * gallery: that photo is left to the about section (`spare`).
- */
+/** The home gallery: their own projects, else their service and about photos. Never the hero's
+ * photo, a repeat, a stock photo on a preview, or the about photo; one photo alone is `spare`. */
 export function galleryOf(b) {
   const hero = b.hero?.image;
   const seen = new Set(hero ? [hero] : []);
@@ -77,12 +60,8 @@ export function onColor(hex, ink = 'var(--ink)') {
   return luminance(c) > 0.2 ? ink : '#fff';
 }
 
-/**
- * The dark ground the hero, the closing band and the footer stand on: the
- * brand's own deep shade when it is dark enough to carry white words, else its
- * main color taken most of the way to a warm near-black, so a bright red or a
- * sunny gold still gives a ground that reads as theirs.
- */
+/** The dark ground of the hero, closing band and footer: the brand's deep shade if dark enough
+ * for white words, else its main color taken toward a warm near-black. */
 export function deepOf(brand) {
   const own = hexOr(brand.primaryDeep, null);
   if (own && luminance(own) < 0.045) return own;
@@ -95,12 +74,8 @@ export function contrast(a, b) {
   return (x + 0.05) / (y + 0.05);
 }
 
-/**
- * The fill of the main button on the dark ground: the brand's main color when
- * it stands out from the ground, so it is the same button as the header's;
- * else its accent when that does, else white. An accent taken first put a
- * second hue (a pale blue beside a green brand) on the hero's button.
- */
+/** The main button on the dark ground: the brand's main color if it stands out there, else the
+ * accent, else white. Main color first, so the hero's button matches the header's. */
 export function darkActionOf(brand, deep) {
   for (const c of [brand.primary, brand.accent].map((v) => hexOr(v, null)).filter(Boolean)) {
     if (contrast(c, deep) >= 3) return c;
