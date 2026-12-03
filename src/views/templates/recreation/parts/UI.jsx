@@ -159,10 +159,8 @@ export function PageHero({ trail, title, lead, chips = [], image, imageAlt, posi
   );
 }
 
-/**
- * The facts of one offering, each only when the brand gives it: who it is for,
- * when it runs, and the price as the business states it.
- */
+/** The facts of one offering, each only when the brand gives it: who it is for, when it runs,
+ * and the price as the business states it. */
 export function metaOf(p, k) {
   return [
     ['Ages', p.ages],
@@ -264,11 +262,8 @@ export function Ticks({ items, icon: Icon }) {
   );
 }
 
-/**
- * On localhost and preview URLs the business and page are named by ?b= and
- * ?p=, so a root-relative link would lose them. Clicks are rewritten there;
- * a prerendered page has neither and its links are left alone.
- */
+/** On localhost and preview URLs, ?b= and ?p= name the business and page, so clicks are
+ * rewritten to keep them. A prerendered page has neither and its links are left alone. */
 export function keepQuery(event) {
   const a = event.target.closest?.('a[href^="/"]');
   if (!a || event.defaultPrevented || event.metaKey || event.ctrlKey) return;
