@@ -70,10 +70,8 @@ REST_PAUSE = 3
 # The most text previews built ahead of the text line: sites wait for it to
 # open, and a draft built months before its text goes is a draft gone stale.
 TEXT_BACKLOG = 40
-# How far ahead of the mailbox the letters' sites are built: this many of its
-# best recent days. The mailbox's room grows as its addresses warm up, so the
-# best day of the last week is what it can send, and a site built further
-# ahead than that only waits, spending its build before it can be any use.
+# Builds sites only this many of the mailbox's best recent days ahead; a site built further
+# ahead just waits, spending its build before it is any use.
 BACKLOG_DAYS = 2
 BACKLOG_LOOKBACK = 7
 # Never less than this, so a mailbox that has sent nothing yet still has sites
@@ -130,19 +128,8 @@ def key():
 
 
 def rest(method, path, body=None, prefer=None, repeatable=False):
-    """One Supabase REST call, asked again after a pause when the network drops
-    it: the Pi's link blinks a few times a day, and a run that treated one
-    blink as an answer stopped the whole pipeline until the next firing.
-
-    What may be asked again is the question, not the write. A failure raised
-    before the request was delivered - DNS, the connection, the TLS handshake -
-    reached nothing, so any call is safe to repeat. A failure while the answer
-    was coming back leaves it unknown whether the server acted, so only a call
-    that is the same asked twice is repeated: every GET, and a write the caller
-    marks repeatable because it sets fixed values or merges on a conflict.
-    Anything still failing after that is the run's failure and is raised, so a
-    link that is really down is reported rather than passed over.
-    """
+    """One Supabase REST call, retried after a pause if the network drops it. A write is retried
+    only when it is safe to repeat; anything still failing is raised."""
     headers = {
         "apikey": key(),
         "Authorization": f"Bearer {key()}",
@@ -184,16 +171,11 @@ def rest(method, path, body=None, prefer=None, repeatable=False):
 
 
 def due():
-    # Only businesses a template exists for: the database knows every trade the
-    # studio may build for, and this checkout knows which ones it can build yet.
-    # The database hands back the whole list, oldest due first, so whatever one
-    # run cannot reach is at the head of the next run's list.
+    # Only businesses with a template in this checkout. The database returns the whole list, oldest
+    # due first, so what one run cannot reach heads the next run's list.
     ready = templates()
-    # The businesses the studio can only text go first, but only as many as
-    # keep TEXT_BACKLOG sites waiting on the text line, so the letters behind
-    # them wait on a handful of builds and never on the whole list. The
-    # professional and health templates show the business's address, which
-    # none of these has, so they never draw one.
+    # Text-only businesses go first, but only up to TEXT_BACKLOG waiting sites, so letters never
+    # wait on the whole list. Professional and health need an address, so they never get one.
     rows = []
     backlog = len(rest("GET", "preview_sites?select=id,outreach_prospects!inner(preview_skipped_at)"
                               "&channel=eq.text&sent_at=is.null"
@@ -238,9 +220,8 @@ def skip(prospect_id, reason):
 
 
 def reviewed(slug):
-    """Whether the review passed this site as its brand file now stands: the
-    stamp PreviewReviewService.py writes names the brand file it looked at, and says the
-    preview was found clearly better than the business's own website."""
+    """Whether the review passed this site as its brand file now stands: the stamp from
+    PreviewReviewService.py names that brand file and says the preview clearly won."""
     root = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
     try:
         with open(os.path.join(root, ".autobuild", f"{slug}.review.json")) as handle:
@@ -416,14 +397,8 @@ def instant(value):
 
 
 def catch_up(settings, now=None):
-    """The outreach catch-up as the settings hold it: when it opened and
-    whether it is open now, or (None, False) when none is set.
-
-    It is the one set in taylorurl-com lib/outreach/sending/catch-up.js, read
-    from the same four columns. While it is open the letters it holds - sites
-    registered before it opened whose letter had not gone - go from its
-    opening rather than from 8:00, and outside the day's cap.
-    """
+    """The outreach catch-up from settings, read as taylorurl-com's catch-up.js reads it:
+    when it opened and if it is open now, or (None, False) when none is set."""
     now = now or datetime.now(timezone.utc)
     since, opened, until = (instant(settings.get(name)) for name in
                             ("catch_up_held_since", "catch_up_from", "catch_up_until"))
@@ -443,14 +418,8 @@ def day_start():
 
 
 def sent_today_count():
-    """Preview letters that went today, less the ones a catch-up held.
-
-    The day is Houston's, so a letter sent at five in the afternoon counts
-    toward that day and not toward the next morning's run. A catch-up's held
-    letters are left out on the day it opened, so the backlog does not spend
-    the cap the day's own letters are paced by. A preview sent by text is not
-    a letter and spends none of it.
-    """
+    """Preview letters sent today (Houston time), minus ones a catch-up held. A preview sent by
+    text is not a letter and does not count."""
     local, start = day_start()
     houston = local.tzinfo
     rows = rest("GET", f"preview_sites?select=slug,created_at,sent_at&channel=eq.email&sent_at=gte.{start}") or []
@@ -467,10 +436,8 @@ def sent_today():
 
 
 def backlog():
-    """The letters of registered sites waiting to go, the most letters the
-    mailbox sent on one Houston day of the last week, and whether the wait is
-    long enough that nothing new should be built:
-    {"waiting", "best_day", "limit", "full"}."""
+    """The letters waiting to go, the mailbox's best Houston day of the last week, and whether
+    the wait is long enough to stop building: {"waiting", "best_day", "limit", "full"}."""
     from zoneinfo import ZoneInfo
 
     houston = ZoneInfo("America/Chicago")
