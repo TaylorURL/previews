@@ -1,10 +1,5 @@
-/**
- * The health template's icons: lucide's thin-line set, plus three drawn here
- * in the same 24px grid and stroke that lucide has no match for (a tooth, an
- * implant, a spine). A treatment gets its icon from the words in its title
- * first, since those say what it is better than a key chosen for another
- * template; then from its brand-file `icon` key; then the practice's own mark.
- */
+/** Lucide icons plus three drawn here on the same grid (tooth, implant, spine). A treatment's
+ * icon comes from its title words first, then its `icon` key, then the practice's mark. */
 import {
   Activity,
   Apple,
@@ -107,9 +102,8 @@ export const Spine = drawn(
   'Spine',
 );
 
-// First match wins, so the narrow words come before the broad ones. 'Same-day'
-// is left out of the emergency words: in a treatment's title it says how fast
-// the work is done ('Same-Day Crowns', 'Same-Day Dentures'), not that it is urgent.
+// First match wins, so narrow words come first. 'Same-day' is not an emergency word: in a title
+// ('Same-Day Crowns') it says how fast the work is, not that it is urgent.
 const BY_WORDS = [
   [/implant/i, Implant],
   [/emergenc|urgent|toothache|walk-?ins?/i, Siren],
