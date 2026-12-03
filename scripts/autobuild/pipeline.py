@@ -16,7 +16,7 @@ run's lowest in "versus_lowest", for a person to look at.
       taylorurl-cron-secret=CRON_SECRET \\
       -- python3 -m scripts.autobuild.pipeline [--dry] [--send] [--catch-up] [--batch N] [--limit N]
 
-Run from a worktree of the previews repository cut from origin/develop. It
+Run from a worktree of the previews repository cut from origin/main. It
 works the due list oldest first, a batch at a time, and stops starting batches
 when the deadline is near, so whatever is left heads the next run's list.
 
@@ -235,16 +235,21 @@ def build_batch(rows, keep=True):
     return passed, parked, unbuilt, fixed
 
 
-def release():
-    """Puts develop on main when it holds anything main does not."""
-    git("fetch", "origin")
-    if not git("log", "--oneline", "origin/main..origin/develop").stdout.strip():
-        return
-    today = datetime.now(HOUSTON).strftime("%Y-%m-%d %H:%M")
-    url = gh("pr", "create", "--base", "main", "--head", "develop", "--title", f"Release {today} previews", "--body",
-             "Puts the preview sites landed on develop live.")
-    gh("pr", "merge", url, "--merge")
-    git("fetch", "origin")
+def merge(url, minutes=30):
+    """Squash-merges a pull request into main once its required check passes,
+    and says whether it merged. main takes nothing until `check` is green, so
+    the merge is queued and the run waits on the pull request itself."""
+    gh("pr", "merge", url, "--squash", "--auto")
+    end = time.time() + minutes * 60
+    while time.time() < end:
+        state = gh("pr", "view", url, "--json", "state", "--jq", ".state")
+        if state == "MERGED":
+            return True
+        if state == "CLOSED":
+            break
+        time.sleep(20)
+    log("the pull request did not merge:", url)
+    return False
 
 
 def land(passed, branch, fixed=None):
@@ -252,10 +257,9 @@ def land(passed, branch, fixed=None):
     fixed = fixed or {"fixes": [], "changed": []}
     passed = [p for p in passed if not p.get("landed")]
     if not passed and not fixed["changed"]:
-        release()
         return
     names = [p["row"]["name"] for p in passed]
-    git("checkout", "-B", branch, "origin/develop")
+    git("checkout", "-B", branch, "origin/main")
     for p in passed:
         git("add", f"src/brands/{p['slug']}.json", f"public/brands/{p['slug']}")
     for path in fixed["changed"]:
@@ -275,32 +279,31 @@ def land(passed, branch, fixed=None):
     body = "\n".join([f"- {n}" for n in names] + [f"Review fix: {line}" for line in fixed["fixes"]])
     git("commit", "-m", subject, "-m", body or subject)
     git("push", "-u", "origin", branch)
-    url = gh("pr", "create", "--base", "develop", "--head", branch, "--title", subject, "--body",
+    url = gh("pr", "create", "--base", "main", "--head", branch, "--title", subject, "--body",
              "Brand files and pictures built by the scripted preview run, each from the business's own website and "
              "Google listing, each past the checks and the review before it was added."
              + ("\n\nThe review fixed:\n" + "\n".join(f"- {line}" for line in fixed["fixes"]) if fixed["fixes"] else ""))
     # The merge is asked of GitHub alone: gh's own branch cleanup tries to
-    # check out develop here, which the primary checkout already holds.
-    gh("pr", "merge", url, "--squash")
-    git("push", "origin", "--delete", branch, check=False)
+    # check out main here, which the primary checkout already holds.
+    if merge(url):
+        git("push", "origin", "--delete", branch, check=False)
     # What comes after landing reads the files that just landed: the letter is
     # written from the brand file, and routine.py's register refuses a site
     # whose brand file no longer hashes to the one the review stamped. So the
-    # checkout is moved to develop as it stands after the merge, which is
-    # fetched first - detaching on the origin/develop this run started from
+    # checkout is moved to main as it stands after the merge, which is
+    # fetched first - detaching on the origin/main this run started from
     # takes the new sites straight back out of the checkout.
     git("fetch", "origin", check=False)
-    git("checkout", "--detach", "origin/develop", check=False)
+    git("checkout", "--detach", "origin/main", check=False)
     gone = [p["slug"] for p in passed
             if not os.path.exists(os.path.join(ROOT, "src", "brands", f"{p['slug']}.json"))]
     if gone:
-        # The merge has not reached origin/develop, so the branch's own commit
+        # The merge has not reached origin/main, so the branch's own commit
         # is what still holds these sites; registering from a checkout that has
         # lost them cannot work.
         log("the checkout does not hold what it landed, so it goes back to the branch:", ", ".join(gone))
         git("checkout", "--detach", branch, check=False)
     git("branch", "-D", branch, check=False)
-    release()
 
 
 def wait_live(slugs, minutes=10):

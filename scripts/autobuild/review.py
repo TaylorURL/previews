@@ -307,7 +307,7 @@ def look_all(slugs):
 
 def history():
     """The fixes the review has landed before, newest first."""
-    done = git("log", "origin/develop", "-n", "60", "--format=%b")
+    done = git("log", "origin/main", "-n", "60", "--format=%b")
     lines = [line[len("Review fix: "):] for line in done.stdout.splitlines() if line.startswith("Review fix: ")]
     return lines[:30]
 

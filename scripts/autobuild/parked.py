@@ -9,7 +9,7 @@ and sent the way the scripted run does it.
       google-places-api-key=PLACES_API_KEY \\
       -- python3 -m scripts.autobuild.parked [--batch N] [--limit N] [--dry]
 
-Run from a worktree of the previews repository cut from origin/develop, with
+Run from a worktree of the previews repository cut from origin/main, with
 ROUTINE_DEADLINE_EPOCH saying when it is stopped.
 
 Only the building needs a model, so only the building has one. For each batch
@@ -473,7 +473,7 @@ def finish(items, n, stamp, report):
                                       f"public/brands/{item['slug']}").stdout.strip():
             item["landed"] = False
     # Every letter is written from the brand file as this run built it, before
-    # landing moves the checkout to what develop holds.
+    # landing moves the checkout to what main holds.
     for item in ready:
         item["letter_out"] = letter(item)
     if DRY:
