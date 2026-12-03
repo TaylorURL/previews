@@ -12,8 +12,13 @@ registered.
 
 This builds a throwaway repository with its own bare origin, puts one new site
 into the checkout the way a run's build does, and lands it with gh stood in
-for. Twice: once with the merge going through, once with it
-never reaching main, since the site has to survive both.
+for. Four times, since the site has to survive all of them: the merge going
+through, the merge never reaching main, the pull request behind main until main
+is merged into it, and a merge GitHub refuses once.
+
+The last two are 3 December, when main moved while the morning run built and
+GitHub refused the merge as behind. The refusal raised out of land(), the run
+ended on it, and five sites were built, reviewed and never registered or sent.
 """
 
 import hashlib
@@ -23,6 +28,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import types
 
 from . import pipeline
 
@@ -62,23 +69,44 @@ def scratch():
     return work, bare, tree
 
 
-def land(merge, branch, seen):
+def land(mode, branch, seen):
+    """Lands the one built site with gh standing in for GitHub, answering the
+    way GitHub answers in `mode`. The sleeps go: the behind case waits on
+    `check` the way a run does, and a selftest has no reason to."""
     work, bare, tree = scratch()
     pipeline.ROOT = tree
+    pipeline.time = types.SimpleNamespace(time=time.time, sleep=lambda seconds: None)
+    never = mode == "never"
 
-    def gh(*args):
+    def squash():
+        # What GitHub's squash merge comes to, as far as this test cares:
+        # main holds the branch's files afterwards.
+        sh("git", "update-ref", "refs/heads/main", seen["branch"], cwd=bare)
+        seen["merged"] = True
+
+    def gh(*args, check=True):
         if args[:2] == ("pr", "create"):
             seen["branch"] = sh("git", "rev-parse", branch, cwd=tree)
             return "https://example.invalid/pr/1"
-        if args[:2] == ("pr", "merge") and merge:
-            # What GitHub's squash merge comes to, as far as this test cares:
-            # main holds the branch's files afterwards.
-            sh("git", "update-ref", "refs/heads/main", seen["branch"], cwd=bare)
-            seen["merged"] = True
+        if args[:2] == ("pr", "update-branch"):
+            seen["updated"] = seen.get("updated", 0) + 1
+            return ""
+        if args[:2] == ("pr", "merge") and not never:
+            if mode == "refused" and not seen.get("refused"):
+                # GitHub's refusal, which the run has to come through rather
+                # than end on. Asking again cannot help, so the call that makes
+                # it is the one that handles it.
+                assert not check, "a merge that can be refused is asked with check=False"
+                seen["refused"] = True
+                return None
+            squash()
         if args[:2] == ("pr", "view"):
-            if not merge:
-                return "CLOSED\t"
-            return "MERGED\tSUCCESS" if seen.get("merged") else "OPEN\tSUCCESS"
+            if never:
+                return "CLOSED\t\t"
+            if seen.get("merged"):
+                return "MERGED\t\tSUCCESS"
+            behind = mode == "behind" and not seen.get("updated")
+            return "OPEN\t%s\tSUCCESS" % ("BEHIND" if behind else "CLEAN")
         return ""
 
     pipeline.gh = gh
@@ -86,9 +114,9 @@ def land(merge, branch, seen):
     return work, bare, tree
 
 
-def check(label, merge, branch, expect):
+def check(label, mode, branch, expect, updated=0):
     seen = {}
-    work, bare, tree = land(merge, branch, seen)
+    work, bare, tree = land(mode, branch, seen)
     brand = os.path.join(tree, "src", "brands", "testco.json")
     assert os.path.exists(brand), f"{label}: the brand file is not in the checkout"
     assert open(brand).read() == BRAND, f"{label}: the brand file is not the one the run built"
@@ -98,6 +126,8 @@ def check(label, merge, branch, expect):
     # hashes to what the review stamped.
     assert hashlib.sha256(open(brand, "rb").read()).hexdigest() == \
         hashlib.sha256(BRAND.encode()).hexdigest(), f"{label}: the brand file would fail the review stamp"
+    assert seen.get("updated", 0) == updated, \
+        f"{label}: main was merged into the branch {seen.get('updated', 0)} times, not {updated}"
     head = sh("git", "rev-parse", "HEAD", cwd=tree)
     want = sh("git", "rev-parse", "main", cwd=bare) if expect == "main" else seen["branch"]
     assert head == want, f"{label}: HEAD is {head}, not {expect} ({want})"
@@ -106,9 +136,11 @@ def check(label, merge, branch, expect):
 
 
 def main():
-    check("the merge went through", True, "selftest-land-1", "main")
-    check("the merge never reached main", False, "selftest-land-2", "the branch it built")
-    print("land: both cases pass")
+    check("the merge went through", "merge", "selftest-land-1", "main")
+    check("the merge never reached main", "never", "selftest-land-2", "the branch it built")
+    check("the pull request was behind main", "behind", "selftest-land-3", "main", updated=1)
+    check("the merge was refused once", "refused", "selftest-land-4", "main")
+    print("land: all four cases pass")
     return 0
 
 
