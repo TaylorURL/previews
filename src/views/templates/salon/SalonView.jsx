@@ -80,15 +80,15 @@
  */
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Mail, MapPin, Menu, MessageCircle, Phone, X } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { BrandLogo } from '../components/brands/BrandLogo.jsx';
-import { Facts } from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { StudioCredit } from '../components/studio/StudioCredit.jsx';
-import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
-import { onColor } from './salon/color.js';
-import { SOCIAL } from './salon/icons.jsx';
+import { brandVars, mapsHref, ratingLine, telHref } from '../../../utils/brands/BrandUtility.js';
+import { BrandLogo } from '../../../components/brands/BrandLogo.jsx';
+import { Facts } from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
+import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
+import { onColor } from '../../../templates/salon/color.js';
+import { SOCIAL } from '../../../templates/salon/icons.jsx';
 
 const wrap = 'mx-auto w-full max-w-page px-gutter';
 const pad = 'py-[clamp(4.5rem,10vw,8.5rem)]';
@@ -213,7 +213,7 @@ function Heading({ kicker, title, text, center = false, as: Tag = 'h2', classNam
   );
 }
 
-export default function Salon({ b, path = '' }) {
+export default function SalonView({ b, path = '' }) {
   const [open, setOpen] = useState(false);
   const menuPage = hasMenuPage(b);
   const stylistPage = hasStylistPage(b);

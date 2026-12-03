@@ -89,16 +89,16 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, Clock3, Mail, MapPin, Menu, Phone, Plus, Quote, ShieldCheck, Siren, X } from 'lucide-react';
-import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
-import { BrandLogo } from '../components/brands/BrandLogo.jsx';
-import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
-import { Facts } from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { StudioCredit } from '../components/studio/StudioCredit.jsx';
-import { sourceOf } from '../utils/brands/BrandFactUtility.js';
-import { condensed, gather, headlineSize, heroStyleOf, list, nn, palette, specsOf, split, stateCode } from './industrial/data.js';
-import { groupIcon, highlightIcon, industryIcon } from './industrial/icons.js';
+import { brandVars, displayVars, mapsHref, telHref } from '../../../utils/brands/BrandUtility.js';
+import { BrandLogo } from '../../../components/brands/BrandLogo.jsx';
+import { EnquiryForm } from '../../../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
+import { sourceOf } from '../../../utils/brands/BrandFactUtility.js';
+import { condensed, gather, headlineSize, heroStyleOf, list, nn, palette, specsOf, split, stateCode } from '../../../templates/industrial/data.js';
+import { groupIcon, highlightIcon, industryIcon } from '../../../templates/industrial/icons.js';
 
 const groupsOf = (b) => list(b.groups).filter((g) => g?.slug && g?.title);
 
@@ -1816,7 +1816,7 @@ function ContactPage({ b, g, groups, tel }) {
   );
 }
 
-export default function Industrial({ b, path = '' }) {
+export default function IndustrialView({ b, path = '' }) {
   const tel = telHref(b.phone);
   const groups = groupsOf(b);
   const g = gather(b);

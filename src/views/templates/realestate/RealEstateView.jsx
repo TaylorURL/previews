@@ -20,14 +20,14 @@ import {
   Waves,
   X,
 } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { BrandLogo } from '../components/brands/BrandLogo.jsx';
-import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
-import { Facts } from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { StudioCredit } from '../components/studio/StudioCredit.jsx';
-import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
+import { brandVars, mapsHref, ratingLine, telHref } from '../../../utils/brands/BrandUtility.js';
+import { BrandLogo } from '../../../components/brands/BrandLogo.jsx';
+import { EnquiryForm } from '../../../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
+import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
 
 const U = 'https://images.unsplash.com/';
 const SAMPLE_LISTINGS = [
@@ -85,7 +85,7 @@ function BrandMark({ b, className = '', footer = false }) {
   );
 }
 
-export default function RealEstate({ b }) {
+export default function RealEstateView({ b }) {
   const tel = telHref(b.phone);
   const rating = ratingLine(b);
   const hours = Array.isArray(b.hours) ? b.hours : [];

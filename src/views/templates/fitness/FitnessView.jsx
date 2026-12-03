@@ -1,7 +1,7 @@
-import { BrandLogo } from '../components/brands/BrandLogo.jsx';
-import { Facts } from '../components/facts/Facts.jsx';
-import { StudioCredit } from '../components/studio/StudioCredit.jsx';
-import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
+import { BrandLogo } from '../../../components/brands/BrandLogo.jsx';
+import { Facts } from '../../../components/facts/Facts.jsx';
+import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
+import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
 /**
  * FITNESS - a gym or group-training studio, drawn dark: a near-black ground,
  * the brand color as the one bright accent, oversized condensed capitals.
@@ -110,10 +110,10 @@ import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
  */
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Menu, Phone, X } from 'lucide-react';
-import { brandVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
-import { hotColor, onColor } from './fitness/color.js';
-import { Btn, cut, display, hot, onPrimary, solid, weekOf, wrap } from './fitness/ui.jsx';
-import { ClassPage, ClassesPage, CoachesPage, ContactPage, HomePage, MembershipPage, SchedulePage } from './fitness/pages.jsx';
+import { brandVars, mapsHref, telHref } from '../../../utils/brands/BrandUtility.js';
+import { hotColor, onColor } from '../../../templates/fitness/color.js';
+import { Btn, cut, display, hot, onPrimary, solid, weekOf, wrap } from '../../../templates/fitness/ui.jsx';
+import { ClassPage, ClassesPage, CoachesPage, ContactPage, HomePage, MembershipPage, SchedulePage } from '../../../templates/fitness/pages.jsx';
 
 const DARK = { bg: '#0b0b0c', panel: '#141416', line: '#26262a', ink: '#f4f4f1', muted: '#a3a3a8' };
 
@@ -397,7 +397,7 @@ function Footer({ b, nav, ctx }) {
   );
 }
 
-export default function Fitness({ b, path = '' }) {
+export default function FitnessView({ b, path = '' }) {
   const classes = classList(b);
   const week = weekOf(b);
   const tiers = Array.isArray(b.membership?.tiers) ? b.membership.tiers : [];

@@ -67,11 +67,11 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, Clock, ExternalLink, Mail, MapPin, Menu, Phone, Plus, X } from 'lucide-react';
-import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
-import { luminance } from '../utils/colors/ColorUtility.js';
-import { BrandLogo } from '../components/brands/BrandLogo.jsx';
-import { Motif, TypeGround } from '../components/brands/Motif.jsx';
-import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
+import { brandVars, displayVars, mapsHref, telHref } from '../../../utils/brands/BrandUtility.js';
+import { luminance } from '../../../utils/colors/ColorUtility.js';
+import { BrandLogo } from '../../../components/brands/BrandLogo.jsx';
+import { Motif, TypeGround } from '../../../components/brands/Motif.jsx';
+import { EnquiryForm } from '../../../components/enquiries/EnquiryForm.jsx';
 import {
   Credentials,
   Facts,
@@ -80,10 +80,10 @@ import {
   Owner,
   PhoneLines,
   Steps,
-} from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { RatingBadge, Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { StudioCredit } from '../components/studio/StudioCredit.jsx';
+} from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { RatingBadge, Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
 import {
   credentialsOf,
   extraPhonesOf,
@@ -96,9 +96,9 @@ import {
   sourceOf,
   stepsOf,
   toneOf,
-} from '../utils/brands/BrandFactUtility.js';
-import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
-import { iconFor } from './professional/icons.js';
+} from '../../../utils/brands/BrandFactUtility.js';
+import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
+import { iconFor } from '../../../templates/professional/icons.js';
 
 const KIND = {
   insurance: { cta: 'Get a Quote', affiliations: 'Carriers we represent', talk: 'an agent', credentials: 'Licensed and appointed' },
@@ -1840,7 +1840,7 @@ function Footer({ b, nav, tel }) {
 
 /* -------------------------------------------------------------------- root */
 
-export default function Professional({ b, path = '' }) {
+export default function ProfessionalView({ b, path = '' }) {
   const k = { ...(KIND[b.kind] || KIND.insurance), ...(b.talk ? { talk: b.talk } : {}) };
   const ctaLabel = b.cta?.label || k.cta;
   const tel = telHref(b.phone);

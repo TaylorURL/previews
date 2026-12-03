@@ -794,7 +794,7 @@ def _build(prospect, root, slug, known):
                 item["icon"] = icon
             items.append(item)
         # The grid draws its services as cards unless most have no line of
-        # their own (ServiceGrid in Professional.jsx), and a name alone among
+        # their own (ServiceGrid in ProfessionalView.jsx), and a name alone among
         # described cards is a card with nothing under its title; it is left out.
         if sum(1 for item in items if not item["text"]) * 2 < len(items):
             items = [item for item in items if item["text"]]

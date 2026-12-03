@@ -125,17 +125,17 @@
  *   facts              As Facts.jsx, above the home page's footer
  */
 import { Check, Clock3, Mail, MapPin, Phone, ShieldCheck, Siren } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { Facts } from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
-import { EmergencyStrip, Footer, Header, LineStrip, MobileBar } from './outdoor/Chrome.jsx';
-import Gallery from './outdoor/Gallery.jsx';
-import { HomeHero, PageHero } from './outdoor/Hero.jsx';
-import { AboutBlock, ClosingBand, Estimate, EstimateForm, Faqs, Promo, Reviews, Services, Steps } from './outdoor/Sections.jsx';
-import { Actions, Eyebrow, Unbroken, WithArrow, h2, lead, pad, wrap } from './outdoor/ui.jsx';
-import { areaOf, askOf, contrast, darkActionOf, deepOf, galleryOf, groupsOf, list, onColor, phonesOf } from './outdoor/util.js';
+import { brandVars, mapsHref, ratingLine, telHref } from '../../../utils/brands/BrandUtility.js';
+import { Facts } from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
+import { EmergencyStrip, Footer, Header, LineStrip, MobileBar } from '../../../templates/outdoor/Chrome.jsx';
+import Gallery from '../../../templates/outdoor/Gallery.jsx';
+import { HomeHero, PageHero } from '../../../templates/outdoor/Hero.jsx';
+import { AboutBlock, ClosingBand, Estimate, EstimateForm, Faqs, Promo, Reviews, Services, Steps } from '../../../templates/outdoor/Sections.jsx';
+import { Actions, Eyebrow, Unbroken, WithArrow, h2, lead, pad, wrap } from '../../../templates/outdoor/ui.jsx';
+import { areaOf, askOf, contrast, darkActionOf, deepOf, galleryOf, groupsOf, list, onColor, phonesOf } from '../../../templates/outdoor/util.js';
 
 /** The pages beyond home: one per service group, about, contact. */
 export function pages(b) {
@@ -599,7 +599,7 @@ function highlightOn(brand, deep, min = 4.5) {
 
 const disc = (ink) => (ink === '#fff' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.09)');
 
-export default function Outdoor({ b, path = '' }) {
+export default function OutdoorView({ b, path = '' }) {
   const groups = groupsOf(b);
   const group = groups.find((g) => g.slug === path);
   const page = group ? 'group' : path === 'about' && b.about ? 'about' : path === 'contact' ? 'contact' : 'home';

@@ -148,15 +148,15 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { BrandLogo } from '../components/brands/BrandLogo.jsx';
-import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
-import { Facts } from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { StudioCredit } from '../components/studio/StudioCredit.jsx';
-import { hexOr } from '../utils/colors/ColorUtility.js';
-import { onColor } from './printing/color.js';
+import { brandVars, mapsHref, ratingLine, telHref } from '../../../utils/brands/BrandUtility.js';
+import { BrandLogo } from '../../../components/brands/BrandLogo.jsx';
+import { EnquiryForm } from '../../../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
+import { hexOr } from '../../../utils/colors/ColorUtility.js';
+import { onColor } from '../../../templates/printing/color.js';
 
 const CATEGORY_ICONS = {
   card: IdCard,
@@ -1548,7 +1548,7 @@ function Contact({ b, tel }) {
   );
 }
 
-export default function Printing({ b, path = '' }) {
+export default function PrintingView({ b, path = '' }) {
   const tel = telHref(b.phone);
   const cats = list(b.categories).filter((c) => c.slug && c.title);
   const category = path.startsWith('products/') ? cats.find((c) => `products/${c.slug}` === path) : null;

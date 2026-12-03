@@ -122,7 +122,7 @@ REVIEW_SCHEMA = {
 
 FIX_PROMPT = """You are fixing faults the studio's review found on preview websites built with the `{template}` \
 template of this repository (a Vite and React site; each business is a brand file in src/brands/<slug>.json drawn \
-by src/templates/; the builder that writes brand files from a business's own website is scripts/autobuild/).
+by src/views/templates/; the builder that writes brand files from a business's own website is scripts/autobuild/).
 
 The faults, each with the screenshot it was seen in (open them with Read):
 
@@ -130,7 +130,7 @@ The faults, each with the screenshot it was seen in (open them with Read):
 
 Fix each where it comes from, so it cannot come back for any business:
 - A fault from the design or code (source "template") is fixed in the template, its parts under \
-src/templates/, the shared components (src/components/, src/services/, src/utils/) or the build's rules \
+src/views/templates/, the shared components (src/components/, src/services/, src/utils/) or the build's rules \
 (scripts/autobuild/compose.py, build.py, images.py, logo.py). Fix the cause for every business on the \
 template, not the one site.
 - A fault in one business's own material (source "business") is fixed in the builder rule that let it \

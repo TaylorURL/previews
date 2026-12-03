@@ -101,13 +101,13 @@
  */
 
 import { ArrowRight, Check, Clock, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { Facts } from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { CtaBand, Footer, Header, HoursStrip, HoursToday, MobileBar, useToday } from './autorepair/chrome.jsx';
-import { liftOn, onColor } from './autorepair/color.js';
-import { AppointmentForm, QuickBook } from './autorepair/forms.jsx';
+import { brandVars, mapsHref, ratingLine, telHref } from '../../../utils/brands/BrandUtility.js';
+import { Facts } from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { CtaBand, Footer, Header, HoursStrip, HoursToday, MobileBar, useToday } from '../../../templates/autorepair/chrome.jsx';
+import { liftOn, onColor } from '../../../templates/autorepair/color.js';
+import { AppointmentForm, QuickBook } from '../../../templates/autorepair/forms.jsx';
 import {
   Eyebrow,
   cardTitle,
@@ -121,7 +121,7 @@ import {
   pad,
   solid,
   wrap,
-} from './autorepair/ui.jsx';
+} from '../../../templates/autorepair/ui.jsx';
 
 const DEFAULTS = { panel: '#1f262d', surface: '#eef0f2', line: '#d6dadf', muted: '#5c6670' };
 const num = (i) => String(i + 1).padStart(2, '0');
@@ -821,7 +821,7 @@ function AppointmentPage({ b, tel, today }) {
 
 /* ------------------------------------------------------------------- root */
 
-export default function AutoRepair({ b, path = '' }) {
+export default function AutoRepairView({ b, path = '' }) {
   const tel = telHref(b.phone);
   const today = useToday();
   const brand = { ...DEFAULTS, accent: b.brand.primary, ...b.brand };

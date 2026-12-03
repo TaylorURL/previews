@@ -116,17 +116,17 @@ import {
   Stethoscope,
   X,
 } from 'lucide-react';
-import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
-import { BrandLogo } from '../components/brands/BrandLogo.jsx';
-import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
-import { Facts } from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { StudioCredit } from '../components/studio/StudioCredit.jsx';
-import { phonesOf } from '../utils/brands/BrandFactUtility.js';
-import { Backdrop, MapArt, Orbit } from './health/art.jsx';
-import { highlightIcon, kindIcon, treatmentIcon } from './health/icons.jsx';
-import { isDoctor, labelCase, list, opening, openDays, palette, paras, welcomesNew } from './health/util.js';
+import { brandVars, displayVars, mapsHref, telHref } from '../../../utils/brands/BrandUtility.js';
+import { BrandLogo } from '../../../components/brands/BrandLogo.jsx';
+import { EnquiryForm } from '../../../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
+import { phonesOf } from '../../../utils/brands/BrandFactUtility.js';
+import { Backdrop, MapArt, Orbit } from '../../../templates/health/art.jsx';
+import { highlightIcon, kindIcon, treatmentIcon } from '../../../templates/health/icons.jsx';
+import { isDoctor, labelCase, list, opening, openDays, palette, paras, welcomesNew } from '../../../templates/health/util.js';
 
 const KIND = {
   dental: { cta: 'Request an Appointment', menu: 'Treatments', care: 'Dental care', talk: 'our front desk', credentials: 'Memberships and credentials' },
@@ -1902,7 +1902,7 @@ function Footer({ b, k, nav, tel }) {
 
 /* -------------------------------------------------------------------- root */
 
-export default function Health({ b, path = '' }) {
+export default function HealthView({ b, path = '' }) {
   const k = KIND[b.kind] || KIND.dental;
   const ctaLabel = labelCase(b.cta?.label || k.cta);
   const tel = telHref(b.phone);

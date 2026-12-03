@@ -135,10 +135,10 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { brandVars, displayVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { BrandLogo } from '../components/brands/BrandLogo.jsx';
-import { Motif, TypeGround } from '../components/brands/Motif.jsx';
-import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
+import { brandVars, displayVars, mapsHref, ratingLine, telHref } from '../../../utils/brands/BrandUtility.js';
+import { BrandLogo } from '../../../components/brands/BrandLogo.jsx';
+import { Motif, TypeGround } from '../../../components/brands/Motif.jsx';
+import { EnquiryForm } from '../../../components/enquiries/EnquiryForm.jsx';
 import {
   Credentials,
   Facts,
@@ -147,10 +147,10 @@ import {
   Owner,
   PhoneLines,
   Steps,
-} from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { RatingBadge, ReviewQuotes, Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { StudioCredit } from '../components/studio/StudioCredit.jsx';
+} from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { RatingBadge, ReviewQuotes, Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
 import {
   credentialsOf,
   extraPhonesOf,
@@ -163,8 +163,8 @@ import {
   stepsOf,
   telling,
   toneOf,
-} from '../utils/brands/BrandFactUtility.js';
-import { onCharcoal, onColor, townId } from './roofing/color.js';
+} from '../../../utils/brands/BrandFactUtility.js';
+import { onCharcoal, onColor, townId } from '../../../templates/roofing/color.js';
 
 const GROUPS = [
   ['residential', 'Residential'],
@@ -2119,7 +2119,7 @@ function keepQuery(event) {
   window.location.href = `${window.location.pathname}?${query}${hash ? `#${hash}` : ''}`;
 }
 
-export default function Roofing({ b, path = '' }) {
+export default function RoofingView({ b, path = '' }) {
   const tel = telHref(b.phone);
   const rating = ratingLine(b);
   const services = servicesOf(b);

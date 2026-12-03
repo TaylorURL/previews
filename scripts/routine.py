@@ -118,8 +118,8 @@ INDUSTRY = {
 
 def templates():
     """The templates this checkout can draw, by the name a brand file uses."""
-    folder = os.path.join(HERE, "..", "src", "templates")
-    return {name[:-4].lower() for name in os.listdir(folder) if name.endswith(".jsx")}
+    folder = os.path.join(HERE, "..", "src", "views", "templates")
+    return {name for name in os.listdir(folder) if os.path.isdir(os.path.join(folder, name))}
 
 
 def key():

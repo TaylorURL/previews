@@ -176,16 +176,16 @@
  * social links and the enquiry form.
  */
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChefHat, Clock, Mail, MapPin, Navigation, Phone, ShoppingBag, Store, Truck, UtensilsCrossed } from 'lucide-react';
-import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
-import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
-import { Facts } from '../components/facts/Facts.jsx';
-import { Img } from '../components/images/Img.jsx';
-import { Stars } from '../components/reviews/ReviewQuotes.jsx';
-import { Band, CallLabel, Footer, Header, MobileBar } from './restaurant/chrome.jsx';
-import { hexOr, liftOn, mix, onColor, readable } from './restaurant/color.js';
-import { useToday } from './restaurant/hours.js';
-import { featuredOf, list, paragraphs, priceOf, sectionsOf } from './restaurant/menu.js';
-import { Eyebrow, HoursTable, Socials, Tags, away, ghost, h2, hasSocial, label, outline, pad, solid, wrap } from './restaurant/ui.jsx';
+import { brandVars, displayVars, mapsHref, telHref } from '../../../utils/brands/BrandUtility.js';
+import { EnquiryForm } from '../../../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../../../components/facts/Facts.jsx';
+import { Img } from '../../../components/images/Img.jsx';
+import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
+import { Band, CallLabel, Footer, Header, MobileBar } from '../../../templates/restaurant/chrome.jsx';
+import { hexOr, liftOn, mix, onColor, readable } from '../../../templates/restaurant/color.js';
+import { useToday } from '../../../templates/restaurant/hours.js';
+import { featuredOf, list, paragraphs, priceOf, sectionsOf } from '../../../templates/restaurant/menu.js';
+import { Eyebrow, HoursTable, Socials, Tags, away, ghost, h2, hasSocial, label, outline, pad, solid, wrap } from '../../../templates/restaurant/ui.jsx';
 
 const hasAbout = (b) => Boolean(b.about?.title && paragraphs(b.about.text).length);
 const offersCatering = (b) => Boolean(b.catering?.text || b.serviceOptions?.catering);
@@ -809,7 +809,7 @@ function ContactPage({ b, tel, today }) {
 
 /* ------------------------------------------------------------------- root */
 
-export default function Restaurant({ b, path = '' }) {
+export default function RestaurantView({ b, path = '' }) {
   const today = useToday();
   const tel = telHref(b.phone);
   const sections = sectionsOf(b);

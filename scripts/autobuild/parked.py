@@ -128,11 +128,12 @@ def deadline():
 
 
 def template_file(template):
-    """The template's file, matched without case: `hvac` is Hvac.jsx, `autorepair` AutoRepair.jsx."""
-    for name in os.listdir(os.path.join(ROOT, "src", "templates")):
-        if name.lower() == f"{template}.jsx":
-            return name
-    return f"{template}.jsx"
+    """The template's view under src/views/templates/: `hvac` is hvac/HVACView.jsx."""
+    folder = os.path.join(ROOT, "src", "views", "templates", template)
+    for name in os.listdir(folder) if os.path.isdir(folder) else []:
+        if name.endswith("View.jsx"):
+            return f"{template}/{name}"
+    return f"{template}/{template}.jsx"
 
 
 def fill(name, values):
