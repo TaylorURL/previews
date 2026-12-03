@@ -1,7 +1,5 @@
-/**
- * The social marks lucide no longer carries, drawn as plain outlines so they
- * sit beside its icons at the same weight.
- */
+/** The social marks lucide no longer carries, drawn as plain outlines to match its icons'
+ * weight. */
 const base = {
   fill: 'none',
   stroke: 'currentColor',
