@@ -1,8 +1,5 @@
-// Draws an SVG logo as a PNG on nothing, for a machine with no rsvg-convert.
-// The same Chromium the layout check opens does the drawing, so an SVG reads
-// the way a browser would show it.
-//
-//   node scripts/services/images/ImageRasterService.mjs <in.svg> <out.png> <width>
+// Draws an SVG logo as a PNG on a machine with no rsvg-convert, in the layout check's Chromium.
+// node scripts/services/images/ImageRasterService.mjs <in.svg> <out.png> <width>
 
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
