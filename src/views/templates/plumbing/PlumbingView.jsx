@@ -186,11 +186,8 @@ function Hero({ b, tel, rating }) {
       <div
         className={`${wrap} flex min-h-[min(78vh,700px)] items-center pb-16 sm:pb-20 lg:py-24 ${b.hero.image ? 'flex-col lg:flex-row lg:gap-16 xl:gap-24' : 'gap-16 pt-14 xl:gap-24'}`}
       >
-        {/* On a phone the photo is shown whole above the words; from lg up it stands in its own shape
-            in the right column, level with them. A tall phone hero drawn from a wide photo showed a
-            sliver of it blown up past its pixels, and set behind the words on a wide screen it was
-            cut to a band through its middle, enlarged, with whatever stood at its left showing
-            through the headline. */}
+        {/* Phone: the photo whole above the words. From lg up it keeps its shape in the
+           right column; set behind the words it was cropped and blown up. */}
         {b.hero.image && (
           <div className="-mx-gutter min-w-0 self-stretch lg:order-last lg:mx-0 lg:flex-1 lg:self-center">
             <Img
@@ -433,12 +430,8 @@ export default function PlumbingView({ b }) {
           <div
             className={b.band.image ? 'grid lg:grid-cols-2 lg:items-center lg:gap-x-16' : 'grid items-center lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-20'}
           >
-            {/* As in the hero: on a phone the photo is a strip above the words, because this band
-                runs tall with every town in it and a wide photo stretched behind all of it softens.
-                On a wide screen it stands in its own shape in the right column level with the heading,
-                and the towns run the full width below both. Set against the whole band, beside the
-                towns too, it either blew a landscape photo up twice over or, kept to its shape,
-                floated in an empty green half. */}
+            {/* Phone: a strip above the words, since this tall band would blur a stretched
+               photo. From lg up it keeps its shape beside the heading. */}
             {b.band.image && (
               <div className="-mx-gutter min-w-0 lg:col-start-2 lg:row-start-1 lg:mx-0">
                 <Img
