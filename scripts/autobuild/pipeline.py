@@ -107,6 +107,9 @@ def park(row, reason):
         f"outreach_prospects?id=eq.{row['id']}",
         {"preview_parked_at": datetime.now(timezone.utc).isoformat(), "preview_park_reason": reason[:500]},
         prefer="return=minimal",
+        # Fixed values settled before the call, so parking the same business
+        # twice parks it once.
+        repeatable=True,
     )
 
 
