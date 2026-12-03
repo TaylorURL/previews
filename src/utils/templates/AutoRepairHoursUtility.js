@@ -1,7 +1,4 @@
-/**
- * Reading the hours rows of a brand file - [["Mon – Fri", "7:30 AM – 6 PM"], ...] -
- * as days of the week, so a page can say what today's hours are.
- */
+/** Reads a brand file's hours rows (["Mon – Fri", "7:30 AM – 6 PM"]) as days of the week. */
 
 const KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 export const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
