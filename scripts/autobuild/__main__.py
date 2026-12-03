@@ -26,7 +26,7 @@ def ssr():
     out = os.path.join(ROOT, ".autobuild", "ssr")
     # Vite has been seen to die on a signal under memory pressure; once more is enough.
     for attempt in range(3):
-        done = subprocess.run(["npx", "vite", "build", "--ssr", "src/entry-server.jsx", "--outDir", out, "--logLevel", "error"],
+        done = subprocess.run(["npx", "vite", "build", "--ssr", "src/EntryServer.jsx", "--outDir", out, "--logLevel", "error"],
                               cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
         if done.returncode == 0:
             break

@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 const DIST = 'dist';
 const SSR = 'node_modules/.previews-ssr';
 const shell = readFileSync(join(DIST, 'index.html'), 'utf8');
-const { render, pathsOf, SLUGS, SAMPLES } = await import(pathToFileURL(join(process.cwd(), SSR, 'entry-server.js')).href);
+const { render, pathsOf, SLUGS, SAMPLES } = await import(pathToFileURL(join(process.cwd(), SSR, 'EntryServer.js')).href);
 
 const escape = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

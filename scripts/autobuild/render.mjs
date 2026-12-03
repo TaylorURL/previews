@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const [ssr, ...slugs] = process.argv.slice(2);
-const { renderBrand, pathsFor } = await import(pathToFileURL(join(ssr, 'entry-server.js')).href);
+const { renderBrand, pathsFor } = await import(pathToFileURL(join(ssr, 'EntryServer.js')).href);
 const LEFTOVER = /\bundefined\b|\bNaN\b|\[object Object\]|\bnull\b(?![-\w])/;
 const out = {};
 for (const slug of slugs) {
