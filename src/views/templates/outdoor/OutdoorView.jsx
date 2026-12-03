@@ -153,8 +153,6 @@ function lowered(title, b) {
   return out;
 }
 
-/* -------------------------------------------------------------------- home */
-
 function Home({ b, groups }) {
   const { photos, spare } = galleryOf(b);
   const ask = askOf(b);
@@ -193,8 +191,6 @@ function Home({ b, groups }) {
     </>
   );
 }
-
-/* ------------------------------------------------------------- group pages */
 
 function GroupPage({ b, groups, group }) {
   const services = list(group.services).filter((s) => s?.title);
@@ -333,8 +329,6 @@ function GroupPage({ b, groups, group }) {
     </>
   );
 }
-
-/* -------------------------------------------------------------------- about */
 
 function AboutPage({ b, groups }) {
   const about = b.about;
@@ -477,8 +471,6 @@ function AboutPage({ b, groups }) {
   );
 }
 
-/* ------------------------------------------------------------------ contact */
-
 function ContactPage({ b, groups }) {
   const ask = askOf(b);
   const hours = list(b.hours);
@@ -574,8 +566,6 @@ function ContactPage({ b, groups }) {
   );
 }
 
-/* --------------------------------------------------------------------- root */
-
 /** The brand's main color darkened until it reads as text on white. */
 function textShade(hex) {
   let c = hex;
@@ -583,10 +573,8 @@ function textShade(hex) {
   return c;
 }
 
-/**
- * The headline's second half on the dark ground: the accent or main color where it reads there, lifted toward white until it does.
- * Over a photo the shade lets the photo through, so the ground is lighter and as green as the garden; there `min` is raised.
- */
+/** The headline's second half on the dark ground: accent or main color, lifted toward white
+ * until it reads. Over a photo the ground is lighter, so `min` is raised there. */
 function highlightOn(brand, deep, min = 4.5) {
   for (const base of [brand.accent, brand.primary].map((v) => hexOr(v, null)).filter(Boolean)) {
     for (const lift of [0, 0.2, 0.4]) {
