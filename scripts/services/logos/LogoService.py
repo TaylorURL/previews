@@ -1,34 +1,5 @@
-"""A business's logo, made to sit on the page the way it sits on their own.
-
-    prepare(image) -> (logo, placement)   or raises Unfit(reason)
-
-A logo arrives one of three ways. Drawn on nothing (an SVG or a PNG with
-alpha), it keeps its transparency and goes on whichever ground it reads on, a
-white header or a dark one, unless it is a flat plate with its name knocked
-out through it, which is a flat ground of its own. Drawn on a flat color (the usual JPEG on white, a
-gold mark on a black square), the color is cut away from the edges inward with
-a tolerance, the soft edge left by anti-aliasing is turned back into
-transparency rather than a halo, and the header takes that same color, so the
-mark sits as it was designed and never in a box. Drawn on a photograph or a
-pattern, nothing clean can be cut out or matched, and the logo is refused.
-
-A logo is also refused when it is too small to draw at its header size without
-being enlarged, when its edges are soft, or when too little of it stands out
-from the ground it would sit on. A business with no logo that passes is parked
-rather than shown with a bad one.
-
-`placement` is what the brand file carries: logoWidth and logoHeight (the size
-the header draws it, in CSS px), logoRatio, logoGround (the ground the mark was
-drawn for), and logoReads (how much of the mark survives on grays from black
-to white).
-
-A logo is never boxed and never decides the page's colors. The template keeps
-its own header and footer, and the site draws the mark on whatever ground it
-lands on: in its own colors where enough of it survives there (logoReads lets
-the page work that out for any ground), and otherwise as a one-color cut of it
-(logo-mono.webp, written by `write`) painted in the ink of that spot, white on
-a dark footer and the page's own ink on a light header.
-"""
+"""Makes a business's logo fit the page: cuts away a flat background, refuses one on a photo,
+too small or blurry, and records its size and how well it shows on each ground."""
 
 import numpy as np
 from PIL import Image
@@ -36,9 +7,8 @@ from PIL import Image
 DARK_GROUND = (20, 24, 31)
 WHITE = (255, 255, 255)
 
-# The flood that finds the ground: anything this close to the ground color and
-# touching the edge through such pixels is ground; anything very close to it
-# anywhere (the inside of an O) is ground too.
+# The fill that finds the ground: pixels this close to its color and linked to the edge are
+# ground, and so is anything very close to it anywhere (the inside of an O).
 LOOSE = 38.0
 STRICT = 12.0
 
@@ -47,9 +17,8 @@ SOURCE_OVER_DRAWN = 1.1
 # Edge sharpness: the steepest edges against the logo's own contrast. A crisp
 # mark changes over a pixel or two; one blown up from a thumbnail over four.
 EDGE_MIN = 0.42
-# Share of the mark's outline that must stand out from the ground it sits on.
-# The outline, not every pixel: a navy ring around a white disc reads on a
-# white page, and a white wordmark beside a navy icon does not.
+# Share of the mark's outline that must stand out from its ground. The outline, not every
+# pixel: a navy ring round a white disc still shows on a white page.
 LEGIBLE_SHARE = 0.6
 LEGIBLE_RATIO = 1.8
 
@@ -58,16 +27,13 @@ class Unfit(Exception):
     """A logo that cannot be shown cleanly, and why."""
 
 
-# A strip of words set apart above or below the rest of the mark (a tagline
-# under the name) is drawn at least this tall, so its letters read, up to the
-# height a badge is drawn at. A run of rows thinner than RULE_SHARE of the mark
-# is a rule, not words.
+# A line of words set apart above or below the mark is drawn at least this tall so it can be
+# read. A band thinner than RULE_SHARE of the mark is a rule, not words.
 STRIP_MIN = 14
 STRIP_MOST = 74
 RULE_SHARE = 0.05
-# A badge's name is set small inside it, often over its picture (a red name
-# across a map and a skyline), so it is drawn up to this tall where its file
-# holds the pixels, and never under 74.
+# A badge's name is small inside it, so the badge is drawn up to this tall when its file has
+# the pixels, and never under 74.
 BADGE_MOST = 84
 # A long wordmark ("SCOTT SINGLETON FINCHER" across eight times its height) is
 # drawn this tall where it fits this wide.
@@ -83,13 +49,8 @@ def _runs(ink):
 
 
 def strip_share(arr):
-    """The share of the mark's height its thinnest strip of words takes, where
-    clear rows part the mark into strips; 1 for a mark in one piece. Lines of
-    words stacked beside a symbol (a tagline under the name, next to a badge)
-    are parted only on their own side, so each half of the mark is read too,
-    where it stacks three strips or more (not one word and the dot of an i),
-    or holds one line of words alone beside a tall symbol (a thin name beside
-    a bird that spans the mark)."""
+    """The share of the mark's height its thinnest line of words takes, where clear rows split
+    it into lines; 1 for a mark in one piece."""
     ink = arr[..., 3] > 32
     half = ink.shape[1] // 2
     runs = _runs(ink)
@@ -102,12 +63,8 @@ def strip_share(arr):
 
 
 def drawn_size(ratio, strip=1.0, most=None):
-    """The size the header draws a logo of this shape, in CSS px: wordmarks
-    lower and wider, badges taller so the name inside them reads, a mark with
-    a thin strip of words taller so the strip reads (never past `most`, the
-    file's own height), nothing past 260 across. A long wordmark held to 260
-    across would be drawn too low for its thin letters to read, so it runs on
-    to LONG_MOST across to stay LONG_LOW tall (never past `most`)."""
+    """The header size for a logo of this shape, in CSS px: wordmarks low and wide, badges
+    taller so names read. Never past `most` high or 260 wide (LONG_MOST if long)."""
     height = 48 if ratio >= 3.2 else 58 if ratio >= 1.6 else max(74, min(BADGE_MOST, most or BADGE_MOST))
     height = max(height, min(STRIP_MIN / strip, STRIP_MOST, most or STRIP_MOST))
     width = height * ratio
@@ -130,10 +87,8 @@ def _border(arr, width=2):
     ])
 
 
-# A pattern drawn in tints of its ground (contour lines across a navy square)
-# leaves most of the edge the ground's color, but its faint lines cross the
-# edge again and again, where a mark run out to the edge crosses it a few times
-# and in solid ink. Past this many faint crossings the ground is a pattern.
+# A pattern in tints of its ground crosses the edge many times in faint lines; a real mark
+# crosses it a few times in solid ink. Past this many, it is a pattern.
 PATTERN_CROSSINGS = 8
 
 
@@ -170,17 +125,15 @@ def ground_of(arr):
     near = dist <= 28
     if near.mean() >= 0.8:
         return "solid", tuple(float(v) for v in middle)
-    # A flat ground the mark runs out to the edge of (a black roofline across
-    # a yellow square): most of the edge is the ground, and the rest is ink
-    # far from it rather than the in-between colors a photograph's edge has.
+    # A flat ground the mark runs out to (a roofline across a yellow square): most of the edge is
+    # ground and the rest is solid ink, not the in-between colors of a photo's edge.
     if near.mean() >= 0.55 and ((dist > 28) & (dist < 90)).mean() < 0.08:
         return "solid", tuple(float(v) for v in middle)
     return "busy", None
 
 
-# A mark drawn on nothing can still bring a ground of its own: a flat plate
-# filling its own bounds, the name knocked out through it to show the page it
-# was drawn for. At least this much of its outer ring is opaque and one color.
+# A see-through mark can still bring its own ground: a flat plate with the name cut through it.
+# At least this much of its outer ring is solid and one color.
 PLATE_RING = 0.95
 # And at least this much of it is solid: a thin frame drawn round a name is
 # one color all round its ring too, but it is a line, not a plate.
@@ -188,11 +141,8 @@ PLATE_FILL = 0.5
 
 
 def _plate(arr):
-    """A transparent mark that is a flat plate with its name knocked out
-    through it, as the flat ground it is: the holes filled with the ink they
-    were cut to show (dark through a light plate, white through a dark one), so
-    the plate is cut away like any flat ground and the name stays. The filled
-    mark and the plate's color, or None when the mark is no plate."""
+    """A see-through plate with its name cut through: the holes are filled with the ink they
+    showed, so the plate is cut away and the name stays. None if it is no plate."""
     alpha = arr[..., 3]
     # The plate's solid body, not the soft rim its edge leaves where a ground
     # was cut from round it (a red badge on a white square).
@@ -243,9 +193,8 @@ def cut_ground(arr, ground):
         count = now
     gone = reached | (dist <= STRICT)
 
-    # Colour to alpha on the two pixels around the cut: an edge pixel is part
-    # ground and part ink, so its alpha is how far it has moved from the ground
-    # and its color is the ink it was mixed with.
+    # Color to alpha on the two pixels round the cut: an edge pixel's alpha is how far it is from
+    # the ground, and its color is the ink it was mixed with.
     band = _grow(_grow(gone)) & ~gone
     p = rgb / 255
     b = bg / 255
@@ -264,9 +213,8 @@ def cut_ground(arr, ground):
     return out.astype(np.uint8)
 
 
-# A line no thicker than this along the picture's edge, set apart from the mark
-# by clear rows or columns, is a seam the ground was cropped or scaled with (a
-# lighter edge row on a navy square), not ink, and is cut away with the ground.
+# A line this thin along the picture's edge, apart from the mark, is a seam from cropping or
+# scaling, not ink, and is cut away with the ground.
 SEAM = 3
 
 
@@ -288,23 +236,15 @@ def _seams(arr):
     return arr
 
 
-# A dotted or dashed line drawn round the whole mark, no thicker than SEAM and
-# set apart from it by clear rows and columns, is the box a page editor draws
-# round a picture of a name, not ink: it is cut away with the faint patch it
-# held, so the mark is trimmed to itself. A side inked along more than
-# FRAME_BROKEN of its length is a solid frame, and is left to _keyline; one
-# inked along less than FRAME_SPAN is not a line.
+# A dotted or dashed box round the mark, no thicker than SEAM, is an editor's frame and is
+# cut away. Over FRAME_BROKEN inked it is solid; under FRAME_SPAN it is no line.
 FRAME_SPAN = 0.3
 FRAME_BROKEN = 0.9
 
 
 def _keyline(arr):
-    """The logo without a thin box drawn round it in one line. A line no
-    thicker than SEAM (twice that with its soft edges) running round the whole
-    mark in one piece, clear of it, sits the mark in a box on the header rather
-    than on it, solid or broken where a word is set into a side (INSURANCE in
-    the foot of the box), so long as each side runs FRAME_SPAN of its length.
-    A frame thicker than that is the design's own, and is kept."""
+    """The logo without a thin box drawn round it (solid, or broken by a word), so it sits on
+    the header, not in a box. A thicker frame is part of the design and is kept."""
     ink = arr[..., 3] > 8
     rows, cols = np.flatnonzero(ink.any(axis=1)), np.flatnonzero(ink.any(axis=0))
     if len(rows) <= 4 * SEAM or len(cols) <= 4 * SEAM:
@@ -384,10 +324,8 @@ def _luminance(rgb):
     return 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
 
 
-# A strip of words set apart by clear rows at the top or foot of the mark (a
-# tagline in pale gray under the name) whose strongest ink stands less than this
-# contrast ratio from the ground it was drawn for cannot be read at the size a
-# header draws it, and is cut away, so the mark is trimmed and sized without it.
+# A line of words at the top or foot of the mark whose ink is below this contrast with its
+# ground cannot be read at header size, so it is cut away before sizing.
 FAINT_RATIO = 3.0
 
 
@@ -416,16 +354,8 @@ def _faint_strips(arr, ground):
     return arr
 
 
-# A strip of words at the foot of the mark that would still be drawn shorter
-# than this, once the mark is drawn as tall as its header allows (a two-line
-# tagline under a badge, each line a tenth of it), is a smudge at that size,
-# and is cut away, so the rest of the mark is sized and drawn without it. It is
-# the height a strip is drawn at to read (STRIP_MIN): a tagline the header
-# cannot draw that tall (held to STRIP_MOST) is cut, not set as a fuzzy line.
-# The strip at the top is never cut: it is where the name sits (a thin
-# 'COASTLINE' over 'MARINE' and a swoosh), and the mark without it is a picture
-# with no name; it is kept and the mark drawn taller so it reads, or refused as
-# too small to.
+# A line of words at the foot that would still draw shorter than STRIP_MIN at full header
+# height is a smudge and is cut. The top line holds the name and is never cut.
 STRIP_READS = STRIP_MIN
 
 
@@ -452,15 +382,8 @@ def _small_strips(arr):
     return arr
 
 
-# A wash drawn behind or beside the mark in a pale tint of its ground (gray
-# swirls fading out behind a name on white) stands less than this contrast
-# ratio from that ground: on the header it is a smudge rather than part of the
-# mark. Such pixels further than two pixels from the ink that reads are cut
-# away, so the mark is trimmed and sized to its ink, and a strip of words the
-# wash ran behind is parted from the rest again. A mark mostly drawn in such
-# tints is left whole. A tint lies between the ground and the ink that reads: on
-# a dark ground a pale ring reads by, ink darker than the ground (the black an
-# SVG's unstyled shapes are drawn in) is a second ink, not a wash, and is kept.
+# A pale tint of the ground behind or beside the mark (gray swirls behind a name) is below this
+# contrast; it is cut away unless most of the mark is drawn in such tints.
 WASH_RATIO = 1.5
 WASH_MOST = 0.5
 
@@ -487,9 +410,8 @@ def _wash(arr, ground):
 
 
 def _outline(ink):
-    """The mark's own edge: its pixels next to anything that is not mark,
-    the edge of the picture included, so a badge cropped to its frame has
-    the frame for an outline."""
+    """The mark's own edge: its pixels next to anything that is not mark, the picture's edge
+    included, so a badge cropped to its frame has the frame as its outline."""
     padded = np.pad(ink, 1, constant_values=False)
     return (padded & _grow(~padded))[1:-1, 1:-1]
 
@@ -520,11 +442,8 @@ def on_ground(arr, ground):
     return flat
 
 
-# A mark drawn on nothing goes on white when it reads there, unless white
-# keeps this much less of its edges than the dark ground does. The share that
-# reads counts only solid ink, so it misses a name laid in a thin white wash
-# beside gold initials (a mark made for a dark header): on white the name is
-# gone and the initials float alone, faint and small.
+# A see-through mark goes on white when it shows there, unless white keeps this much less of
+# its edges than the dark ground does (a thin white name beside gold initials).
 DARK_EDGES = 0.2
 
 
@@ -541,9 +460,8 @@ def _for_dark(arr):
 
 
 def edge_sharpness(arr, ground, height):
-    """How steep the logo's edges are when drawn `height` px tall: the strongest
-    gradients against its own contrast. Crisp art is near 0.8, a blown-up
-    thumbnail under 0.4."""
+    """How sharp the logo's edges are at `height` px tall, against its own contrast: crisp art is
+    near 0.8, an enlarged thumbnail under 0.4."""
     flat = on_ground(arr, ground)
     if flat.height > height:
         flat = flat.resize((max(1, round(flat.width * height / flat.height)), height), Image.LANCZOS)
@@ -582,29 +500,8 @@ def _stands(arr, ground, ratio=LEGIBLE_RATIO):
 
 
 def reads(arr, native):
-    """How much of the mark survives on each of READ_LEVELS gray grounds, black
-    to white: the share of the edges it shows on the ground it was drawn for
-    that it still shows there, from 0 (gone, a white name on white) to 1 (all
-    of it). The page reads this to decide, for whatever ground a logo lands on,
-    whether to draw it in its own colors or as its one-color cut.
-
-    Edges alone overrate a mark whose letters are filled with an ink close to
-    the ground and outlined in another (black letters in a blue keyline on a
-    navy footer): the keyline keeps its edges while the letters sink into the
-    ground. So each level is also no more than the share of the ink standing
-    out on the native ground that still stands out there.
-
-    Both of those are measured against the ground the mark was drawn for, so
-    on that ground they are 1 by construction, however pale the mark is: a
-    logo set in tints too light to read on the white it was drawn for scores
-    the same as a black one. So each level is also no more than the share of
-    the mark's ink that stands out on that level's own ground, read as the
-    page reads it. That ink is held to the ratio words need to read at the
-    size a header draws them (FAINT_RATIO), not the looser one a mark's outline
-    is told apart by: pale gray letters beside an orange disc clear the 1.8 an
-    outline needs on white and still fade into a white header. A pale mark then falls below the
-    share the page draws its own colors at, and its one-color cut is painted in
-    the ink of the spot instead, which is what such a mark needs."""
+    """How much of the mark still shows on each of READ_LEVELS grays, black to white, 0 to 1.
+    The page uses it to choose the logo's own colors or its one-color cut."""
     own = _edges(arr, native)
     total = float(own.sum())
     ink = _stands(arr, native)
@@ -621,9 +518,8 @@ def reads(arr, native):
     return out
 
 
-# How far, in RGB distance from the ground the mark was drawn for, a pixel has
-# to stand before it is ink in the one-color cut: under the first it is ground
-# showing through, past the second it is solid ink.
+# How far in RGB a pixel must be from the ground to count as ink in the one-color cut: under
+# the first it is ground, past the second it is solid ink.
 MONO_FROM = 24.0
 MONO_FULL = 110.0
 # The share of the mark that has to survive into the one-color cut for it to
@@ -631,20 +527,14 @@ MONO_FULL = 110.0
 MONO_KEEPS = 0.3
 
 
-# A mark drawn as one ink set inside another far apart from it in lightness
-# (yellow letters on a navy block, a white name across a red badge, a black elk
-# on a green square) keeps them apart in the cut: the outer ink is drawn and
-# each shape of the inner one that lies inside it is cut through, as a
-# one-color version of such a logo is drawn by hand, while a shape of the inner
-# ink outside it (a name set beside the badge) is drawn. Two inks closer than
-# this, or one of them a sliver of the mark, are drawn as one ink.
+# A mark with one ink inside another, far apart in lightness, keeps them apart in the cut:
+# the inner shapes are cut through. Closer inks are drawn as one.
 SPLIT_RATIO = 3.0
 SPLIT_SHARE = 0.12
 
 
-# A region of the outer ink this full of its own bounds is a block (a badge, a
-# square, a bar), and what lies in its bounds lies in it, even where the inner
-# shape runs to its edge as an elk's legs run to the foot of its square.
+# A region of the outer ink this full of its bounds is a block (a badge, a square, a bar), and
+# whatever lies in its bounds is inside it.
 BLOCK_FILL = 0.45
 # Each inner shape is cut through, or drawn, whole: one that lies this much
 # inside the outer ink is cut through, so a letter is never sliced in two.
@@ -700,9 +590,7 @@ def _regions(mask):
 
 
 def _held(inner, outer):
-    """The shapes of the inner ink that lie inside the outer one, as a mask at
-    full size: inside a region it encloses, or inside the bounds of one of its
-    blocks."""
+    """The shapes of the inner ink that lie inside the outer one, as a full-size mask."""
     step = max(1, int(np.ceil(inner.shape[1] / READ_WIDTH)))
     small_in, small_out = inner[::step, ::step], outer[::step, ::step]
     within = _filled(small_out)
@@ -730,9 +618,8 @@ def _held(inner, outer):
 
 
 def _split(level, weight):
-    """The lightness (log luminance) that best divides the mark's ink in two,
-    the light and dark means either side of it, and the share of the ink on the
-    light side: Otsu's threshold over a weighted histogram."""
+    """The lightness that best splits the mark's ink in two, the light and dark averages, and the
+    share of light ink: Otsu's threshold over a weighted histogram."""
     bins = np.linspace(level.min(), level.max() + 1e-6, 65)
     hist, _ = np.histogram(level, bins=bins, weights=weight)
     mids = (bins[:-1] + bins[1:]) / 2
@@ -754,12 +641,8 @@ def _split(level, weight):
 
 
 def mono(arr, ground):
-    """The mark in one color, as white with an alpha, for a ground its own
-    colors do not read on. Each pixel is as opaque as it stands apart from the
-    ground the mark was drawn for, so a white name inside a navy badge drawn for
-    white becomes a hole in a solid badge; and a mark in two inks far apart in
-    lightness keeps only the one further from that ground, the other cut
-    through. None when too little of the mark survives the cut."""
+    """The mark in one color (white with alpha) for grounds its colors do not show on. With two
+    far-apart inks, only the one further from the ground stays. None if too little does."""
     rgb = arr[..., :3].astype(np.float32)
     native = np.array(ground, dtype=np.float32)
     dist = np.sqrt(((rgb - native) ** 2).sum(axis=-1))
@@ -774,20 +657,14 @@ def mono(arr, ground):
         cut, m0, m1, light = _split(level[ink], (alpha * stands)[ink])
         if np.exp(m1 - m0) >= SPLIT_RATIO and SPLIT_SHARE <= light <= 1 - SPLIT_SHARE:
             dark, bright = ink & (level < cut), ink & (level >= cut)
-            # Each ink keeps the holes the other cuts in it: the elk through
-            # its green square and the name through the dark bar beneath.
-            # Half a stop either side of the threshold is drawn part-way, so
-            # the edge between the two inks stays as smooth as the art's.
-            # A shape that is itself cut through holds nothing: the red inside
-            # a white O on a red badge is badge, not a hole in a hole.
+            # Each ink keeps the holes the other cuts in it. Half a stop round the threshold is
+            # drawn part way so edges stay smooth, and a shape that is itself a hole holds nothing.
             bright_in_dark, dark_in_bright = _held(bright, dark), _held(dark, bright)
             bright_in_dark, dark_in_bright = _held(bright, dark & ~dark_in_bright), _held(dark, bright & ~bright_in_dark)
             keep = np.where(bright_in_dark, np.clip((cut - level) / 0.5 + 0.5, 0, 1), keep)
             keep = np.minimum(keep, np.where(dark_in_bright, np.clip((level - cut) / 0.5 + 0.5, 0, 1), 1))
-            # A fill that fades toward the ground the mark was drawn for (red
-            # letters washing to white inside a black outline) is cut through
-            # whole: its faint tints, too close to that ground to be ink, go
-            # with the shape they fade from rather than hang as a haze in its hole.
+            # A fill that fades toward the ground (red letters washing to white) is cut through
+            # whole, so its faint tints do not hang as a haze in the hole.
             holes = bright_in_dark | dark_in_bright
             faint = (alpha > 0.5) & ~ink
             count = -1
@@ -848,9 +725,8 @@ def prepare(image):
         else:
             ground_for_header = ground
         arr = cut_ground(arr, ground)
-        # A plate drawn on a flat ground (a red badge on a white square) is
-        # still a plate once the square is cut away, and would sit on the page
-        # as a box: it is cut away in turn, and its name is the mark.
+        # A plate on a flat ground (a red badge on a white square) is still a box once the square is
+        # cut away, so it is cut away too and its name becomes the mark.
         plate = _plate(arr)
         if plate is not None:
             arr, ground = plate
@@ -900,10 +776,8 @@ def prepare(image):
 
 
 def rework(image):
-    """A logo already on a preview, brought up to what `prepare` makes now,
-    without refusing it: its flat ground cut away if it still carries one,
-    trimmed, and placed again. A mark on no flat ground (a badge cropped to its
-    own edge) keeps what it was drawn on."""
+    """A logo already on a preview, redone the way `prepare` works now but never refused. A mark
+    with no flat ground keeps what it was drawn on."""
     arr = _rgba(image)
     kind, ground = ground_of(arr)
     plate = _plate(arr) if kind == "transparent" else None
