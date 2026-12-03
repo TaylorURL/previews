@@ -61,13 +61,16 @@ photo can be used and in which slot. `facts` lists what their site tells a custo
 
 ## Tests
 
-Two tests stay, because the review runs both as a gate before any builder fix lands (`SELFTESTS` in
+The review runs two tests as a gate before any builder fix lands (`SELFTESTS` in
 `PreviewReviewService.py`):
 
 ```bash
 python3 -m scripts.services.facts.__tests__.test_FactService
 python3 -m scripts.services.websites.__tests__.test_WebsiteService
 ```
+
+Run the landing test by hand after changing `land()`, `merge()` or `gh()` in `scripts/autobuild/pipeline.py`:
+`python3 -m scripts.autobuild.__tests__.test_pipeline`.
 
 ## Parked businesses and the backlog
 

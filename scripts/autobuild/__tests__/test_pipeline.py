@@ -1,9 +1,9 @@
 """Proves land() leaves the checkout holding the sites it just landed.
 
-    python3 -m scripts.autobuild.selftest_land
+    python3 -m scripts.autobuild.__tests__.test_pipeline
 
 Everything after landing reads the files that landed - the letter is written
-from the brand file, and routine.py's register refuses a site whose brand file
+from the brand file, and LetterService.py's register refuses a site whose brand file
 no longer hashes to the one the review stamped - so a checkout left on the
 commit the run started from has lost the very sites it is about to register.
 On 4 November the morning run died there: FileNotFoundError on
@@ -31,7 +31,7 @@ import tempfile
 import time
 import types
 
-from . import pipeline
+from .. import pipeline
 
 BRAND = json.dumps({"name": "Test Co", "slug": "testco"}, indent=2)
 
@@ -122,7 +122,7 @@ def check(label, mode, branch, expect, updated=0):
     assert open(brand).read() == BRAND, f"{label}: the brand file is not the one the run built"
     assert os.path.exists(os.path.join(tree, "public", "brands", "testco", "logo.webp")), \
         f"{label}: the site's pictures are not in the checkout"
-    # The register's own check (routine.py reviewed): the brand file still
+    # The register's own check (LetterService.py reviewed): the brand file still
     # hashes to what the review stamped.
     assert hashlib.sha256(open(brand, "rb").read()).hexdigest() == \
         hashlib.sha256(BRAND.encode()).hexdigest(), f"{label}: the brand file would fail the review stamp"
