@@ -1,7 +1,3 @@
-/**
- * What stands on every page of an outdoor site: the strips above the header,
- * the header with its menu, the footer, and the phone's call bar.
- */
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Clock3, Languages, Mail, MapPin, Menu, Phone, ShieldCheck, Siren, X } from 'lucide-react';
 import { mapsHref, telHref } from '../../../../utils/brands/BrandUtility.js';
@@ -293,10 +289,8 @@ export function Footer({ b, groups, deep, hasWork }) {
             </li>
           </ul>
           {area.length > 0 && (
-            // Set flush with the links above it and as light as they are: a pin
-            // before it indented it under them, and at 60% it sank into the ground.
-            // It keeps the links' own row and padding, so a gap above it does not
-            // break the column's rhythm.
+            // Flush with the links above, as light as they are, on their row and padding, so it
+            // keeps the column's rhythm.
             <p className="flex min-h-[44px] items-center py-1.5 leading-snug text-white/80">
               Serving {area.slice(0, 8).join(', ')}{area.length > 8 ? ' and more' : ''}
             </p>
