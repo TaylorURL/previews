@@ -1,7 +1,5 @@
-/**
- * The src and srcset for an image. A path under /brands/ has -800 and -1600
- * webp files beside it; an Unsplash URL is resized on request.
- */
+/** The src and srcset for an image: a /brands/ path has -800 and -1600 webp files beside it, and
+ * an Unsplash URL is resized on request. */
 export function pic(src) {
   if (!src) return {};
   if (src.startsWith('https://images.unsplash.com/')) {
@@ -25,10 +23,7 @@ export function ratingLine(b) {
   return `${Number(b.rating).toFixed(1)} from ${b.reviewCount.toLocaleString()} Google reviews`;
 }
 
-/**
- * The weights display type is set in: a serif face at its regular weight, a
- * sans one bold, so a heading never reads thin at sixty pixels.
- */
+/** Display weights: a serif face at regular, a sans one bold, so a heading never reads thin. */
 export function displayVars(brand) {
   const stack = String(brand?.heading || '');
   const serif = /serif/.test(stack.replace(/sans-serif/g, ''));
