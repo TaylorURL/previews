@@ -1,9 +1,5 @@
-/**
- * Contour lines, as a survey map draws the lie of a piece of land: the
- * texture behind a hero or a band that has no photo. Drawn in the color of the
- * words over it at a low strength, and shaped by the business's own name, so
- * each site's lines are its own and the same on every page.
- */
+/** Contour lines, like a survey map, behind a hero or band with no photo. Shaped by the
+ * business's name, so each site's lines are its own and the same on every page. */
 import { seedOf } from '../../../../utils/templates/OutdoorUtility.js';
 
 const W = 1600;
