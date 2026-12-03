@@ -47,14 +47,21 @@ def git(*args, check=True):
     return subprocess.run(["git", *args], cwd=ROOT, check=check, capture_output=True, text=True, stdin=subprocess.DEVNULL)
 
 
-def gh(*args):
+def gh(*args, check=True):
     """One GitHub call, asked again after a pause when it fails: a branch pushed
-    a second ago is not always visible to the pull request API yet."""
+    a second ago is not always visible to the pull request API yet.
+
+    With check=False the refusal comes back as None for the caller to handle,
+    unasked again. A merge GitHub is right to refuse - the branch is behind
+    main, the base moved under it - is not a call that works the second time,
+    and raising on it threw away a whole morning's building on 3 December."""
     for attempt in range(4):
         done = subprocess.run(["gh", *args], cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
         if done.returncode == 0:
             return done.stdout.strip()
         log("gh", args[0], args[1], "failed:", done.stderr.strip()[-300:])
+        if not check:
+            return None
         time.sleep(10 * (attempt + 1))
     raise RuntimeError(f"gh {' '.join(args[:2])} failed four times: {done.stderr.strip()[-300:]}")
 
@@ -196,24 +203,55 @@ def build_batch(rows, keep=True):
     return passed, parked, unbuilt, fixed
 
 
-def merge(url, minutes=30):
-    """Squash-merges a pull request into main once its `check` passes, and says whether it
-    merged. It waits on the PR itself, so it works without auto-merge."""
+def merge(url, minutes=30, updates=3, refusals=5):
+    """Squash-merges a pull request into main once its `check` passes, and says
+    whether it merged. It waits on the pull request itself rather than asking
+    GitHub to auto-merge, so it works whether or not the repo allows that.
+
+    main's protection is strict: a branch has to hold what main holds before it
+    may merge. A run that builds for two hours is cut from the main of two
+    hours ago, so anything landing meanwhile - the twice-hourly build, a
+    session, another routine - leaves this pull request behind and GitHub
+    refuses it until it is caught up. SHIP.md step 6 is what to do then: merge
+    main into the branch, then wait for `check` again, since the tree that
+    passed is not the tree that would land. Three catch-ups is the limit; a
+    pull request falling behind faster than it can be merged is a run to report
+    rather than a loop to leave spinning."""
     end = time.time() + minutes * 60
     while time.time() < end:
-        state, check = (gh("pr", "view", url, "--json", "state,statusCheckRollup", "--jq",
-                           '[.state, ([.statusCheckRollup[] | select(.name == "check") '
-                           '| .conclusion // .status] | first // "")] | @tsv') + "\t").split("\t")[:2]
+        state, ahead, check = (gh("pr", "view", url, "--json", "state,mergeStateStatus,statusCheckRollup", "--jq",
+                                  '[.state, .mergeStateStatus, ([.statusCheckRollup[] | select(.name == "check") '
+                                  '| .conclusion // .status] | first // "")] | @tsv') + "\t\t").split("\t")[:3]
         if state == "MERGED":
             return True
         if state == "CLOSED":
             break
-        if check == "SUCCESS":
-            gh("pr", "merge", url, "--squash")
+        if ahead == "DIRTY":
+            log("the pull request conflicts with main, so it is left open:", url)
+            return False
+        if ahead == "BEHIND":
+            if not updates:
+                log("the pull request stayed behind main:", url)
+                return False
+            updates -= 1
+            log("behind main, so main goes into it first:", url)
+            if gh("pr", "update-branch", url, check=False) is None:
+                return False
+            time.sleep(20)
             continue
         if check in ("FAILURE", "CANCELLED", "TIMED_OUT", "ACTION_REQUIRED", "STARTUP_FAILURE"):
             log("check did not pass:", url)
             return False
+        if check == "SUCCESS":
+            # A refusal here is GitHub's answer to the state of the moment -
+            # the base moved between the read above and this call, most of all -
+            # so the loop reads the pull request again and acts on what it says.
+            if gh("pr", "merge", url, "--squash", check=False) is not None:
+                continue
+            if not refusals:
+                log("the merge was refused five times:", url)
+                return False
+            refusals -= 1
         time.sleep(20)
     log("the pull request did not merge:", url)
     return False
