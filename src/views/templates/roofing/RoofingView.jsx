@@ -82,7 +82,7 @@
  *
  *   materials     optional  the manufacturers the roofer installs, set as text
  *                           badges on the home, replacement and about pages
- *     title       required  "Shingles we install"
+ *     title       required  the heading over the badges
  *     text        optional  one sentence
  *     brands      required  ["GAF", "Owens Corning", ...] - only names the
  *                           roofer actually lists

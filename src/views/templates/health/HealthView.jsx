@@ -28,7 +28,7 @@
  *   shortName     the name used in running copy and when there is no logo.
  *   tagline       optional. One line under the logo in the footer.
  *   phone         "(281) 555-0163" form: the Google listing's number. Every call button dials it.
- *   phones        NEW, optional. [{ label, number }] lines beyond `phone` ("Español", "Text us"), shown
+ *   phones        NEW, optional. [{ label, number }] lines beyond `phone` ("Español"), shown
  *                 in the mobile menu, the hours and location section, the contact page and the footer.
  *   email         optional. The office address the contact page and footer list.
  *   address       street line, with suite. town, state: "Baytown", "TX". zip: optional.

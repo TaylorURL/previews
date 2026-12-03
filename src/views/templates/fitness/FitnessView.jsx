@@ -66,7 +66,7 @@ import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
  *     label       the button on every page: "Start Your Free Trial". Default "Book Your First Class".
  *                 Write "free" only when the studio really offers a free class
  *     eyebrow     optional, over the closing band, default "First class"
- *     title       the closing band headline, "Your first class is on us."
+ *     title       the closing band headline; the default is set in parts/Pages.jsx
  *     text        a sentence under it
  *     image       optional band photo (default the hero photo); imageAlt is not shown, the photo is decorative
  *   }
