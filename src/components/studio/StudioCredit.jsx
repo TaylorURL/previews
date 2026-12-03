@@ -1,14 +1,5 @@
-/**
- * Where the studio posts, as taylorurl.com holds them: the Facebook Page in
- * src/app/data/reputation/facebook.js and the Instagram account beside the
- * menu in src/app/constants/navigation.js. They are written again here rather
- * than imported, since this repo builds on its own, so a page that moves there
- * moves here too.
- *
- * Each carries the tags that say a visit came off a preview's footer, added to
- * whatever query the address already has: the Page is a numbered profile, and
- * its `?id=` has to survive the tagging.
- */
+/** Copies of taylorurl.com's Facebook Page and Instagram links; change them when those change.
+ * The tags mark a visit from a preview's footer, and the Page's `?id=` must survive them. */
 const STUDIO_FOLLOW = [
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61591005089902' },
   { label: 'Instagram', href: 'https://www.instagram.com/taylorwebdev/' },
@@ -20,17 +11,8 @@ const STUDIO_FOLLOW = [
   return { label, href: url.toString() };
 });
 
-/**
- * The studio's credit under a preview's copyright line, with the two places
- * an owner can follow its work.
- *
- * It sits on the copyright line rather than in a section of its own because
- * the footer is the business's, and the credit is the one line in it that is
- * not. It takes the line's own size and ink, so it reads as part of whichever
- * footer it lands in, and draws nothing on a page that is not a preview: a
- * template's sample, or a site that has gone live in its owner's name, carries
- * no credit.
- */
+/** The studio's credit on the copyright line, in that line's size and ink. Drawn only on a
+ * preview, never on a sample or a site live in its owner's name. */
 export function StudioCredit({ b }) {
   if (!b.preview) return null;
   return (
@@ -47,10 +29,3 @@ export function StudioCredit({ b }) {
     </span>
   );
 }
-
-/* -------------------------------------------------------------------------
- * The optional brand fields every template may draw: heroStyle, tone,
- * highlights, phones, languages, reviews, credentials, owner and steps. Each
- * reader returns only what is real and well formed, so a section whose field
- * is absent or broken is left out rather than drawn empty.
- * ---------------------------------------------------------------------- */
