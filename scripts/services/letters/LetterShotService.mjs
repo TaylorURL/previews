@@ -1,14 +1,5 @@
-// Captures a live preview at desktop and phone size, for the letter that
-// carries it.
-//
-//   node scripts/services/letters/LetterShotService.mjs <slug> <out-dir>
-//
-// Writes <out-dir>/<slug>-desktop.png (1440 x 900) and <out-dir>/<slug>-phone.png
-// (390 x 844 at twice the density). The page is the live subdomain, so what the
-// owner is shown is what they will find when they click.
-//
-// Chromium comes from CHROMIUM_PATH, then the system's own chromium (the Pi),
-// then the Playwright cache (a Mac with Playwright installed once).
+// Shoots a live preview at desktop and phone size for its letter: <slug>-desktop.png,
+// <slug>-phone.png. node scripts/services/letters/LetterShotService.mjs <slug> <out-dir>
 
 import { existsSync, readdirSync } from 'node:fs'
 import { homedir } from 'node:os'
