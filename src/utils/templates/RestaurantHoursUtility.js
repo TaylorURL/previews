@@ -1,7 +1,4 @@
-/**
- * Reading the hours rows of a brand file - [["Mon – Thu", "11 AM – 9 PM"], ...] -
- * as days of the week, so the page can mark today's row.
- */
+/** Reads a brand file's hours rows (["Mon – Thu", "11 AM – 9 PM"]) as days of the week. */
 const KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
 /** The days of the week (0 is Sunday) a label such as "Mon – Fri" or "Saturday" covers. */
