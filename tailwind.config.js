@@ -1,9 +1,5 @@
-/**
- * Every brand color and font comes from the business's file in src/brands,
- * set as custom properties on the template's root by brandVars(). These are
- * the Tailwind names for those properties, so one set of utilities dresses
- * every business. Nothing here holds a color.
- */
+/** Tailwind names for the brand color and font properties that brandVars() sets from each
+ * business's file, so one set of utilities dresses every business. Nothing here holds a color. */
 const token =
   (name) =>
   ({ opacityValue } = {}) =>
@@ -26,9 +22,8 @@ export default {
         line: token('line'),
         panel: token('panel'),
         ground: token('bg'),
-        // The header's ground and text: white and the brand's ink unless a
-        // template sets its own. A logo never changes them; it is drawn to
-        // suit the header (BrandLogo in templates/shared.jsx).
+        // Header ground and text: white and the brand's ink unless a template sets its own. A logo
+        // never changes them (src/components/brands/BrandLogo.jsx).
         head: 'var(--head, #ffffff)',
         'head-ink': 'var(--head-ink, var(--ink))',
         'head-soft': 'var(--head-soft, var(--muted, #5b6470))',

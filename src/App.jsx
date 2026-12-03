@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { counts, recordView } from './site.js';
-import PreviewBar from './PreviewBar.jsx';
-import { TEMPLATES } from './templates.js';
+import { counts, recordView } from './services/visits/VisitService.js';
+import PreviewBar from './components/previews/PreviewBar.jsx';
+import { TEMPLATES } from './utils/templates/TemplateUtility.js';
 
 export default function App({ brand, path = '' }) {
   useEffect(() => {
@@ -12,7 +12,7 @@ export default function App({ brand, path = '' }) {
     // idle, so the first frame never waits on it and samples never load it.
     if (!counts(brand)) return;
     const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
-    later(() => import('./track.js').then(({ track }) => track(brand, path)).catch(() => {}));
+    later(() => import('./services/visits/VisitTrackingService.js').then(({ track }) => track(brand, path)).catch(() => {}));
   }, [brand, path]);
 
   if (!brand) {

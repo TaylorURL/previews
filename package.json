@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir node_modules/.previews-ssr && node scripts/prerender.js",
+    "build": "vite build && vite build --ssr src/EntryServer.jsx --outDir node_modules/.previews-ssr && node scripts/services/pages/PagePrerenderService.js",
     "preview": "vite preview"
   },
   "dependencies": {

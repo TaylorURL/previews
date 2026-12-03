@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
-import { loadBrand, resolvePath, resolveSlug } from './site.js';
-import './index.css';
+import { loadBrand, resolvePath, resolveSlug } from './services/brands/BrandService.js';
+import './styles/index.css';
 
 async function start() {
   const slug = resolveSlug();
