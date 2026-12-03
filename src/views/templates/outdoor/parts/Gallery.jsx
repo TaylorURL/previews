@@ -11,7 +11,7 @@
  * the rest two across, the last full width when it would stand alone.
  */
 import { ArrowUpRight } from 'lucide-react';
-import { Img } from '../../components/images/Img.jsx';
+import { Img } from '../../../../components/images/Img.jsx';
 
 /** How many photos each block of the large-screen grid takes, in order. */
 function blocks(n) {

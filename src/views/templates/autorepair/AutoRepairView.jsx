@@ -105,9 +105,10 @@ import { brandVars, mapsHref, ratingLine, telHref } from '../../../utils/brands/
 import { Facts } from '../../../components/facts/Facts.jsx';
 import { Img } from '../../../components/images/Img.jsx';
 import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
-import { CtaBand, Footer, Header, HoursStrip, HoursToday, MobileBar, useToday } from '../../../templates/autorepair/chrome.jsx';
-import { liftOn, onColor } from '../../../templates/autorepair/color.js';
-import { AppointmentForm, QuickBook } from '../../../templates/autorepair/forms.jsx';
+import { useAutoRepairToday } from '../../../hooks/templates/useAutoRepairToday.js';
+import { CtaBand, Footer, Header, HoursStrip, HoursToday, MobileBar } from './parts/Chrome.jsx';
+import { liftOn, onColor } from '../../../utils/templates/AutoRepairColorUtility.js';
+import { AppointmentForm, QuickBook } from './parts/Forms.jsx';
 import {
   Eyebrow,
   cardTitle,
@@ -121,7 +122,7 @@ import {
   pad,
   solid,
   wrap,
-} from '../../../templates/autorepair/ui.jsx';
+} from './parts/UI.jsx';
 
 const DEFAULTS = { panel: '#1f262d', surface: '#eef0f2', line: '#d6dadf', muted: '#5c6670' };
 const num = (i) => String(i + 1).padStart(2, '0');
@@ -823,7 +824,7 @@ function AppointmentPage({ b, tel, today }) {
 
 export default function AutoRepairView({ b, path = '' }) {
   const tel = telHref(b.phone);
-  const today = useToday();
+  const today = useAutoRepairToday();
   const brand = { ...DEFAULTS, accent: b.brand.primary, ...b.brand };
   const group = path.startsWith('services/') ? b.services.find((s) => `services/${s.slug}` === path) : null;
   const known = pages(b);

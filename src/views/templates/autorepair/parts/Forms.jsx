@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { openDays } from './hours.js';
-import { cardTitle, href, solid } from './ui.jsx';
+import { openDays } from '../../../../utils/templates/AutoRepairHoursUtility.js';
+import { cardTitle, href, solid } from './UI.jsx';
 
 const field =
   'min-h-[50px] w-full rounded-none border border-line bg-surface px-3.5 py-2.5 font-body text-[16px] font-normal text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/20';

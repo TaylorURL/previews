@@ -7,7 +7,7 @@ import { Img } from '../../../components/images/Img.jsx';
 import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
 import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
 import { hexOr } from '../../../utils/colors/ColorUtility.js';
-import { onColor } from '../../../templates/barber/color.js';
+import { onColor } from '../../../utils/templates/BarberColorUtility.js';
 
 /** Primary pulled toward the ink color, so it stays readable as text on the dark ground. */
 const tint = 'text-[color:color-mix(in_srgb,var(--primary)_70%,var(--ink))]';

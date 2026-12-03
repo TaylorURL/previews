@@ -64,7 +64,7 @@
  *                   slug      url segment, lowercase-hyphenated: "dental-implants".
  *                   title     Title Case name: "Dental Implants".
  *                   icon      optional. The professional template's icon key; the treatment's own words
- *                             pick a closer icon first (src/templates/health/icons.jsx).
+ *                             pick a closer icon first (src/views/templates/health/parts/Icons.jsx).
  *                   summary   optional. One short line, shown in the menu when every treatment has one.
  *                   text      one or two sentences for the treatment's card.
  *                   lead      optional. The opening paragraph of its own page. Falls back to text. A treatment
@@ -124,9 +124,9 @@ import { Img } from '../../../components/images/Img.jsx';
 import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
 import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
 import { phonesOf } from '../../../utils/brands/BrandFactUtility.js';
-import { Backdrop, MapArt, Orbit } from '../../../templates/health/art.jsx';
-import { highlightIcon, kindIcon, treatmentIcon } from '../../../templates/health/icons.jsx';
-import { isDoctor, labelCase, list, opening, openDays, palette, paras, welcomesNew } from '../../../templates/health/util.js';
+import { Backdrop, MapArt, Orbit } from './parts/Art.jsx';
+import { highlightIcon, kindIcon, treatmentIcon } from './parts/Icons.jsx';
+import { isDoctor, labelCase, list, opening, openDays, palette, paras, welcomesNew } from '../../../utils/templates/HealthUtility.js';
 
 const KIND = {
   dental: { cta: 'Request an Appointment', menu: 'Treatments', care: 'Dental care', talk: 'our front desk', credentials: 'Memberships and credentials' },

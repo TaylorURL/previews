@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
-import { mapsHref, ratingLine } from '../../utils/brands/BrandUtility.js';
-import { EnquiryForm } from '../../components/enquiries/EnquiryForm.jsx';
-import { Img } from '../../components/images/Img.jsx';
-import { Stars } from '../../components/reviews/ReviewQuotes.jsx';
+import { mapsHref, ratingLine } from '../../../../utils/brands/BrandUtility.js';
+import { EnquiryForm } from '../../../../components/enquiries/EnquiryForm.jsx';
+import { Img } from '../../../../components/images/Img.jsx';
+import { Stars } from '../../../../components/reviews/ReviewQuotes.jsx';
 import {
   Btn,
   ClassCard,
@@ -20,7 +20,7 @@ import {
   onPrimary,
   pad,
   wrap,
-} from './ui.jsx';
+} from './UI.jsx';
 
 const paragraphs = (text) => (Array.isArray(text) ? text : text ? [text] : []);
 

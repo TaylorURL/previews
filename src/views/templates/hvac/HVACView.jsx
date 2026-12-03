@@ -207,7 +207,7 @@ import {
   toneOf,
 } from '../../../utils/brands/BrandFactUtility.js';
 import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
-import { fillOf, labelOf, onColor } from '../../../templates/hvac/color.js';
+import { fillOf, labelOf, onColor } from '../../../utils/templates/HVACColorUtility.js';
 
 const ICONS = {
   snowflake: Snowflake,

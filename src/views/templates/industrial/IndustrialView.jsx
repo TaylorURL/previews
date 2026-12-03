@@ -97,8 +97,8 @@ import { Img } from '../../../components/images/Img.jsx';
 import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
 import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
 import { sourceOf } from '../../../utils/brands/BrandFactUtility.js';
-import { condensed, gather, headlineSize, heroStyleOf, list, nn, palette, specsOf, split, stateCode } from '../../../templates/industrial/data.js';
-import { groupIcon, highlightIcon, industryIcon } from '../../../templates/industrial/icons.js';
+import { condensed, gather, headlineSize, heroStyleOf, list, nn, palette, specsOf, split, stateCode } from '../../../utils/templates/IndustrialUtility.js';
+import { groupIcon, highlightIcon, industryIcon } from '../../../utils/templates/IndustrialIconUtility.js';
 
 const groupsOf = (b) => list(b.groups).filter((g) => g?.slug && g?.title);
 

@@ -111,9 +111,9 @@ import { hexOr, mixHex } from '../../../utils/colors/ColorUtility.js';
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { brandVars, mapsHref, telHref } from '../../../utils/brands/BrandUtility.js';
-import { hotColor, onColor } from '../../../templates/fitness/color.js';
-import { Btn, cut, display, hot, onPrimary, solid, weekOf, wrap } from '../../../templates/fitness/ui.jsx';
-import { ClassPage, ClassesPage, CoachesPage, ContactPage, HomePage, MembershipPage, SchedulePage } from '../../../templates/fitness/pages.jsx';
+import { hotColor, onColor } from '../../../utils/templates/FitnessColorUtility.js';
+import { Btn, cut, display, hot, onPrimary, solid, weekOf, wrap } from './parts/UI.jsx';
+import { ClassPage, ClassesPage, CoachesPage, ContactPage, HomePage, MembershipPage, SchedulePage } from './parts/Pages.jsx';
 
 const DARK = { bg: '#0b0b0c', panel: '#141416', line: '#26262a', ink: '#f4f4f1', muted: '#a3a3a8' };
 

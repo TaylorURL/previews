@@ -6,9 +6,9 @@
  * of `facts` is drawn in its section instead of the facts block, never twice
  * and never reworded.
  */
-import { luminance } from '../../utils/colors/ColorUtility.js';
-import { extraPhonesOf, phonesOf } from '../../utils/brands/BrandFactUtility.js';
-import { hexOr, mixHex } from '../../utils/colors/ColorUtility.js';
+import { luminance } from '../colors/ColorUtility.js';
+import { extraPhonesOf, phonesOf } from '../brands/BrandFactUtility.js';
+import { hexOr, mixHex } from '../colors/ColorUtility.js';
 
 export const list = (v) => (Array.isArray(v) ? v : []);
 const text = (v) => String(v ?? '').trim();

@@ -3,12 +3,12 @@
  * opening every other page has.
  */
 import { ArrowRight, BadgeCheck, CalendarCheck, ChevronRight, MapPin } from 'lucide-react';
-import { ratingLine } from '../../utils/brands/BrandUtility.js';
-import { Img } from '../../components/images/Img.jsx';
-import { Stars } from '../../components/reviews/ReviewQuotes.jsx';
-import Topo from './Topo.jsx';
-import { areaOf, groupsOf, heroStyleOf, list } from './util.js';
-import { Actions, Eyebrow, Unbroken, display, wrap } from './ui.jsx';
+import { ratingLine } from '../../../../utils/brands/BrandUtility.js';
+import { Img } from '../../../../components/images/Img.jsx';
+import { Stars } from '../../../../components/reviews/ReviewQuotes.jsx';
+import Topo from '../../../../templates/outdoor/Topo.jsx';
+import { areaOf, groupsOf, heroStyleOf, list } from '../../../../templates/outdoor/util.js';
+import { Actions, Eyebrow, Unbroken, display, wrap } from '../../../../templates/outdoor/ui.jsx';
 
 // The left edge of the page's own column, for a column that bleeds to the right edge of the screen.
 const edge = 'lg:pl-[max(clamp(16px,4vw,64px),calc((100vw-1320px)/2+clamp(16px,4vw,64px)))]';

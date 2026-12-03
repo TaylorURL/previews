@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { Img } from '../../components/images/Img.jsx';
+import { Img } from '../../../../components/images/Img.jsx';
 
 /** The classes, styles and helpers every page of the fitness template shares. */
 

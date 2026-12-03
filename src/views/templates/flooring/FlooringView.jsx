@@ -95,8 +95,8 @@ import { Facts } from '../../../components/facts/Facts.jsx';
 import { Img } from '../../../components/images/Img.jsx';
 import { Stars } from '../../../components/reviews/ReviewQuotes.jsx';
 import { StudioCredit } from '../../../components/studio/StudioCredit.jsx';
-import Header from '../../../templates/flooring/Header.jsx';
-import { BrandMark, Eyebrow, MASONRY, h2, light, outline, pad, solid, wrap } from '../../../templates/flooring/parts.jsx';
+import Header from './parts/Header.jsx';
+import { BrandMark, Eyebrow, MASONRY, h2, light, outline, pad, solid, wrap } from './parts/UI.jsx';
 
 const DEFAULT_TOKENS = {
   '--primaryDeep': 'color-mix(in srgb, var(--primary) 45%, #000)',

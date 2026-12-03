@@ -6,7 +6,7 @@
  * real, so it carries no facts of its own.
  */
 import { MapPin } from 'lucide-react';
-import { kindIcon, treatmentIcon } from './icons.jsx';
+import { kindIcon, treatmentIcon } from './Icons.jsx';
 
 /** Pale washes of the brand's colors and a fading dot grid, so a light hero reads as made rather than blank. */
 export function Backdrop({ strong = false, Mark = null }) {
