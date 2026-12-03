@@ -14,7 +14,8 @@ Where each count comes from:
   letters   preview_sites.sent_at, channel email
   replies   outreach_prospects.replied_at after the letter went; the watcher
             stamps it for a person's reply or an opt-out, never an auto-reply,
-            and an opt-out has stage "unsubscribed"
+  opt-outs  outreach_prospects.stage "unsubscribed", with or without
+            replied_at, counted in the window of the letter's sent_at
 
 The last line is the routine's status: `ROUTINE-STATUS: ok`, or `attention`
 with why when the database could not be read, in which case the old file is
@@ -101,7 +102,9 @@ def count(db, now):
         prospect = prospects.get(str(site.get("prospect_id"))) or {}
         replied = db.instant(prospect.get("replied_at"))
         wrote = bool(replied and replied >= sent)
-        opted_out = wrote and prospect.get("stage") == "unsubscribed"
+        # A link unsubscribe sets only the stage, with no time, so it counts in the
+        # week of the letter; an unsubscribe can only follow contact.
+        opted_out = prospect.get("stage") == "unsubscribed"
         rows.append({"week": week_of(sent), "version": str(site.get("version") or "older"),
                      "industry": site.get("industry") or "unknown", "replied": wrote and not opted_out,
                      "opted_out": opted_out})
@@ -146,7 +149,7 @@ def line(path=None, now=None):
         total = found["total"]
         paid = "not recorded" if total["paid"] is None else int(total["paid"])
         text = (f"letters {int(found['weeks_counted'])} wk: sent {int(total['sent'])}, "
-                f"replies {int(total['replies'])}, paid {paid}")
+                f"replies {int(total['replies'])}, opt-outs {int(total['opt_outs'])}, paid {paid}")
         return text if len(text) <= MOST_CHARS else NONE_LINE
     except Exception:
         return NONE_LINE
