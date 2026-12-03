@@ -1,8 +1,5 @@
-// Writes each business's page into its own document after the build, so a
-// reader on a slow phone is served the page itself rather than an empty shell
-// waiting on the bundle. vercel.json sends <slug>.taylorurl.com to /b/<slug>.
-//
-//     node scripts/services/pages/PagePrerenderService.js      (npm run build runs it)
+// Writes each business's page into its own HTML file after the build, so a slow phone gets the
+// page, not an empty shell. Run by npm run build. vercel.json sends <slug>.taylorurl.com here.
 
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
