@@ -19,11 +19,8 @@ export function Stars({ value = 5, size = 16, className = 'text-star' }) {
   );
 }
 
-/**
- * Up to `max` reviews quoted word for word, each with its author, where it was
- * left, and its stars only when the review gives them. `styles`:
- * { list, item, mark, text, author, source }.
- */
+/** Up to `max` reviews quoted word for word, with stars only when the review gives them.
+ * `styles`: { list, item, mark, text, author, source }. */
 export function ReviewQuotes({ reviews, max = 3, styles = {}, starClass = 'text-star', quoteMark = true }) {
   const items = arr(reviews).slice(0, max);
   if (!items.length) return null;
@@ -65,5 +62,3 @@ export function RatingBadge({ b, styles = {}, starClass = 'text-star', size = 16
     </div>
   );
 }
-
-/* ------------------------------------------------------------ type hero */
