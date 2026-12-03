@@ -1,10 +1,5 @@
-"""The business's own pictures, made into the files a brand reads, and the
-colors taken from its logo.
-
-A photo becomes `<name>-800.webp` and `<name>-1600.webp` (never upscaled), the
-logo one `logo.webp` at about twice its drawn width. A picture that is blank,
-tiny or the same as one already used is refused rather than shown.
-"""
+"""The business's own pictures made into brand files (<name>-800/-1600.webp, logo.webp), and
+its logo's colors. Blank, tiny or repeated pictures are refused."""
 
 import colorsys
 import io
@@ -82,11 +77,8 @@ def blank(image):
 
 
 def trimmed(image):
-    """A photo without the plain white margin their page laid it out with (a
-    picture set off to one side of a white panel, a transparent edge), which
-    would draw as a pale strip down the side of the frame it fills, nor the
-    plain black one a phone screenshot puts beside a picture narrower than the
-    screen, which would draw as a black bar."""
+    """The photo without a plain white margin or transparent edge (a pale strip in its frame) or
+    the black side bars of a phone screenshot."""
     rgba = image.convert("RGBA")
     flat = Image.new("RGB", rgba.size, (255, 255, 255))
     flat.paste(rgba, mask=rgba.getchannel("A"))
@@ -201,9 +193,8 @@ def looks_like_logo(image):
 
 
 def blank_mark(image):
-    """Whether a logo shows nothing, judged as drawn: a one-color mark on
-    nothing is a shape once it sits on a ground, though its color channels
-    alone are flat."""
+    """Whether a logo shows nothing, judged as drawn: a one-color mark on nothing is a shape once
+    on a ground, though its color channels are flat."""
     rgba = image.convert("RGBA")
     for ground in ((255, 255, 255), (0, 0, 0)):
         flat = Image.new("RGB", rgba.size, ground)
