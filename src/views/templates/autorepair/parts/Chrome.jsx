@@ -15,10 +15,8 @@ export function Mark({ b, className = '' }) {
   return <span className="block font-heading text-[22px] font-bold uppercase leading-none tracking-[0.02em] text-ink sm:text-[26px]">{b.shortName}</span>;
 }
 
-/**
- * Today's hours. The first row of the hours stands in until the browser
- * knows what day it is, so the prerendered page and the live one agree.
- */
+/** Today's hours. The first hours row stands in until the browser knows the day, so the
+ * prerendered page and the live one agree. */
 export function HoursToday({ hours = [], today, className = '' }) {
   if (!hours.length) return null;
   const time = today == null ? null : hoursOn(hours, today);
