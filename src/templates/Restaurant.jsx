@@ -166,7 +166,7 @@
  *                    caters to, as it lists them; on the contact page
  *   facts            anything else its own site tells a customer that has no
  *                    field here (payment, parking, happy hour, policies); see
- *                    Facts in shared.jsx. A section above the home page footer
+ *                    Facts.jsx. A section above the home page footer
  *
  * PAGES. '' (home) is always drawn: hero, highlights row (when it has more than
  * the cuisine to show), featured dishes, hours and location, reviews, about,
@@ -177,7 +177,10 @@
  */
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, ChefHat, Clock, Mail, MapPin, Navigation, Phone, ShoppingBag, Store, Truck, UtensilsCrossed } from 'lucide-react';
 import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
-import { EnquiryForm, Facts, Img, Stars } from './shared.jsx';
+import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { Stars } from '../components/reviews/ReviewQuotes.jsx';
 import { Band, CallLabel, Footer, Header, MobileBar } from './restaurant/chrome.jsx';
 import { hexOr, liftOn, mix, onColor, readable } from './restaurant/color.js';
 import { useToday } from './restaurant/hours.js';

@@ -22,7 +22,13 @@ import {
   Zap,
 } from 'lucide-react';
 import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { BrandLogo, EnquiryForm, Img, Stars, Facts, hexOr, mixHex, StudioCredit } from './shared.jsx';
+import { BrandLogo } from '../components/brands/BrandLogo.jsx';
+import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { Stars } from '../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../components/studio/StudioCredit.jsx';
+import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
 
 const ICONS = {
   flame: Flame,

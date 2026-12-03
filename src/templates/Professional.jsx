@@ -69,36 +69,35 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, Clock, ExternalLink, Mail, MapPin, Menu, Phone, Plus, X } from 'lucide-react';
 import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
 import { luminance } from '../utils/colors/ColorUtility.js';
+import { BrandLogo } from '../components/brands/BrandLogo.jsx';
+import { Motif, TypeGround } from '../components/brands/Motif.jsx';
+import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
 import {
-  BrandLogo,
   Credentials,
-  EnquiryForm,
   Facts,
   Highlights,
-  Img,
   Languages,
-  Motif,
   Owner,
   PhoneLines,
-  RatingBadge,
-  Stars,
   Steps,
-  StudioCredit,
-  TypeGround,
+} from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { RatingBadge, Stars } from '../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../components/studio/StudioCredit.jsx';
+import {
   credentialsOf,
   extraPhonesOf,
   heroStyleOf,
-  hexOr,
   highlightsOf,
   languagesOf,
-  mixHex,
   ownerOf,
   phonesOf,
   reviewsOf,
   sourceOf,
   stepsOf,
   toneOf,
-} from './shared.jsx';
+} from '../utils/brands/BrandFactUtility.js';
+import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
 import { iconFor } from './professional/icons.js';
 
 const KIND = {

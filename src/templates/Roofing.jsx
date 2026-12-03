@@ -136,23 +136,22 @@ import {
   X,
 } from 'lucide-react';
 import { brandVars, displayVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
+import { BrandLogo } from '../components/brands/BrandLogo.jsx';
+import { Motif, TypeGround } from '../components/brands/Motif.jsx';
+import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
 import {
-  BrandLogo,
   Credentials,
-  EnquiryForm,
   Facts,
   Highlights,
-  Img,
   Languages,
-  Motif,
   Owner,
   PhoneLines,
-  RatingBadge,
-  ReviewQuotes,
-  Stars,
   Steps,
-  StudioCredit,
-  TypeGround,
+} from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { RatingBadge, ReviewQuotes, Stars } from '../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../components/studio/StudioCredit.jsx';
+import {
   credentialsOf,
   extraPhonesOf,
   heroStyleOf,
@@ -164,7 +163,7 @@ import {
   stepsOf,
   telling,
   toneOf,
-} from './shared.jsx';
+} from '../utils/brands/BrandFactUtility.js';
 import { onCharcoal, onColor, townId } from './roofing/color.js';
 
 const GROUPS = [

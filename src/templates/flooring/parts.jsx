@@ -1,6 +1,7 @@
 /** Small pieces every page of the flooring template shares. */
 
-import { BrandLogo, hexOr, mixHex } from '../shared.jsx';
+import { BrandLogo } from '../../components/brands/BrandLogo.jsx';
+import { hexOr, mixHex } from '../../utils/colors/ColorUtility.js';
 
 export const wrap = 'mx-auto w-full max-w-page px-gutter';
 export const pad = 'py-[clamp(4rem,9vw,7.5rem)]';

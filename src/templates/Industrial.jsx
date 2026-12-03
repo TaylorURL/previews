@@ -48,7 +48,7 @@
  *     body       (req) CSS font stack for body text
  *     fonts      (req) Google Fonts stylesheet URL loading both faces
  *     logo, logoMono, logoWidth, logoHeight, logoRatio, logoGround, logoReads,
- *     logoName         As BrandLogo in shared.jsx reads them
+ *     logoName         As BrandLogo.jsx reads them
  *
  *   heroStyle          "split" (the default with hero.image: the words on the
  *                      dark ground beside the photo), "photo" (the photo full
@@ -81,7 +81,7 @@
  *   reviews            [{ author, text, source, rating }] quoted word for word
  *   emergency          { title, text } when they answer around the clock
  *   faqs               [{ q, a }]
- *   facts              As Facts in shared.jsx reads them. A fact headed as
+ *   facts              As Facts.jsx reads them. A fact headed as
  *                      one of this template's sections (Industries Served,
  *                      Certifications, Machining Equipment, Our Locations,
  *                      How a Job Runs, Selected Projects ...) is drawn in that
@@ -90,7 +90,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, Clock3, Mail, MapPin, Menu, Phone, Plus, Quote, ShieldCheck, Siren, X } from 'lucide-react';
 import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
-import { BrandLogo, EnquiryForm, Facts, Img, Stars, StudioCredit, sourceOf } from './shared.jsx';
+import { BrandLogo } from '../components/brands/BrandLogo.jsx';
+import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { Stars } from '../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../components/studio/StudioCredit.jsx';
+import { sourceOf } from '../utils/brands/BrandFactUtility.js';
 import { condensed, gather, headlineSize, heroStyleOf, list, nn, palette, specsOf, split, stateCode } from './industrial/data.js';
 import { groupIcon, highlightIcon, industryIcon } from './industrial/icons.js';
 

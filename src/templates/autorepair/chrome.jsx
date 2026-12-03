@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { mapsHref } from '../../utils/brands/BrandUtility.js';
-import { BrandLogo, hexOr, StudioCredit } from '../shared.jsx';
+import { BrandLogo } from '../../components/brands/BrandLogo.jsx';
+import { StudioCredit } from '../../components/studio/StudioCredit.jsx';
+import { hexOr } from '../../utils/colors/ColorUtility.js';
 import { DAY_NAMES, daysOf, hoursOn, isClosed, todayInHouston } from './hours.js';
 import { Eyebrow, cardTitle, edgeL, edgeLlg, edgeR, ghostDark, href, iconFor, solid, wrap } from './ui.jsx';
 

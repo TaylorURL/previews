@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, Clock, MapPin, Menu, Phone, X } from 'lucide-react';
 import { telHref } from '../../utils/brands/BrandUtility.js';
-import { Img } from '../shared.jsx';
+import { Img } from '../../components/images/Img.jsx';
 import { BrandMark, btn, wrap } from './parts.jsx';
 
 /**

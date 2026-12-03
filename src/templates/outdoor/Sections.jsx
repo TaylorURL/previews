@@ -37,7 +37,9 @@ import {
   Wrench,
 } from 'lucide-react';
 import { mapsHref, ratingLine, telHref } from '../../utils/brands/BrandUtility.js';
-import { EnquiryForm, Img, Stars } from '../shared.jsx';
+import { EnquiryForm } from '../../components/enquiries/EnquiryForm.jsx';
+import { Img } from '../../components/images/Img.jsx';
+import { Stars } from '../../components/reviews/ReviewQuotes.jsx';
 import Topo from './Topo.jsx';
 import { areaOf, askOf, list, phonesOf } from './util.js';
 import { Eyebrow, Unbroken, WithArrow, display, h2, lead, pad, wrap } from './ui.jsx';

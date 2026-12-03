@@ -90,7 +90,11 @@
 import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { EnquiryForm, Img, Stars, Facts, StudioCredit } from './shared.jsx';
+import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { Stars } from '../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../components/studio/StudioCredit.jsx';
 import Header from './flooring/Header.jsx';
 import { BrandMark, Eyebrow, MASONRY, h2, light, outline, pad, solid, wrap } from './flooring/parts.jsx';
 

@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { Img, Logo, Stars, Facts, hexOr, StudioCredit } from './shared.jsx';
+import { Logo } from '../components/brands/BrandLogo.jsx';
+import { Facts } from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { Stars } from '../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../components/studio/StudioCredit.jsx';
+import { hexOr } from '../utils/colors/ColorUtility.js';
 import { onColor } from './barber/color.js';
 
 /** Primary pulled toward the ink color, so it stays readable as text on the dark ground. */

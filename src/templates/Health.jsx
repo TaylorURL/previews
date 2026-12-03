@@ -117,7 +117,13 @@ import {
   X,
 } from 'lucide-react';
 import { brandVars, displayVars, mapsHref, telHref } from '../utils/brands/BrandUtility.js';
-import { BrandLogo, EnquiryForm, Facts, Img, phonesOf, Stars, StudioCredit } from './shared.jsx';
+import { BrandLogo } from '../components/brands/BrandLogo.jsx';
+import { EnquiryForm } from '../components/enquiries/EnquiryForm.jsx';
+import { Facts } from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { Stars } from '../components/reviews/ReviewQuotes.jsx';
+import { StudioCredit } from '../components/studio/StudioCredit.jsx';
+import { phonesOf } from '../utils/brands/BrandFactUtility.js';
 import { Backdrop, MapArt, Orbit } from './health/art.jsx';
 import { highlightIcon, kindIcon, treatmentIcon } from './health/icons.jsx';
 import { isDoctor, labelCase, list, opening, openDays, palette, paras, welcomesNew } from './health/util.js';

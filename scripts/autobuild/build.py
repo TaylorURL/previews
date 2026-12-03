@@ -558,7 +558,7 @@ def _build(prospect, root, slug, known):
             mark, placement, logo_src, logo_raw = _logo(pages, business, name, scratch, notes)
         except NoLogo as reason:
             # The page sets the name in type where the logo goes (BrandLogo in
-            # src/templates/shared.jsx), and the colors come from their stylesheet.
+            # src/components/brands/BrandLogo.jsx), and the colors come from their stylesheet.
             mark = placement = logo_src = logo_raw = None
             notes.append(f"the name is set in type for a logo: {reason}")
         logo_fields = logo.write(mark, placement, folder, slug) if mark is not None else {}

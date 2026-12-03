@@ -4,7 +4,7 @@
  * and the colors the template derives from the brand's own.
  */
 import { luminance } from '../../utils/colors/ColorUtility.js';
-import { hexOr, mixHex } from '../shared.jsx';
+import { hexOr, mixHex } from '../../utils/colors/ColorUtility.js';
 
 export const list = (value) => (Array.isArray(value) ? value.filter((v) => v !== null && v !== undefined && v !== '') : []);
 export const paras = (value) => (Array.isArray(value) ? value.filter(Boolean) : value ? [value] : []);

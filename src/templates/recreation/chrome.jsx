@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { mapsHref } from '../../utils/brands/BrandUtility.js';
-import { BrandLogo, StudioCredit } from '../shared.jsx';
+import { BrandLogo } from '../../components/brands/BrandLogo.jsx';
+import { StudioCredit } from '../../components/studio/StudioCredit.jsx';
 import { Confetti, ghost, list, onP, outline, pop, pt, solid, wrap } from './ui.jsx';
 
 /** The header, the closing band, the footer and the phone's action bar. */

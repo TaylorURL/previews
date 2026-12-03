@@ -102,7 +102,9 @@
 
 import { ArrowRight, Check, Clock, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { Facts, Img, Stars } from './shared.jsx';
+import { Facts } from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { Stars } from '../components/reviews/ReviewQuotes.jsx';
 import { CtaBand, Footer, Header, HoursStrip, HoursToday, MobileBar, useToday } from './autorepair/chrome.jsx';
 import { liftOn, onColor } from './autorepair/color.js';
 import { AppointmentForm, QuickBook } from './autorepair/forms.jsx';

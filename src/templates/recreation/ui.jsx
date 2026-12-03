@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { Img } from '../shared.jsx';
+import { Img } from '../../components/images/Img.jsx';
 
 /** The classes, parts and helpers every page of the recreation template shares. */
 

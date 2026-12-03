@@ -1,4 +1,7 @@
-import { BrandLogo, Facts, hexOr, mixHex, StudioCredit } from './shared.jsx';
+import { BrandLogo } from '../components/brands/BrandLogo.jsx';
+import { Facts } from '../components/facts/Facts.jsx';
+import { StudioCredit } from '../components/studio/StudioCredit.jsx';
+import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
 /**
  * FITNESS - a gym or group-training studio, drawn dark: a near-black ground,
  * the brand color as the one bright accent, oversized condensed capitals.

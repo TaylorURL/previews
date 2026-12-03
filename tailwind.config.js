@@ -28,7 +28,7 @@ export default {
         ground: token('bg'),
         // The header's ground and text: white and the brand's ink unless a
         // template sets its own. A logo never changes them; it is drawn to
-        // suit the header (BrandLogo in templates/shared.jsx).
+        // suit the header (src/components/brands/BrandLogo.jsx).
         head: 'var(--head, #ffffff)',
         'head-ink': 'var(--head-ink, var(--ink))',
         'head-soft': 'var(--head-soft, var(--muted, #5b6470))',

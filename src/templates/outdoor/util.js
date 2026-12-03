@@ -4,7 +4,7 @@
  * colors its dark grounds and buttons are painted in.
  */
 import { luminance } from '../../utils/colors/ColorUtility.js';
-import { hexOr, mixHex } from '../shared.jsx';
+import { hexOr, mixHex } from '../../utils/colors/ColorUtility.js';
 
 export const list = (v) => (Array.isArray(v) ? v : []);
 export const groupsOf = (b) => list(b.groups).filter((g) => g?.slug && g?.title);

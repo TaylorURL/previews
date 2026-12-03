@@ -7,7 +7,8 @@
  * and never reworded.
  */
 import { luminance } from '../../utils/colors/ColorUtility.js';
-import { extraPhonesOf, hexOr, mixHex, phonesOf } from '../shared.jsx';
+import { extraPhonesOf, phonesOf } from '../../utils/brands/BrandFactUtility.js';
+import { hexOr, mixHex } from '../../utils/colors/ColorUtility.js';
 
 export const list = (v) => (Array.isArray(v) ? v : []);
 const text = (v) => String(v ?? '').trim();

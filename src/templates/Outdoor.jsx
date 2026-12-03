@@ -60,7 +60,7 @@
  *     body       (req) CSS font stack for body text
  *     fonts      (req) Google Fonts stylesheet URL loading both faces
  *     logo, logoMono, logoWidth, logoHeight, logoRatio, logoGround,
- *     logoReads, logoName   As BrandLogo in shared.jsx reads them
+ *     logoReads, logoName   As BrandLogo.jsx reads them
  *
  *   heroStyle          "split" (the words beside the hero photo, which runs to
  *                      the screen's right edge), "photo" (the photo across the
@@ -122,11 +122,14 @@
  *                      each with its source (Google when absent)
  *   faqs               [{ q, a }] home page questions
  *   serviceArea        ["Lockhart", ...] towns served, beside the estimate form
- *   facts              As Facts in shared.jsx, above the home page's footer
+ *   facts              As Facts.jsx, above the home page's footer
  */
 import { Check, Clock3, Mail, MapPin, Phone, ShieldCheck, Siren } from 'lucide-react';
 import { brandVars, mapsHref, ratingLine, telHref } from '../utils/brands/BrandUtility.js';
-import { Facts, Img, Stars, hexOr, mixHex } from './shared.jsx';
+import { Facts } from '../components/facts/Facts.jsx';
+import { Img } from '../components/images/Img.jsx';
+import { Stars } from '../components/reviews/ReviewQuotes.jsx';
+import { hexOr, mixHex } from '../utils/colors/ColorUtility.js';
 import { EmergencyStrip, Footer, Header, LineStrip, MobileBar } from './outdoor/Chrome.jsx';
 import Gallery from './outdoor/Gallery.jsx';
 import { HomeHero, PageHero } from './outdoor/Hero.jsx';
