@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { counts, recordView } from './services/visits/VisitService.js';
-import PreviewBar from './PreviewBar.jsx';
+import PreviewBar from './components/previews/PreviewBar.jsx';
 import { TEMPLATES } from './templates.js';
 
 export default function App({ brand, path = '' }) {
