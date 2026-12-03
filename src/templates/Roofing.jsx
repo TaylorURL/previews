@@ -1219,8 +1219,10 @@ function Reviews({ b, className = '', max = 3 }) {
 function HighlightBand({ b }) {
   const items = highlightsOf(b);
   if (!items.length) return null;
+  // The white services section below brings its own top padding; the dark claim strip, where it follows, does not.
+  const bottom = list(b.claim?.steps).length ? 'pb-[clamp(2.5rem,5vw,3.5rem)]' : 'pb-2';
   return (
-    <section aria-label={`Why choose ${b.shortName}`} className="bg-white pb-2 pt-[clamp(2.5rem,5vw,3.5rem)]">
+    <section aria-label={`Why choose ${b.shortName}`} className={`bg-white ${bottom} pt-[clamp(2.5rem,5vw,3.5rem)]`}>
       <div className={wrap}>
         <Highlights
           items={items}
@@ -1689,8 +1691,9 @@ function ServicesIndex({ b, tel, stormHref }) {
       {GROUPS.map(([key, label]) => {
         const items = services.filter((s) => groupOf(s) === key);
         if (!items.length) return null;
-        // A row without a thumbnail starts its title where the others' photos sit, so they are drawn only when every row has one.
-        const photos = items.every((s) => s.image);
+        // A row without a thumbnail starts its title where the others' photos sit, so they are drawn only when every row
+        // on the page has one: a group with photos above groups without them reads as pictures gone missing.
+        const photos = services.every((s) => s.image);
         return (
           <section key={key} className="pt-[clamp(3.5rem,7vw,5.5rem)] last-of-type:pb-[clamp(3.5rem,7vw,5.5rem)]">
             <div className={wrap}>
