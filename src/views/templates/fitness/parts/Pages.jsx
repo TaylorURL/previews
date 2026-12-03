@@ -39,8 +39,6 @@ function HoursTable({ hours, className = '' }) {
   );
 }
 
-/* ------------------------------------------------------------------ home */
-
 function Hero({ b, ctx }) {
   const { hero } = b;
   const rating = ratingLine(b);
@@ -377,8 +375,6 @@ export function HomePage({ b, ctx }) {
   );
 }
 
-/* --------------------------------------------------------------- classes */
-
 export function ClassesPage({ b, ctx }) {
   return (
     <>
@@ -572,8 +568,6 @@ export function ClassPage({ b, ctx, c }) {
   );
 }
 
-/* -------------------------------------------------------------- schedule */
-
 const short = (day) => day.slice(0, 3);
 
 export function SchedulePage({ b, ctx }) {
@@ -727,8 +721,6 @@ function SessionCard({ s }) {
   );
 }
 
-/* ------------------------------------------------------------ membership */
-
 export function MembershipPage({ b, ctx }) {
   const m = b.membership || {};
   const tiers = ctx.tiers;
@@ -877,8 +869,6 @@ function TrialSteps({ b, ctx }) {
   );
 }
 
-/* --------------------------------------------------------------- coaches */
-
 export function CoachesPage({ b, ctx }) {
   return (
     <>
@@ -936,8 +926,6 @@ export function CoachesPage({ b, ctx }) {
     </>
   );
 }
-
-/* --------------------------------------------------------------- contact */
 
 export function ContactPage({ b, ctx }) {
   const directions = mapsHref(b);
