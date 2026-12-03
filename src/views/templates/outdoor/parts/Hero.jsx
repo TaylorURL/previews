@@ -1,7 +1,3 @@
-/**
- * The openings: the home page's hero in its three styles, and the shorter
- * opening every other page has.
- */
 import { ArrowRight, BadgeCheck, CalendarCheck, ChevronRight, MapPin } from 'lucide-react';
 import { ratingLine } from '../../../../utils/brands/BrandUtility.js';
 import { Img } from '../../../../components/images/Img.jsx';
@@ -14,11 +10,8 @@ import { Actions, Eyebrow, Unbroken, display, wrap } from './UI.jsx';
 const edge = 'lg:pl-[max(clamp(16px,4vw,64px),calc((100vw-1320px)/2+clamp(16px,4vw,64px)))]';
 const heroTitle = `${display} leading-[1.03]`;
 
-/**
- * The headline's size, by how long it is: a short line set large, a long one
- * (a list of services and a town) smaller, so it stays four lines or fewer
- * beside the photo and the buttons stay in the first screen.
- */
+/** The headline's size by its length, so a long one stays at four lines or fewer and the
+ * buttons stay on the first screen. */
 function titleSize(b, type) {
   const n = `${b.hero.title || ''} ${b.hero.titleAccent || ''}`.trim().length;
   if (type) {
@@ -88,11 +81,8 @@ function RatingCard({ b }) {
   );
 }
 
-/**
- * Beside the photo (split), over it (photo), or in type alone. On a phone the
- * photo leads in both photo styles, with the headline set over its lower part
- * and the words and buttons on the brand's dark ground under it.
- */
+/** Beside the photo (split), over it (photo), or in type alone. On a phone the photo leads,
+ * the headline over its lower part and the rest on the dark ground below. */
 export function HomeHero({ b }) {
   const style = heroStyleOf(b);
   if (style === 'type') return <TypeHero b={b} />;
@@ -147,9 +137,8 @@ export function HomeHero({ b }) {
           <RatingCard b={b} />
         )}
       </div>
-      {/* Over the photo the headline keeps to the measure of the lead, inside the shade, and its coloured half is held to the
-          stricter --hl-photo; beside the photo on a large screen it is on the flat dark ground again. On a phone a long
-          headline lifts the eyebrow past the photo's shade, so the words carry a shade of their own reaching above it. */}
+      {/* Over the photo the headline keeps inside the shade and uses the stricter
+         --hl-photo; on a phone the words carry their own shade above the photo's. */}
       <div className={`relative isolate col-start-1 row-start-1 self-end px-gutter pb-2 before:absolute before:inset-x-0 before:-top-10 before:bottom-0 before:-z-10 before:bg-[linear-gradient(to_top,color-mix(in_srgb,var(--deep)_75%,transparent)_0%,color-mix(in_srgb,var(--deep)_75%,transparent)_calc(100%-3.5rem),transparent_100%)] before:content-[''] lg:row-start-2 lg:before:hidden lg:pb-0 lg:pt-16 ${edge} ${full ? 'lg:max-w-[52rem]' : 'lg:pr-14 xl:pr-20'}`}>
         <Eyebrow light>{b.hero.eyebrow}</Eyebrow>
         <Headline b={b} hl={full ? 'text-[color:var(--hl-photo)]' : 'text-[color:var(--hl-photo)] lg:text-[color:var(--hl)]'} className="text-white" />
@@ -235,11 +224,8 @@ function Crumbs({ crumbs, dark }) {
   );
 }
 
-/**
- * Every other page's opening: beside its photo when it has one, which runs to
- * the screen's right edge as the home page's does; else on the dark ground
- * with `aside` (what the page covers, how to call) beside the words.
- */
+/** Every other page's opening: beside its photo, which runs to the screen's right edge;
+ * without one, on the dark ground with `aside` beside the words. */
 export function PageHero({ b, crumbs, eyebrow, title, text, image, imageAlt, aside, children }) {
   if (image) {
     return (
