@@ -33,8 +33,6 @@ const GRID = { 1: 'max-w-xl', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-co
 /** Where an offering's card leads: its own page when it has one, else its place on the programs page. */
 const cardHref = (ctx, p) => (ctx.hasPage(p) ? `/programs/${p.slug}` : `/programs#${p.slug}`);
 
-/* ------------------------------------------------------------------ home */
-
 function Hero({ b, ctx }) {
   const { hero } = b;
   const rating = ratingLine(b);
@@ -301,8 +299,6 @@ export function HomePage({ b, ctx }) {
   );
 }
 
-/* -------------------------------------------------------------- programs */
-
 export function ProgramsPage({ b, ctx }) {
   const { k } = ctx;
   return (
@@ -475,8 +471,6 @@ export function ProgramPage({ b, ctx, p }) {
   );
 }
 
-/* --------------------------------------------------------------- parties */
-
 export function PartiesPage({ b, ctx }) {
   const p = b.parties;
   const packages = list(p.packages).filter((pk) => pk?.name);
@@ -549,8 +543,6 @@ export function PartiesPage({ b, ctx }) {
     </>
   );
 }
-
-/* ----------------------------------------------------------------- about */
 
 export function AboutPage({ b, ctx }) {
   const a = b.about || {};
@@ -667,8 +659,6 @@ export function AboutPage({ b, ctx }) {
     </>
   );
 }
-
-/* --------------------------------------------------------------- contact */
 
 export function ContactPage({ b, ctx }) {
   const { k } = ctx;
