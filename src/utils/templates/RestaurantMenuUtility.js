@@ -1,8 +1,5 @@
-/**
- * The menu of a brand file read into one shape: every section with a slug and
- * its items as objects, whether the file wrote an item as a dish or as a bare
- * name.
- */
+/** Reads a brand file's menu into one shape: each section with a slug, each item an object,
+ * whether the file wrote a dish or a bare name. */
 
 export const list = (value) => (Array.isArray(value) ? value : []);
 export const paragraphs = (text) => (Array.isArray(text) ? text.filter(Boolean) : text ? [text] : []);
@@ -42,10 +39,8 @@ export function priceOf(item) {
   return String(p);
 }
 
-/**
- * The dishes the home page shows: the ones marked featured, or else the first
- * dish of each section, then the second, until there are enough.
- */
+/** The dishes the home page shows: the featured ones, else each section's first, then second,
+ * until there are enough. */
 export function featuredOf(sections, max = 6) {
   const dishes = sections.filter((s) => !s.simple);
   const marked = dishes.flatMap((s) => s.items.filter((item) => item.featured));
