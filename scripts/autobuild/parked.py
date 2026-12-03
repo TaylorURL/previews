@@ -49,7 +49,7 @@ import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timezone
 
 from . import collect, drafts, gate, review, versus, vision
 from .__main__ import ROOT
@@ -79,6 +79,27 @@ WRITING_PASS = os.path.expanduser("~/bin/writing-pass.py")
 SECRETS = ("SUPABASE_SERVICE_ROLE_KEY", "CRON_SECRET", "PAGESPEED_API_KEY", "PLACES_API_KEY", "GOOGLE_PLACES_API_KEY",
            "RESEND_API_KEY", "GITHUB_PERSONAL_ACCESS_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")
 EXAMPLES = {"plumbing": "wedgeworthplumbing", "barber": "houranisbarbershop", "realestate": "styledrealestate"}
+# A business parked for not being clearly better than its own site waits this
+# long before it is built again, instead of a builder turn every morning. A
+# fail parks it again and restarts the wait. The reason's opening words come
+# from versus.problem() itself, so the two cannot drift apart.
+VERSUS_HOLD_DAYS = 30
+VERSUS_FAIL = versus.problem({"verdict": "fail", "ours": {"overall": 0}, "theirs": {"loaded": False},
+                              "reasons": []}).split(" (")[0]
+
+
+def versus_hold(row):
+    """Whether a parked row is still inside its versus hold. A row whose date
+    cannot be read is not held."""
+    if not (row.get("park_reason") or "").startswith(VERSUS_FAIL):
+        return False
+    try:
+        parked = datetime.fromisoformat(str(row.get("parked_at")).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if parked.tzinfo is None:
+        parked = parked.replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - parked).days < VERSUS_HOLD_DAYS
 
 ANSWER = {
     "type": "object",
@@ -527,14 +548,17 @@ def main(argv):
     args = parser.parse_args(argv)
     DRY = args.dry
 
-    report = {"found": 0, "built": [], "dropped": [], "parked": [], "sent": [], "not_sent": [], "not_live": [],
-              "notes": [], "paused": False, "cost_usd": 0.0, "versus": {}}
+    report = {"found": 0, "versus_held": 0, "built": [], "dropped": [], "parked": [], "sent": [], "not_sent": [],
+              "not_live": [], "notes": [], "paused": False, "cost_usd": 0.0, "versus": {}}
     drafts.prune()
     rows = [r for r in routine.due() if r.get("parked_at") and (not args.prospect or r["id"] in args.prospect)]
+    # A business named with --prospect is built whatever its hold.
+    report["versus_held"] = 0 if args.prospect else sum(map(versus_hold, rows))
+    rows = [r for r in rows if args.prospect or not versus_hold(r)]
     if args.limit:
         rows = rows[:args.limit]
     report["found"] = len(rows)
-    log(f"{len(rows)} parked businesses due a site")
+    log(f"{len(rows)} parked businesses due a site, {report['versus_held']} held back after a versus fail")
     stamp = datetime.now(HOUSTON).strftime("%Y%m%d-%H%M")
     n = 0
     try:
