@@ -1,10 +1,5 @@
-// Draws every page of each named brand file with the server build, and says
-// what is wrong with any of them: a page that throws, or one that prints a
-// value that was never filled in.
-//
-//   node scripts/services/previews/PreviewRenderService.mjs <ssr-dir> <slug>...
-//
-// Prints one JSON object: { "<slug>": ["problem", ...] }.
+// Renders every page of each brand with the server build and prints { slug: [problems] }.
+// node scripts/services/previews/PreviewRenderService.mjs <ssr-dir> <slug>...
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
