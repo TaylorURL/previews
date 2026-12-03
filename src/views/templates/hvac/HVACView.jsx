@@ -113,7 +113,7 @@
  *     note             Small print under the tiers
  *
  *   about        (req) About page and home teaser:
- *     eyebrow          "About the company"
+ *     eyebrow          "About us"
  *     title      (req) Headline
  *     text       (req) Array of paragraphs
  *     image      (req) Photo of the team, van or shop

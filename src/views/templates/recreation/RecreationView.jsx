@@ -158,7 +158,7 @@
  *                 appear only with rating and reviewCount
  *   facts         optional. Anything the business's site says that no field above holds - safety
  *                 policies, certifications, waivers, payment, discounts - only as the business states
- *                 it: [{ heading, text } or { heading, items: [strings] }] (see Facts.jsx)
+ *                 it: [{ heading, text } or { heading, items: [strings] }] (see Facts in Facts.jsx)
  */
 import { Ticket, Trophy } from 'lucide-react';
 import { brandVars, displayVars, telHref } from '../../../utils/brands/BrandUtility.js';

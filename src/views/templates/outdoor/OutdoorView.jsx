@@ -60,7 +60,7 @@
  *     body       (req) CSS font stack for body text
  *     fonts      (req) Google Fonts stylesheet URL loading both faces
  *     logo, logoMono, logoWidth, logoHeight, logoRatio, logoGround,
- *     logoReads, logoName   As BrandLogo.jsx reads them
+ *     logoReads, logoName   As BrandLogo in BrandLogo.jsx reads them
  *
  *   heroStyle          "split" (the words beside the hero photo, which runs to
  *                      the screen's right edge), "photo" (the photo across the
@@ -122,7 +122,7 @@
  *                      each with its source (Google when absent)
  *   faqs               [{ q, a }] home page questions
  *   serviceArea        ["Lockhart", ...] towns served, beside the estimate form
- *   facts              As Facts.jsx, above the home page's footer
+ *   facts              As Facts in Facts.jsx, above the home page's footer
  */
 import { Check, Clock3, Mail, MapPin, Phone, ShieldCheck, Siren } from 'lucide-react';
 import { brandVars, mapsHref, ratingLine, telHref } from '../../../utils/brands/BrandUtility.js';

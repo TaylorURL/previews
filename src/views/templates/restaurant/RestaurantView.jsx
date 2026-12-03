@@ -166,7 +166,7 @@
  *                    caters to, as it lists them; on the contact page
  *   facts            anything else its own site tells a customer that has no
  *                    field here (payment, parking, happy hour, policies); see
- *                    Facts.jsx. A section above the home page footer
+ *                    Facts in Facts.jsx. A section above the home page footer
  *
  * PAGES. '' (home) is always drawn: hero, highlights row (when it has more than
  * the cuisine to show), featured dishes, hours and location, reviews, about,

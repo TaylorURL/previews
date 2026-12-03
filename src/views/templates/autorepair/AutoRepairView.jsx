@@ -82,7 +82,7 @@
  *   expectTitle    headline over them (default "What to expect")
  *   makes          ["Ford", "Toyota", ...] makes serviced; adds the Makes page,
  *                  the makes section and the Make choice in the forms
- *   makesTitle     headline over them (the view sets a default)
+ *   makesTitle     headline over them (default "Cars, trucks and SUVs we work on")
  *   makesText      a sentence about them
  *
  *   about          the About page; the home page shows its first paragraph

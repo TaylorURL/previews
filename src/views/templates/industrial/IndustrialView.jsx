@@ -48,7 +48,7 @@
  *     body       (req) CSS font stack for body text
  *     fonts      (req) Google Fonts stylesheet URL loading both faces
  *     logo, logoMono, logoWidth, logoHeight, logoRatio, logoGround, logoReads,
- *     logoName         As BrandLogo.jsx reads them
+ *     logoName         As BrandLogo in BrandLogo.jsx reads them
  *
  *   heroStyle          "split" (the default with hero.image: the words on the
  *                      dark ground beside the photo), "photo" (the photo full
@@ -81,9 +81,9 @@
  *   reviews            [{ author, text, source, rating }] quoted word for word
  *   emergency          { title, text } when they answer around the clock
  *   faqs               [{ q, a }]
- *   facts              As Facts.jsx reads them. A fact headed as
+ *   facts              As Facts in Facts.jsx reads them. A fact headed as
  *                      one of this template's sections (Industries Served,
- *                      Certifications, Machining Equipment, Locations,
+ *                      Certifications, Machining Equipment, Our Locations,
  *                      How a Job Runs, Selected Projects ...) is drawn in that
  *                      section instead, never in both; the rest stay with Facts
  */

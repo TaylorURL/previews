@@ -53,7 +53,7 @@
  *                   imageAlt  optional, with image.
  *                   covers    optional. [{ title, text }] what the service includes, two to six.
  *                   questions optional. [{ q, a }] questions about this service.
- *   process       optional. { title, text (optional), steps: [{ title, text }] } the "how it works" timeline, 2 to 5 steps.
+ *   process       optional. { title, text (optional), steps: [{ title, text }] } the "how we work" timeline, 2 to 5 steps.
  *   affiliations  optional. { title (optional), items: [strings] } carriers, underwriters or memberships, as text badges.
  *                 Only names the brand's own site lists.
  *   about         { title, text (string or [paragraphs]), image (optional), imageAlt (optional),
