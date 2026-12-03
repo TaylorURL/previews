@@ -1,15 +1,5 @@
-"""python3 -m scripts.services.websites.__tests__.test_WebsiteService
-
-Proves, with no website and no model asked, the parts of the photo search and
-the fact checks that decide what a preview shows: the large sizes asked of
-image services, the lazy loaders' attributes, redirects a browser follows
-(307 and 308, a 307 back to itself until a cookie is set), a site that sends
-its visitors to an address with the port written in still counting as itself,
-the hero's shapes, the quality rules against photographs blurred, flattened and
-recompressed, the optional facts left out rather than parking a business, and
-a listing whose number is the hiring line leading with the customer line instead,
-and a listing number stored as the texting service writes it.
-"""
+"""python3 -m scripts.services.websites.__tests__.test_WebsiteService Proves the photo search and
+fact checks that decide what a preview shows, with no site or model."""
 
 import http.server
 import io
@@ -177,9 +167,8 @@ def optional_facts():
 
 
 def hosts():
-    # cpa1099.com sends every visitor to "https://www.cpa1099.com:443/" and links
-    # its pages without the port; the listing's address at that domain was once
-    # refused as another business's, and the preview parked for want of an email.
+    # cpa1099.com redirects to "https://www.cpa1099.com:443/" but links without the port; both
+    # must count as the same site.
     assert collect.site_host("https://www.cpa1099.com:443/") == "cpa1099.com"
     assert collect.site_host("http://CPA1099.com/about-us") == "cpa1099.com"
     assert collect.site_host("https://awww.com/") == "awww.com"
