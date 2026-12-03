@@ -1,8 +1,3 @@
-/**
- * Small helpers the health template shares between its sections: reading the
- * brand file's optional fields, trimming a long paragraph to whole sentences,
- * and the colors the template derives from the brand's own.
- */
 import { luminance } from '../colors/ColorUtility.js';
 import { hexOr, mixHex } from '../colors/ColorUtility.js';
 
@@ -24,11 +19,8 @@ export function readableOn(hex, grounds, min = 4.5) {
   return '#000000';
 }
 
-/**
- * The template's colors, all taken from the brand's: the primary for buttons
- * and links (darkened only when white type would not read on it), pale washes
- * of it for the light grounds, and the accent for small labels and icons.
- */
+/** The template's colors, all from the brand's: the primary for buttons and links (darkened
+ * only if white type would not read on it), pale washes for grounds, the accent for marks. */
 export function palette(brand) {
   const raw = hexOr(brand.primary, '#1f5f8b');
   // A near-black primary washes out to grey; its accent tints the grounds instead.
@@ -88,12 +80,8 @@ export function isDoctor(person) {
   return /^dr\.?\s/i.test(name) || /\b(D\.?C|D\.?D\.?S|D\.?M\.?D|M\.?D|D\.?O)\.?$/i.test(name.replace(/,?\s*$/, '')) || /\b(dentist|chiropractor|doctor|orthodontist|periodontist|endodontist|prosthodontist|oral surgeon|physician)\b/i.test(role);
 }
 
-/**
- * Whether their own words say the practice takes new patients: a brand file
- * may say so with `newPatients`, and otherwise any mention of new patients in
- * the copy taken from their site (forms, a first visit, a welcome) counts,
- * unless it says they are not taking them.
- */
+/** Whether their own words say the practice takes new patients: `newPatients`, or any mention of
+ * new patients in their copy, unless it says they are not taking them. */
 export function welcomesNew(b) {
   if (b.newPatients === false) return false;
   if (b.newPatients) return true;
