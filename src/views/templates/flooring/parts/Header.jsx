@@ -4,11 +4,8 @@ import { telHref } from '../../../../utils/brands/BrandUtility.js';
 import { Img } from '../../../../components/images/Img.jsx';
 import { BrandMark, btn, wrap } from './UI.jsx';
 
-/**
- * The flooring mega menu: hover or focus opens it, a click opens and closes
- * it for anyone without a pointer that hovers, and Escape or a click outside
- * puts it away.
- */
+/** The flooring mega menu: hover or focus opens it, a click toggles it for touch screens, and
+ * Escape or a click outside closes it. */
 function FlooringMenu({ b, cats, current }) {
   const [open, setOpen] = useState(false);
   const box = useRef(null);
