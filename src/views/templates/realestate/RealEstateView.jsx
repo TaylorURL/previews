@@ -94,9 +94,8 @@ export default function RealEstateView({ b }) {
   const address = `${b.address}, ${b.town}, ${b.state}${b.zip ? ` ${b.zip}` : ''}`;
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState('All');
-  // 'none' is a business that does not sell homes - a vacation rental manager,
-  // an apartment locator, a cash buyer - so it gets no homes for sale, no home
-  // search and no link to either.
+  // 'none' is a business that sells no homes (a rental manager, an apartment locator, a cash
+  // buyer): no homes for sale, no home search, no links to them.
   const hasListings = b.listings !== 'none';
   const nav = hasListings ? NAV : NAV.filter(([href]) => href !== '#listings');
   const toAreas = hasListings ? '#listings' : '#contact';
