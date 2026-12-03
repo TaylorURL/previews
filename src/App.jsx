@@ -12,7 +12,7 @@ export default function App({ brand, path = '' }) {
     // idle, so the first frame never waits on it and samples never load it.
     if (!counts(brand)) return;
     const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
-    later(() => import('./track.js').then(({ track }) => track(brand, path)).catch(() => {}));
+    later(() => import('./services/visits/VisitTrackingService.js').then(({ track }) => track(brand, path)).catch(() => {}));
   }, [brand, path]);
 
   if (!brand) {
