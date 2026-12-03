@@ -1,17 +1,5 @@
-// Opens each named business's built home page at desktop and phone size and
-// says what a reader would see wrong: a page wider than the screen, a header
-// button pushed off it, a picture that did not load, a section with nothing in
-// it, a logo drawn too small or larger than its file, and a photo stretched
-// past its pixels or cropped to a sliver of itself.
-//
-//   node scripts/services/previews/PreviewLayoutService.mjs <shots-dir|-> <slug>...
-//
-// Serves dist/ itself, so it needs `npm run build` first. Prints one JSON
-// object: { "<slug>": { "problems": [...], "logo": {...}, "shots": {...} } }.
-// With a directory it also writes, for each viewport, the top of the page
-// (<slug>-<viewport>-top.png), the whole page (<slug>-<viewport>.png) and the
-// logo's box in that picture's pixels, which PreviewVisualService.py reads to see whether
-// the logo sits in a box or fades into its ground.
+// Opens each business's built home page (npm run build first) and prints what looks wrong as JSON.
+// node scripts/services/previews/PreviewLayoutService.mjs <shots-dir|-> <slug>...
 
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
@@ -76,9 +64,8 @@ try {
           }
           const mark = document.querySelector('header img[data-logo]') || header?.querySelector('img');
           let logo = null;
-          // A brand with no logo of its own has its name set in type where the
-          // mark would go, which is how the templates are built to draw it. A
-          // header is only missing its logo when it carries neither.
+          // A brand with no logo shows its name in type where the logo goes; a header is only
+          // missing its logo when it has neither.
           const inType = header?.querySelector('[data-logo-name]');
           if (!mark) {
             if (!inType || !inType.innerText.trim()) issues.push('the header has no logo');
@@ -101,9 +88,8 @@ try {
             const nw = img.naturalWidth, nh = img.naturalHeight;
             const frame = box.width / box.height, own = nw / nh;
             const keep = fit === 'cover' ? Math.min(frame / own, own / frame) : 1;
-            // The pixels the frame draws from: a cropped photo spends fewer of its own across the frame.
-            // Measured in CSS pixels: a photo is enlarged when it has fewer pixels than the page draws it,
-            // whatever the screen's own density.
+            // The photo pixels the frame draws from, in CSS pixels: a photo is enlarged when it has
+            // fewer than the page draws, whatever the screen's density.
             const across = fit === 'cover' ? (frame > own ? nw : nh * frame) : nw;
             const stretch = box.width / across;
             if (stretch > STRETCH_MAX) issues.push(`${src} is drawn ${stretch.toFixed(1)}x larger than its pixels`);
