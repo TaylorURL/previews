@@ -1,25 +1,5 @@
-"""The facts about one business, read from its own website by a model and
-then proved word for word by arithmetic.
-
-    sheet(prospect, pages, business, notes)  -> the fact sheet, or None
-    google_reviews(prospect, notes)          -> (reviews, raw response) or ([], None)
-    supported(text, corpus)                  -> what in `text` the corpus does not say
-
-One `claude -p` call (ImageVisionService.py's way of calling it, on the subscription, never
-an API key) reads the pages the builder collected and the listing row, and
-returns every fact it finds with `quote`, the words on the page that state it,
-and `url`, the page they are on. The model is only a reader here: `verify`
-keeps an item only when its quote really is on that page once whitespace,
-case, quotes and dashes are made alike, and when what the item claims (a
-year, a phone number, a language, a person's name) is in that quote. What it
-drops is said in the notes, so a sheet that loses most of itself is visible.
-
-Every item carries an id ("s1", "h2", "t1"), which written copy (CopyService.py)
-cites sentence by sentence.
-
-PREVIEW_WRITE=off, a missing `claude` command, a refusal or a slow answer all
-give None, and the build goes on as it did before there was a sheet.
-"""
+"""Facts about one business, read from its own site by a model and kept only when the quote
+is really on that page. Each fact gets an id that copy cites. None when the call fails."""
 
 import functools
 import json
@@ -52,10 +32,8 @@ def available():
 
 
 def ask(prompt, schema, model=None, timeout=None):
-    """One question in words; the structured answer, or None (why is in last_error).
-
-    The prompt goes in on stdin, since a page's worth of text is longer than
-    Linux lets one argument be."""
+    """One question; the structured answer, or None (why is in last_error). The prompt goes in on
+    stdin because a page of text is longer than Linux allows in one argument."""
     global last_error
     if not available():
         last_error = "writing is switched off (PREVIEW_WRITE=off) or the claude command is missing"
@@ -106,9 +84,8 @@ def normal(text):
 
 
 def found_in(quote, text):
-    """True when the quote is in the text once both are made alike. An
-    ellipsis in the quote stands for words left out, and each part is then
-    looked for in order."""
+    """True when the quote is in the text once both are made alike. An ellipsis in the quote
+    stands for skipped words; each part is then looked for in order."""
     q = normal(str(quote or "")).strip(" \"'")
     if len(q) < 3:
         return False
@@ -180,13 +157,8 @@ def _corpus_has(word, hay):
 
 
 def supported(text, corpus):
-    """The things a sentence states that the corpus never does: its numbers,
-    phone numbers, years and prices, its capitalised names (people, towns,
-    brands, licences, bodies), number words, and every claim word above
-    (superlatives, guarantees, "free", 24/7, licensed, family owned...).
-    Empty when everything it says of that kind is in the corpus. It cannot
-    tell whether the sentence means what the corpus does; the model's check
-    (CopyService.py) is for that."""
+    """What a sentence says that the corpus never does: numbers, years, prices, names and
+    claim words. It cannot judge meaning; the model check in CopyService.py does that."""
     hay = normal(corpus)
     hay_digits = set(re.findall(r"\d+", re.sub(r"(?<=\d)[,.](?=\d{3}\b)", "", hay)))
     said = normal(text)
@@ -201,9 +173,8 @@ def supported(text, corpus):
         hit = re.search(said_pattern, said)
         if hit and not re.search(own_pattern or re.escape(hit.group(0)), hay):
             out.append(hit.group(0))
-    # Capitalised words, read from the text as written. The word a sentence
-    # opens on is capitalised for the sentence, so it only counts as a name
-    # when it is not in the shape of an ordinary word.
+    # Capitalised words as written. A sentence's first word only counts as a name when it does not
+    # look like an ordinary word.
     raw = unicodedata.normalize("NFKC", str(text or "")).translate(SAME)
     for match in re.finditer(r"[^\W\d_](?:[\w'&.-]*[^\W_])?", raw):
         bare = re.sub(r"'s$", "", match.group(0)).strip(".-'")
@@ -383,11 +354,8 @@ PLACED = {"highlights", "credentials", "industries", "states", "towns", "steps",
 
 
 def verify(raw, texts, prospect, towns=()):
-    """The sheet with only what is proved, each item with an id; and what was
-    dropped, each with why. An item whose words set the business in another
-    state than its Google listing's, and never in its own town or state
-    ("a local roofing company out of Kansas City, MO" for a roofer in Crosby,
-    TX), is dropped: their site was written for somewhere else."""
+    """The sheet with only proved items, each with an id, and what was dropped and why.
+    An item that places the business only in another state is dropped."""
     kept, dropped = {}, []
     listing = " ".join(listing_lines(prospect))
     _, town, state, _ = compose.address_parts(prospect)
@@ -545,11 +513,8 @@ OPTIONAL = ("industries", "statesServed", "credentials", "highlights", "steps", 
 
 
 def drop_unproved(brand, evidence, notes):
-    """Takes out of `brand` every optional item (OPTIONAL) that the check
-    before landing (check.written) would refuse, one item at a time, and says
-    in the notes what went and why. What the page needs - the name, phone,
-    address, headline, lead, about text, summary and services - is left as it
-    is, so those keep their checks and still park a business that fails them."""
+    """Removes each optional item the landing check (check.written) would refuse, with why.
+    Required parts like the name, phone and services stay, so they can still park it."""
     from ..brands import BrandCheckService as check
     base = set(check.written({}, evidence))
 
@@ -609,8 +574,6 @@ def corpus(fact_sheet, prospect, extra=()):
     return "\n".join(out + list(extra))
 
 
-# --- Google reviews -------------------------------------------------------------------------------
-
 PLACES = "https://places.googleapis.com/v1/places/{}"
 REVIEWS_SHOWN = 3
 
@@ -637,10 +600,8 @@ def review_text(review):
 
 
 def google_reviews(prospect, notes):
-    """Up to three recent four- and five-star Google reviews, quoted as written
-    with the author as first name and last initial, and the raw answer they
-    came from, which the checks prove every quote against. Nothing without
-    PLACES_API_KEY or a place_id."""
+    """Up to three recent 4- and 5-star Google reviews, quoted as written, plus the raw answer
+    they are checked against. Nothing without PLACES_API_KEY or a place_id."""
     key = os.environ.get("PLACES_API_KEY")
     place = prospect.get("place_id")
     if not key or not place or os.environ.get("PREVIEW_REVIEWS", "on") == "off":
