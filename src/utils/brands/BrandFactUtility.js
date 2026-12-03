@@ -45,12 +45,8 @@ const digits = (v) =>
     .replace(/\D/g, '')
     .replace(/^1(?=\d{10}$)/, '');
 
-/**
- * How much of the logo survives on `ground`, from 0 to 1, read off logoReads:
- * what the build measured on grays from black to white, taken at the gray as
- * light as this ground. A brand file from before it reads only on a ground
- * close to the one it was made for.
- */
+/** How much of the logo survives on `ground` (0 to 1), read off the build's logoReads.
+ * Older brand files read only on a ground close to the one the logo was made for. */
 export function logoStands(brand, ground) {
   const level = brand.logoReads;
   if (!Array.isArray(level) || level.length < 2) {
@@ -64,10 +60,8 @@ export function logoStands(brand, ground) {
   };
   const at = gray(ground);
   const i = Math.min(level.length - 2, Math.floor(at));
-  // A mark drawn for one of those grays (white, black) reads in full only on it:
-  // its pale or dark tints vanish on a ground just off it, so a ground between
-  // it and the next gray is held to that gray (a silver mark drawn for white
-  // loses its highlights on a pale gray footer).
+  // A mark made for white or black reads in full only there: a ground between it and the next
+  // gray is held to that gray, since its pale or dark tints vanish just off it.
   const drawn = gray(brand.logoGround);
   const native = Math.abs(drawn - Math.round(drawn)) < 0.01 ? Math.round(drawn) : -1;
   if (native === i + 1 && at < native - 0.01) return level[i];
@@ -75,14 +69,8 @@ export function logoStands(brand, ground) {
   return level[i] + (level[i + 1] - level[i]) * (at - i);
 }
 
-/**
- * How the home page opens: "photo" (the photo across the band under a wash
- * that keeps the words legible), "split" (the words beside the photo) or
- * "type" (no photo: a designed band of type in the brand's own colors). A
- * brand that names none opens with `fallback` when it has a photo (the
- * template's own photo hero, "split" unless it says otherwise) and with type
- * when it has none; one that asks for a photo style without a photo gets type.
- */
+/** How the home page opens: "photo", "split" or "type" (no photo). With no style named, a brand
+ * with a photo opens with `fallback`; a brand with no photo always opens with type. */
 export function heroStyleOf(b, fallback = 'split') {
   if (!b?.hero?.image) return 'type';
   if (['photo', 'split', 'type'].includes(b.heroStyle)) return b.heroStyle;
@@ -101,12 +89,8 @@ export function highlightsOf(b) {
     .slice(0, 4);
 }
 
-/**
- * Every phone line the business gives, the main one first, as
- * [{ label, number, href, main }]. `phone` is the Google listing's number and
- * `phones` adds labelled lines ("Español"); a line there with the main number
- * only labels it, rather than listing it twice.
- */
+/** Every phone line, the main one first: [{ label, number, href, main }]. A labelled line with
+ * the main number only labels it, so it is not listed twice. */
 export function phonesOf(b) {
   const main = { label: '', number: str(b?.phone), main: true };
   const extra = [];
@@ -127,10 +111,7 @@ export function phonesOf(b) {
   return [main, ...extra].filter((p) => p.number).map((p) => ({ ...p, href: telHref(p.number) }));
 }
 
-/**
- * A line's label when it says something: "Español" or "After hours", not
- * "Main" or "Phone", which only stand beside another line's label.
- */
+/** A line's label when it says something ("Español", "After hours"), not "Main" or "Phone". */
 export function telling(label) {
   return /^(main|phone|office|call|tel|telephone|number)$/i.test(str(label)) ? '' : str(label);
 }
@@ -143,11 +124,8 @@ export function languagesOf(b) {
   return arr(b?.languages).map(str).filter(Boolean);
 }
 
-/**
- * Reviews quoted word for word: [{ author, text, source, rating }]. A
- * testimonial on their own site may carry no author's name, so only its
- * words are required; it is then credited to where it was left.
- */
+/** Reviews quoted word for word: [{ author, text, source, rating }]. A testimonial may have no
+ * author; it is then credited to where it was left. */
 export function reviewsOf(b) {
   return arr(b?.reviews).filter((r) => r && str(r.text) && (str(r.author) || sourceOf(r)));
 }
@@ -189,11 +167,7 @@ export function sourceOf(review) {
   return s;
 }
 
-/**
- * The icon a highlight's free word stands for ("family", "award", "spanish"),
- * read from the word or, without one, from its title. Anything unknown is a
- * plain check badge.
- */
+/** The icon a highlight's word (or else its title) stands for; anything unknown is a check. */
 const HIGHLIGHT_ICONS = [
   [/famil|owner|people|user|team|crew|staff|veteran|local.?own/, Users],
   [/award|medal|trophy|best|winner|top.?rated/, Award],
