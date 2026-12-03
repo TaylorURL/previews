@@ -51,6 +51,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
+from ..services.letters.LetterCountService import line as letter_count_line
 from . import collect, drafts, gate, review, versus, vision
 from .__main__ import ROOT
 from .build import Parked, build
@@ -592,6 +593,7 @@ def main(argv):
               f"{'ready to land (a trial lands nothing)' if DRY else 'built and registered'}, "
               f"{len(report['dropped'])} were dropped and {len(report['parked'])} stay parked; "
               f"the builders' turns came to ${report['cost_usd']:.2f} at API prices.")
+    print(letter_count_line())
     print("ROUTINE-STATUS: " + status(report, report["found"]))
 
 
