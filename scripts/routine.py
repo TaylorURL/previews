@@ -49,6 +49,7 @@ Commands:
 """
 
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -62,6 +63,10 @@ from datetime import datetime, timedelta, timezone
 
 SUPABASE = "https://gujgtjqqurildqurpffh.supabase.co"
 SEND = "https://www.taylorurl.com/api/outreach/previews"
+# How many times a Supabase call the network dropped is asked again, and
+# the pause before the first of those, grown by one step each time.
+REST_TRIES = 4
+REST_PAUSE = 3
 # The most text previews built ahead of the text line: sites wait for it to
 # open, and a draft built months before its text goes is a draft gone stale.
 TEXT_BACKLOG = 40
@@ -124,7 +129,20 @@ def key():
     return value
 
 
-def rest(method, path, body=None, prefer=None):
+def rest(method, path, body=None, prefer=None, repeatable=False):
+    """One Supabase REST call, asked again after a pause when the network drops
+    it: the Pi's link blinks a few times a day, and a run that treated one
+    blink as an answer stopped the whole pipeline until the next firing.
+
+    What may be asked again is the question, not the write. A failure raised
+    before the request was delivered - DNS, the connection, the TLS handshake -
+    reached nothing, so any call is safe to repeat. A failure while the answer
+    was coming back leaves it unknown whether the server acted, so only a call
+    that is the same asked twice is repeated: every GET, and a write the caller
+    marks repeatable because it sets fixed values or merges on a conflict.
+    Anything still failing after that is the run's failure and is raised, so a
+    link that is really down is reported rather than passed over.
+    """
     headers = {
         "apikey": key(),
         "Authorization": f"Bearer {key()}",
@@ -133,20 +151,36 @@ def rest(method, path, body=None, prefer=None):
     if prefer:
         headers["Prefer"] = prefer
     data = json.dumps(body).encode() if body is not None else None
-    request = urllib.request.Request(f"{SUPABASE}/rest/v1/{path}", data=data, method=method, headers=headers)
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            text = response.read().decode()
-            return json.loads(text) if text else None
-    except urllib.error.HTTPError as error:
-        body = error.read().decode()
+    repeatable = repeatable or method in ("GET", "HEAD")
+    for attempt in range(REST_TRIES):
+        request = urllib.request.Request(f"{SUPABASE}/rest/v1/{path}", data=data, method=method, headers=headers)
+        last = None
         try:
-            said = json.loads(body).get("message") or body
-        except ValueError:
-            said = body
-        # The message, not the failing row: the row is long enough that the
-        # last slice a run keeps never reaches the reason.
-        sys.exit(f"{method} {path}: {error.code} {said[:400]}")
+            with urllib.request.urlopen(request, timeout=30) as response:
+                text = response.read().decode()
+                return json.loads(text) if text else None
+        except urllib.error.HTTPError as error:
+            said = error.read().decode()
+            try:
+                said = json.loads(said).get("message") or said
+            except ValueError:
+                pass
+            # The message, not the failing row: the row is long enough that the
+            # last slice a run keeps never reaches the reason.
+            sys.exit(f"{method} {path}: {error.code} {said[:400]}")
+        except urllib.error.URLError as error:
+            # Raised by urllib before the request was sent, so nothing was
+            # delivered and the call may be repeated whatever its method is.
+            last = error.reason
+        except (TimeoutError, http.client.HTTPException, OSError) as error:
+            # The request went out and the answer did not come back whole.
+            if not repeatable:
+                sys.exit(f"{method} {path}: {error} after the request was sent; it may have been applied")
+            last = error
+        if attempt == REST_TRIES - 1:
+            sys.exit(f"{method} {path}: the network failed {REST_TRIES} times, last {last}")
+        print(f"{method} {path}: {last}; asking again in {REST_PAUSE * (attempt + 1)}s", file=sys.stderr, flush=True)
+        time.sleep(REST_PAUSE * (attempt + 1))
 
 
 def due():
@@ -165,10 +199,10 @@ def due():
                               "&channel=eq.text&sent_at=is.null"
                               "&outreach_prospects.preview_skipped_at=is.null") or [])
     if backlog < TEXT_BACKLOG:
-        texts = [row for row in rest("POST", "rpc/preview_text_candidates", {}) or []
+        texts = [row for row in rest("POST", "rpc/preview_text_candidates", {}, repeatable=True) or []
                  if row["industry"] in ready and row["industry"] not in ("professional", "health") and not row.get("parked_at")]
         rows += texts[:TEXT_BACKLOG - backlog]
-    rows += [dict(row, channel="email") for row in rest("POST", "rpc/preview_candidates", {}) or []]
+    rows += [dict(row, channel="email") for row in rest("POST", "rpc/preview_candidates", {}, repeatable=True) or []]
     return [row for row in rows if row["industry"] in ready]
 
 
@@ -198,6 +232,7 @@ def skip(prospect_id, reason):
         f"outreach_prospects?id=eq.{prospect_id}",
         {"preview_skipped_at": at, "preview_skip_reason": reason},
         prefer="return=minimal",
+        repeatable=True,
     )
     print(f"skipped {found[0]['name']}: {reason}")
 
@@ -248,7 +283,8 @@ def register(slug, prospect_id, letter_path):
         # A business with no address on file is sent its preview by text.
         "channel": "email" if prospect.get("email") else "text",
     }
-    rest("POST", "preview_sites?on_conflict=slug", row, prefer="resolution=merge-duplicates,return=minimal")
+    rest("POST", "preview_sites?on_conflict=slug", row, prefer="resolution=merge-duplicates,return=minimal",
+         repeatable=True)
     print(f"registered {slug} for {prospect['name']}{'' if prospect.get('email') else ', to go by text'}")
 
 
@@ -344,7 +380,7 @@ def shot(slug):
     # The version keeps a re-taken picture from being served out of a mail
     # client's cache under the old one.
     url = f"{SUPABASE}/storage/v1/object/public/{BUCKET}/{slug}.jpg?v={int(time.time())}"
-    rest("PATCH", f"preview_sites?slug=eq.{slug}", {"shot_url": url}, prefer="return=minimal")
+    rest("PATCH", f"preview_sites?slug=eq.{slug}", {"shot_url": url}, prefer="return=minimal", repeatable=True)
     print(f"{slug}: {url} ({len(data) // 1024} KB)")
 
 
