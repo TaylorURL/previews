@@ -1,34 +1,5 @@
-"""A preview's copy written from its checked fact sheet, and proved sentence by sentence.
-
-    write(prospect, family, kind, sheet, services, own, notes) -> copy, or None
-
-One `claude -p` call writes the hero, the services' summary line, blurbs for
-the services their site leaves undescribed or describes poorly, the about
-section, highlights and, where their site describes one, the steps of their
-process, in the voice CopyVoice.md gives the template's family. Each sentence
-comes back with the ids of the facts it relies on.
-
-A sentence survives only when both of these pass:
-
-  (a) facts.supported: every number, year, phone, price, capitalised name
-      (person, town, brand, licence, body), number word and claim word
-      (superlatives, guarantees, "free", 24/7, licensed, family owned) in it
-      is in the fact sheet or the listing; and it is free of filler.
-  (b) a second call, shown only the facts, the listing and the copy, finds
-      every claim in it supported.
-
-A sentence that fails either is rewritten once, in one more call, with its
-problems named, and checked again the same way; one that fails again is
-dropped. So the usual business costs two calls here (one to write, one to
-check) and the worst four. A part of the page left without a sentence falls
-back to the business's own words, as the builder made it before; writing that
-fails outright returns None and the build goes on with their own words, so the
-writer never parks a business by itself.
-
-The copy returned carries `lines`: every surviving sentence with where it is
-drawn, the fact ids it cites and the words it was checked against, which the
-build keeps as evidence and BrandCheckService.py proves again.
-"""
+"""A preview's copy written from its checked fact sheet. A sentence is kept only if its facts
+are on the sheet and a second call agrees; otherwise it is rewritten once, then dropped."""
 
 import json
 import os
@@ -216,9 +187,8 @@ BIDDING = re.compile(r"^(?:schedule|call|contact|book|request|get|order|visit|cl
 
 
 def problems_of(line, corpus, town, services, state=None, towns=()):
-    """What the arithmetic finds wrong with one line: (a) above, a line that
-    sets them in another state than their listing's, and a headline that is
-    a keyword string or a call to action."""
+    """What the arithmetic finds wrong with one line: unsupported facts, another state than the
+    listing's, or a headline that is a keyword string or a call to action."""
     out = []
     if compose.placed_elsewhere(line["text"], town, state, towns):
         out.append(f"sets them outside {state}, where their Google listing is")
@@ -401,11 +371,8 @@ def write(prospect, family, kind, sheet, services, notes, town=None, state=None,
     return _assemble(kept, answer, short, town, sheet, dropped, corpus)
 
 
-# One that opens on whom it speaks of ("We're...", "Our...", "You...") or on
-# how they work ("Built on trust...", "Serving..."), runs three words or more
-# and has its own full stop is a sentence, not the end of the title's. One
-# that opens on a name or a service ("Houston has relied on for decades.",
-# "Roof Replacement in Houston.") goes on from the title.
+# An accent that opens on a pronoun or verb, has three or more words and a full stop is its
+# own sentence. One that opens on a name or a service continues the title.
 STARTS_A_SENTENCE = re.compile(
     r"^(?:We|We['’](?:re|ve|ll)|Our|Us|You|You['’](?:re|ll)|Your|It|It['’]s|They|They['’]re|Their|There|This|That|"
     r"Built|Serving|Trusted|Proudly|Family|Locally)\b\S*(?:\s+\S+){2,}[.!?]$")
@@ -418,30 +385,23 @@ def _assemble(kept, answer, short, town, sheet, dropped, corpus):
     title, accent = text("hero.title"), text("hero.titleAccent")
     lead = " ".join(text(p) for p in sorted((p for p in by if p.startswith("hero.lead.")), key=lambda p: int(p.rsplit(".", 1)[1])))
     if title:
-        # An accent said again at the end of its title is said once, as the
-        # accent. The hvac and industrial heroes set the accent on the same
-        # line ("We do not compromise on quality, speed, or value."), so a
-        # title keeps the comma that joins them; one without an accent ends
-        # on its last word.
+        # An accent repeated at the end of its title is said once, as the accent. The hvac and
+        # industrial heroes put both on one line, so the title keeps its joining comma.
         said = accent.rstrip(".").lower()
         if said and title.lower() == said:
             accent = ""
         elif said and title.lower().endswith(said):
             title = title[:-len(said)]
-        # An accent that opens on a word its title has already said ("made
-        # right and delivered on time." after "Precision CNC components, made
-        # since 2009") makes a second claim the same way, and the line reads
-        # as two stitched together; the title is kept on its own.
+        # An accent that opens on a word its title already said reads as two lines stitched
+        # together, so the title is kept on its own.
         opens = re.match(r"[A-Za-z]{4,}\b", accent)
         if opens and not re.fullmatch(r"with|your|that|this|from|have|they|will|what|when|where|which|their|our|and",
                                       opens.group(), re.I) \
                 and re.search(rf"\b{re.escape(opens.group())}\b", title, re.I):
             accent = ""
         title = title.rstrip() if accent else title.rstrip(" ,;:–—-")
-        # An accent that is a sentence of its own ("We're not comfortable until
-        # you are." after "Baytown's family HVAC company since 1947") is set on
-        # the same line, so a title that ends on a word without its full stop
-        # runs the two together; the title is given its full stop.
+        # An accent that is its own sentence sits on the title's line, so a title without a full
+        # stop gets one.
         if accent and STARTS_A_SENTENCE.match(accent) and re.search(r"[\w’')]$", title) \
                 and not re.search(r"\b(?:for|of|and|or|the|to|with|in|on|at|by|a|an|your|our|their|from|than)$", title, re.I):
             title += "."
@@ -457,9 +417,8 @@ def _assemble(kept, answer, short, town, sheet, dropped, corpus):
             blurbs[compose.plain(blurb["service"]).lower()] = {"text": said, "short": text(f"blurbs.{i}.short")}
     copy["blurbs"] = blurbs
     paragraphs = []
-    # A sentence the story already told, or that an earlier sentence opens on
-    # ("Fabrication is our passion." after "Fabrication is our passion, from
-    # overcoming challenges..."), is their site's copy-and-paste, told once.
+    # A sentence the story already told, or that opens an earlier sentence, is the site's own
+    # copy-and-paste; it is told once.
     told = []
     bare = lambda t: " ".join(re.findall(r"[a-z0-9’']+", t.lower()))
     for p, paragraph in enumerate((answer.get("about") or {}).get("paragraphs") or []):
@@ -478,9 +437,8 @@ def _assemble(kept, answer, short, town, sheet, dropped, corpus):
     for i, item in enumerate(answer.get("highlights") or []):
         if text(f"highlights.{i}.title") and text(f"highlights.{i}.text"):
             cites = set(by[f"highlights.{i}.title"]["facts"]) | set(by[f"highlights.{i}.text"]["facts"])
-            # A highlight sets them apart; a service restated does not, and
-            # nor does a coupon or a price, which goes stale on a page
-            # nobody keeps up.
+            # A highlight sets the business apart; a restated service, a coupon or a price (which
+            # goes stale) does not.
             if not any(re.match(r"(?:h|c|l|o|y|a)\d", c) for c in cites):
                 continue
             if OFFER.search(text(f"highlights.{i}.title") + " " + text(f"highlights.{i}.text")):
@@ -502,9 +460,8 @@ def _assemble(kept, answer, short, town, sheet, dropped, corpus):
 
 
 def _lead_rank(cites, sheet):
-    """How early their home page says what a highlight cites: its place in
-    what the home page leads with first, then where its quote stands on the
-    home page; one the home page never says comes after."""
+    """How early the home page says what a highlight cites: its place in the page's lead, then
+    where its quote stands. One the home page never says comes last."""
     pages = (sheet or {}).get("pages") or {}
     home = facts.normal(next(iter(pages.values()), ""))
     leads = [item for item in (sheet or {}).get("home_leads_with") or []]
