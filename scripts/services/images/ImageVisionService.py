@@ -1,20 +1,5 @@
-"""The look a person would give a preview's pictures, asked of a model that sees.
-
-Arithmetic on pixels (ImageQualityService.py, LogoService.py) cannot tell a photograph from a
-flyer with a photo in it, a watermark, a cartoon, a stock cut-out or a logo
-pasted where a photo belongs. This asks Claude, through the `claude` command
-the Pi's routines already run under, and reads back a verdict in a fixed JSON
-shape.
-
-It is a gate on top of the arithmetic, never instead of it. When the command
-is missing, refused or slow, or PREVIEW_VISION=off, every call here returns
-None and the build goes on with the arithmetic alone; the run's report says the
-look was skipped, so a long silence from it is visible rather than quiet.
-
-    screen_photos(paths)        -> {path: {"ok", "score", "why"}} or None
-    judge_logo(paths)           -> {"ok", "problems", "has_name"} or None
-    judge_page(paths)           -> {"ok", "problems"} or None
-"""
+"""Asks a model that sees about a preview's pictures (flyer, watermark, cartoon, cut-out), on
+top of the pixel checks. Missing, refused, slow or PREVIEW_VISION=off returns None."""
 
 import json
 import os
@@ -32,11 +17,8 @@ last_error = None
 
 
 def claude_bin():
-    """The claude entry the routines use, so a usage limit falls through to Grok.
-
-    The morning builders, the look and the review fixer all go through it. A
-    direct `claude` call is refused for the whole week once the limit is hit,
-    and a preview that needed a look or a build then stays parked."""
+    """The claude entry the routines use, which handles a usage limit; a direct `claude` call is
+    refused all week once the limit is hit, leaving previews parked."""
     fallback = os.path.expanduser("~/bin/claude-fallback.py")
     if os.path.isfile(fallback) and os.access(fallback, os.X_OK):
         return fallback
@@ -75,9 +57,7 @@ def _copy(paths, folder, longest=1100):
 
 
 def ask(prompt, paths, schema, longest=1100, model=None, timeout=None):
-    """One question about some pictures; the structured answer, or None. The
-    comparison with a business's own site (PreviewVersusService.py) asks its own model, given
-    longer to answer."""
+    """One question about some pictures; the structured answer, or None."""
     global last_error
     timeout = timeout or TIMEOUT
     if not available():
