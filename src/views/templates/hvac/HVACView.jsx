@@ -113,7 +113,7 @@
  *     note             Small print under the tiers
  *
  *   about        (req) About page and home teaser:
- *     eyebrow          "About us"
+ *     eyebrow          "About the company"
  *     title      (req) Headline
  *     text       (req) Array of paragraphs
  *     image      (req) Photo of the team, van or shop
@@ -251,13 +251,8 @@ const list = (v) => (Array.isArray(v) ? v : []);
 const askable = (groups) => [...groups.flatMap((g) => (list(g.services).length ? list(g.services).map((s) => s.title) : [g.title])), 'Something else'];
 const groupsOf = (b) => list(b.groups).filter((g) => g?.slug && g?.title);
 
-/**
- * What the site asks a visitor to do, by how the business takes on work. One
- * that comes out to the customer books a visit; one whose work is priced
- * before it starts takes a request for a quote; one that rents out space takes
- * a reservation. `ask` on the brand picks one, and a brand without it books
- * service.
- */
+/** What the site asks a visitor to do: book a visit, request a quote, or reserve space.
+ * `ask` on the brand picks one; without it the site books service. */
 const ASKS = {
   service: {
     act: 'Schedule Service',
@@ -368,8 +363,6 @@ function GroupIcon({ name, fallback = Wrench, size = 22, className = '' }) {
   return <Icon size={size} className={className} aria-hidden="true" />;
 }
 
-/* ------------------------------------------------------------------ header */
-
 function EmergencyStrip({ b, tel }) {
   if (!b.emergency) return null;
   return (
@@ -405,12 +398,8 @@ function EmergencyStrip({ b, tel }) {
   );
 }
 
-/**
- * Every phone line and the languages spoken, in a slim strip above the
- * header, for a business with more than one line or a language beyond
- * English to name. A business that answers 24/7 carries them in its
- * emergency strip instead.
- */
+/** Every phone line and language in a slim strip above the header, when there is more than one
+ * line or a language beyond English. A 24/7 business shows them in its emergency strip instead. */
 function LinesStrip({ b }) {
   const extra = extraPhonesOf(b);
   const langs = languagesOf(b);
@@ -717,8 +706,6 @@ function Header({ b, groups, tel, current }) {
   );
 }
 
-/* ------------------------------------------------------------- shared bits */
-
 function BookingCard({ b, groups, heading = 'h2', title, service }) {
   const H = heading;
   const w = askOf(b);
@@ -799,14 +786,8 @@ function TrustRow({ b }) {
   );
 }
 
-/**
- * The reviews quoted word for word, three on the home page, each naming where it was left.
- * A testimonial their site gives without a name is credited to a customer of the
- * business, so its card never closes on the source alone like a placeholder. The
- * credit names the business after "of", so a name opening on "A" isn't doubled
- * ("A A Phase Electric customer"), and drops "Website testimonial", which the
- * credit already says.
- */
+/** Reviews quoted word for word, each naming where it was left. An unnamed testimonial is
+ * credited to "a customer of <business>" so its card never ends on the source alone. */
 function Reviews({ b, surface = false, max = 3, more = false }) {
   const reviews = reviewsOf(b).map((r) =>
     String(r.author || '').trim()
@@ -906,9 +887,8 @@ function ClosingBand({ b, tel, title, text, flush = false }) {
             className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-primary opacity-60 blur-3xl"
             aria-hidden="true"
           />
-          {/* The buttons sit level with the heading, not at the foot of the
-              band: against a long service-area list they would otherwise drop
-              to the bottom and leave the top right an empty colored block. */}
+          {/* The buttons sit level with the heading, so a long area list cannot push them
+             down and leave an empty block top right. */}
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-start">
             <div>
               <Eyebrow light>{b.emergency ? b.emergency.title : askOf(b).eyebrow}</Eyebrow>
@@ -1092,11 +1072,8 @@ function Footer({ b, groups, tel }) {
   );
 }
 
-/**
- * The phone's call and book bar. The first screen already carries both
- * buttons, so the bar waits until the visitor scrolls past it rather than
- * floating over the opening words.
- */
+/** The phone's call and book bar. It appears only after the visitor scrolls past the first
+ * screen, which already has both buttons. */
 function MobileBar({ b, tel }) {
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -1125,14 +1102,8 @@ function MobileBar({ b, tel }) {
   );
 }
 
-/* --------------------------------------------------------------- home hero */
-
-/**
- * The booking card cut down to one row under the hero's words: what is
- * needed, the ZIP code and a phone number. A visit is still booked from the
- * first screen, but the headline and the photo lead it, rather than a tall
- * form standing where the photo should be.
- */
+/** The booking card cut down to one row under the hero's words (need, ZIP code, phone), so the
+ * headline and photo lead instead of a tall form. */
 function QuickBook({ b, groups, classic }) {
   const w = askOf(b);
   const options = askable(groups);
@@ -1176,13 +1147,8 @@ function QuickBook({ b, groups, classic }) {
   );
 }
 
-/**
- * The hero's words: the eyebrow, the headline, the lead, the call to action
- * and the number, any further lines (another language's), and the rating
- * where nothing beside the words carries it. `accent` sets the headline's
- * second half in the accent's light tint, which reads only where no photo
- * lies behind the words.
- */
+/** The hero's words, lines and rating. `accent` sets the headline's second half in the light
+ * accent tint, which reads only where no photo lies behind the words. */
 function HeroWords({ b, tel, classic, accent = false, ratingClass = '' }) {
   const lines = extraPhonesOf(b);
   return (
@@ -1223,12 +1189,8 @@ function HeroWords({ b, tel, classic, accent = false, ratingClass = '' }) {
   );
 }
 
-/**
- * A hero with no photo: the panel beside the words names what the business
- * does, group by group, each linked to its page, under its Google rating.
- * The services are the one thing every business here has, so the half
- * beside the words is never a bare block of color.
- */
+/** A hero with no photo: the panel beside the words lists the service groups, each linked, under
+ * the Google rating, so that half is never a bare block of color. */
 function ServicePanel({ b, groups, classic }) {
   const items = groups.length > 1 ? groups.map((g) => ({ href: `/${g.slug}`, title: g.title, icon: g.icon })) : list(groups[0]?.services).map((s) => ({ href: `/${groups[0].slug}#${s.slug}`, title: s.title, icon: s.icon || groups[0].icon }));
   if (!items.length) return null;
@@ -1263,21 +1225,8 @@ function ServicePanel({ b, groups, classic }) {
   );
 }
 
-/**
- * The home page's opening, in the style the brand asks for (heroStyle):
- *
- *   split  the words beside the photo, framed in its own proportions, with
- *          the Google rating pinned to its corner. The default with a photo.
- *   photo  the photo across the band behind the words, under a wash of the
- *          brand's deep color that keeps them legible. On a phone the photo
- *          stands whole above the words, as there it would be mostly wash.
- *   type   no photo: the brand's colors with depth (a gradient, a glow, a
- *          fine grid and rings spreading from the right), the headline at
- *          full size, and the services panel beside it. The default without.
- *
- * Each ends with the one-row booking card, so the first screen still books a
- * visit without the form leading it.
- */
+/** The home opening in the brand's heroStyle: split (words beside the photo), photo (photo
+ * behind the words) or type (no photo). Each ends with the one-row booking card. */
 function HomeHero({ b, groups, tel }) {
   const style = heroStyleOf(b);
   const classic = toneOf(b) === 'classic';
@@ -1354,10 +1303,8 @@ function HomeHero({ b, groups, tel }) {
       />
       <div className={`${wrap} pb-12 sm:pb-16 lg:pb-16 lg:pt-16`}>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14 xl:gap-20">
-          {/* On a phone the photo runs edge to edge above the words; from lg up it stands beside them in its own
-              proportions, no taller than the screen allows, so neither a squarer photo's foot nor a wide one's
-              ends are cut off. The rating is pinned to its corner only from lg up: across a phone's short photo the
-              card would sit over the people in it, so there it is a line under the words instead. */}
+          {/* On a phone the photo runs edge to edge above the words; from lg up it stands
+             beside them uncropped, with the rating on its corner. */}
           <div className="relative -mx-gutter min-w-0 lg:order-last lg:mx-0">
             {photo}
             {ratingLine(b) && (
@@ -1473,13 +1420,8 @@ function OwnerAndCredentials({ b, className = '', card = 'rounded-2xl bg-white p
   );
 }
 
-/* ------------------------------------------------------------------- pages */
-
-/**
- * The width of each of `n` home service cards: across three or four from lg
- * up, whichever leaves the last row fullest, as columns() in Professional.jsx.
- * The cards grow, so a short last row is filled by its own cards, not a blank.
- */
+/** The width of each of `n` home service cards: three or four across from lg up, whichever
+ * leaves the last row fullest. The cards grow to fill a short last row. */
 function cardBasis(n) {
   const half = 'md:basis-[calc(50%-0.625rem)]';
   if (n <= 2) return n === 2 ? half : '';
@@ -1568,9 +1510,8 @@ function Home({ b, groups, tel }) {
       {b.promo && (
         <section aria-label={b.promo.eyebrow} className="bg-white pb-[clamp(4rem,8vw,6.5rem)]">
           <div className={wrap}>
-            {/* Without a photo the banner is one column, and from lg up its
-                button stands to the right of the words rather than leaving
-                the right half bare. */}
+            {/* With no photo the banner is one column; from lg up its button sits right of the
+               words. */}
             <div className={`grid overflow-hidden rounded-[28px] bg-primary text-[color:var(--on-primary)] ${b.promo.image ? 'lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]' : ''}`}>
               <div className={`relative isolate px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16 ${b.promo.image ? '' : 'lg:flex lg:items-center lg:gap-12'}`}>
                 <div className={`absolute inset-0 -z-10 opacity-40 ${gridBg} [mask-image:linear-gradient(120deg,black,transparent_70%)]`} aria-hidden="true" />
@@ -1614,9 +1555,8 @@ function Home({ b, groups, tel }) {
 
       {b.about && (
         <section className={`${pad} bg-surface`}>
-          {/* The photo stands level with the heading, so words that run longer than it never leave a bare block above it.
-              It is drawn in its own proportions and only one too tall for the cap is cut, held by its top edge so a portrait
-              keeps the person's head. The year stands under it, never over what the photo shows. */}
+          {/* The photo stands level with the heading, cut only when too tall (held by its top
+             so a portrait keeps the head). The year sits under it, never over it. */}
           <div className={`${wrap} grid items-start gap-10 ${b.about.image ? 'md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]' : ''} lg:gap-20`}>
             {b.about.image && (
             <div>
@@ -1711,10 +1651,8 @@ function townWords(town) {
   return new RegExp(`\\b${town.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
 }
 
-/**
- * The words a text capitalises inside its sentences: names such as a maker's ('your Polaris pool cleaner'). The
- * business's own name is left out, so the trade words in it ('Two Brothers Foundation Repair') are not names.
- */
+/** The words a text capitalises mid-sentence: names such as a maker's ('your Polaris pool
+ * cleaner'). The business's own name is left out, since its trade words are not names. */
 function namedWords(text, own = []) {
   const named = new Set();
   const plain = own.filter(Boolean).reduce((t, name) => t.split(name).join(' '), String(text || ''));
@@ -1726,10 +1664,11 @@ function namedWords(text, own = []) {
   return named;
 }
 
-/** A word written all in capitals, as an initialism is ('I', 'HVAC', 'A/C'), but not the article 'A'. */
+/** A word written all in capitals, as an initialism is ('HVAC', 'A/C'), but not the article 'A'. */
 const initialism = (word) => /^[^a-z]*[A-Z][^a-z]*$/.test(word) && word !== 'A';
 
-/** A name lowered to run inside a sentence, the towns in it, its initialisms ('I & E') and any word its own text writes as a name keeping their capitals. */
+/** A name lowered to run inside a sentence, keeping capitals on towns, initialisms ('A/C') and
+ * any word its own text writes as a name. */
 function lowerName(title, towns, text, own) {
   if (own.includes(title)) return title;
   const named = namedWords(text, own);
@@ -1750,10 +1689,8 @@ function namesOf(b) {
   return [b.name, b.shortName, ...brandsOf(b)];
 }
 
-/**
- * The groups that are the business's own brands ('Hawkins Air Conditioning & Refrigeration'): a title whose opening
- * words its own about words write as a name inside a sentence ('our own brands, Hawkins Air Conditioning and …').
- */
+/** The groups that are the business's own brands: a title whose opening words its about text
+ * writes as a name mid-sentence. */
 function brandsOf(b) {
   const said = [b.summary, b.about?.text].flat().filter(Boolean).join(' ');
   return groupsOf(b)
@@ -1765,11 +1702,8 @@ function brandsOf(b) {
     });
 }
 
-/**
- * What the closing band asks if they need: the goods of a sale ('Marine Equipment Sales' is 'marine equipment', and
- * one thing takes its article: 'Generator Sales' is 'a generator'), supplies as supplies ('Crew Supplies'), else the
- * work as a service, unless it is already named as things done ('Structural Foundation Assessments', 'Heat Pumps').
- */
+/** What the closing band asks if they need: a sale's goods ('Generator Sales' is 'a generator'),
+ * supplies as supplies, else the work as a service unless already named as things done. */
 function needOf(b, group) {
   const name = lowerName(group.title, townsOf(b), group.intro, namesOf(b));
   if (/\s(?:supply|supplies)$/i.test(name)) return name.replace(/supply$/i, 'supplies');
@@ -1867,9 +1801,8 @@ function GroupPage({ b, groups, group, tel }) {
       <section className={`${pad} bg-white`}>
         {/* A list of one has its form in the hero already, so its card stands alone rather than beside the form again. */}
         <div className={`${wrap} grid gap-12 ${services.length > 1 ? 'lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16' : ''}`}>
-          {/* content-start, so a short list keeps its cards their own height rather than stretching them to the form's.
-              min-w-0 here and on each card, with the text free to break a long email or web address, so a card never runs
-              past the page's margin: this list is a grid of its own, whose column would otherwise widen to the longest word. */}
+          {/* content-start keeps short cards their own height; min-w-0 lets a long email
+             or web address break, so no card runs past the page margin. */}
           <div className="grid min-w-0 content-start gap-5">
             {services.map((s, i) => (
               <article key={s.slug} id={s.slug} className={`${anchor} min-w-0 rounded-2xl border border-line p-6 sm:p-8`}>
