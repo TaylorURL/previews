@@ -1,19 +1,5 @@
-// The home page of a website as a visitor first sees it, for the comparison
-// of a preview with the business's own site (PreviewVersusService.py): the top of the page
-// on a desktop screen, the top on an iPhone 13, and the whole desktop page.
-//
-//   node scripts/services/websites/WebsiteCaptureService.mjs <dir> <name>=<target>...
-//
-// A target is a web address, or dist:<slug> for a preview built into dist/
-// (served here, so it needs `npm run build` first). Writes
-// <dir>/<name>-desktop-top.jpg (1440 x 900), <name>-phone-top.jpg (390 x 844
-// at twice the density, as the letter's picture is taken) and
-// <name>-desktop-full.jpg (the desktop page, at most FULL_MAX tall), and
-// prints { "<name>": { "ok": true, "url", "final", "desktop_top", "phone_top",
-// "desktop_full" } } or { "<name>": { "ok": false, "url", "error" } } for a page
-// that did not open, answered an error, or ran past its time. The preview's
-// own strip ("A preview, not a live site") is taken off, as the letter's
-// picture leaves it out, so the two sites are seen alike.
+// Shoots the top of a site on desktop and phone and the whole desktop page, to compare a
+// preview with the business's own site. A target is a URL or dist:<slug>.
 
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
@@ -111,10 +97,8 @@ try {
             await page.screenshot({ path: top, type: 'jpeg', quality: 82 });
             shots[`${view}_top`] = top;
             if (view === 'desktop') {
-              // Every lazy picture and every part that slides in as it is scrolled
-              // to is brought into view once, so the whole page is drawn as a
-              // visitor scrolling down it sees it; parts the common animation
-              // kits keep hidden until then are shown outright.
+              // Scrolls every lazy picture and slide-in part into view once, and shows parts that
+              // common animation kits keep hidden, so the page is drawn as a visitor sees it.
               await page.addStyleTag({ content: '[data-aos],.wow,.elementor-invisible,.animate__animated{opacity:1!important;visibility:visible!important;transform:none!important}' }).catch(() => {});
               await page.evaluate(async (most) => {
                 for (let y = 0; y < Math.min(document.body.scrollHeight, most); y += 450) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 140)); }
