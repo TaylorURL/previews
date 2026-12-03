@@ -1,19 +1,5 @@
-// Every picture a browser shows on some pages of a business's own website,
-// for a site whose photos a plain fetch never sees: put on the page by
-// script, loaded lazily as it is scrolled, or drawn as a CSS background
-// (WebsiteService.py, drawn_images()).
-//
-//   node scripts/services/websites/WebsitePhotoService.mjs <seconds> <url>...
-//
-// Opens each page in turn at a desktop size, scrolls it to the bottom so
-// lazy pictures load, and reads what it draws: each <img>'s current source
-// and the largest in its srcset, the sources a lazy loader keeps in data-
-// attributes, <picture> sources, video posters, and the computed background
-// image of every element at least 300px wide. Stops opening pages once the
-// seconds are spent. The first page's links to a gallery of their work are
-// opened next, as that is where a business keeps its photos. Prints [{ "url", "ok", "final", "images": [{ "src",
-// "kind", "drawn": [w, h], "natural": [w, h], "alt", "hint", "header" }] }]
-// in the order the pages were given, each page's pictures largest first.
+// Lists every picture a browser shows on some pages of a site, largest first, for photos a
+// plain fetch misses. Usage: node WebsitePhotoService.mjs <seconds> <url>...
 
 import { chromium } from 'playwright-core';
 import { browserPath } from '../../constants/browsers/ChromiumConfig.mjs';
