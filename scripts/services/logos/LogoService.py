@@ -663,6 +663,14 @@ def mono(arr, ground):
             bright_in_dark, dark_in_bright = _held(bright, dark & ~dark_in_bright), _held(dark, bright & ~bright_in_dark)
             keep = np.where(bright_in_dark, np.clip((cut - level) / 0.5 + 0.5, 0, 1), keep)
             keep = np.minimum(keep, np.where(dark_in_bright, np.clip((level - cut) / 0.5 + 0.5, 0, 1), 1))
+            # Where the cut-through ink is only an outline round letters filled in the outer ink
+            # (red letters ringed in yellow on a blue badge), the fill is cut through with it, so
+            # the letters show whole and the badge is not left a blank block with hairlines in it.
+            # A ground under letters (a white disc behind navy words) is more than what it holds.
+            ringed = _held(dark, bright_in_dark) & _filled(bright_in_dark)
+            if ringed.sum() > bright_in_dark.sum():
+                keep = np.where(ringed, 0.0, keep)
+                bright_in_dark = bright_in_dark | ringed
             # A fill that fades toward the ground (red letters washing to white) is cut through
             # whole, so its faint tints do not hang as a haze in the hole.
             holes = bright_in_dark | dark_in_bright
