@@ -1,4 +1,4 @@
-"""Weekly read-only count of preview letters sent, replies and opt-outs, written to COUNTS by
+"""Weekly read-only count of preview letters sent, replies, opt-outs and payments, written to COUNTS by
 rename. Run from the previews checkout; the last line is the ROUTINE-STATUS."""
 
 import importlib.util
@@ -43,9 +43,20 @@ def read_all(db, path):
 
 
 def tally(rows):
-    # Payments are not counted: no payment row carries a letter prospect's id yet.
     return {"sent": len(rows), "replies": sum(row["replied"] for row in rows),
-            "opt_outs": sum(row["opted_out"] for row in rows), "paid": None}
+            "opt_outs": sum(row["opted_out"] for row in rows), "paid": sum(row["paid"] for row in rows)}
+
+
+def payments(db):
+    """Earliest paid_at for each buyer email. The Stripe webhook writes one projects row per
+    paid build and carries no prospect id, so a letter is matched to a payment by email."""
+    paid = {}
+    for row in read_all(db, "projects?select=id,email,paid_at,created_at&order=id"):
+        email = (row.get("email") or "").strip().lower()
+        at = db.instant(row.get("paid_at") or row.get("created_at"))
+        if email and at and (email not in paid or at < paid[email]):
+            paid[email] = at
+    return paid
 
 
 def count(db, now):
@@ -58,8 +69,9 @@ def count(db, now):
     prospects = {}
     for at in range(0, len(ids), IDS_AT_ONCE):
         run = ",".join(ids[at:at + IDS_AT_ONCE])
-        for row in read_all(db, f"outreach_prospects?select=id,stage,replied_at&id=in.({run})&order=id"):
+        for row in read_all(db, f"outreach_prospects?select=id,stage,replied_at,email&id=in.({run})&order=id"):
             prospects[str(row["id"])] = row
+    paid_at = payments(db)
     rows = []
     for site in sites:
         sent = db.instant(site["sent_at"])
@@ -69,7 +81,9 @@ def count(db, now):
         # A link unsubscribe sets only the stage, with no time, so it counts in the
         # window of the letter; an unsubscribe can only follow contact.
         opted_out = prospect.get("stage") == "unsubscribed"
-        rows.append({"replied": wrote and not opted_out, "opted_out": opted_out})
+        bought = paid_at.get((prospect.get("email") or "").strip().lower())
+        rows.append({"replied": wrote and not opted_out, "opted_out": opted_out,
+                     "paid": bool(bought and bought >= sent)})
     return {"written_at": now.isoformat(), "weeks_counted": WEEKS, "total": tally(rows)}
 
 
