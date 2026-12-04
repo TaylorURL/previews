@@ -426,7 +426,7 @@ function AboutPage({ b, groups }) {
                     </h2>
                     <dl className="mt-4 grid gap-3">
                       {creds.map((c) => (
-                        <div key={c.label} className="flex flex-wrap justify-between gap-x-4 border-t border-line pt-3 text-[16px]">
+                        <div key={c.label} className="flex flex-col border-t border-line pt-3 text-[16px]">
                           <dt className={c.detail ? 'text-muted' : 'font-semibold text-ink'}>{c.label}</dt>
                           {c.detail && <dd className="m-0 font-semibold text-ink">{c.detail}</dd>}
                         </div>
