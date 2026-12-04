@@ -230,8 +230,17 @@ export function PageHero({ b, crumbs, eyebrow, title, text, image, imageAlt, asi
   if (image) {
     return (
       <section className="relative isolate grid overflow-hidden bg-[color:var(--paper)] lg:min-h-[560px] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        <div className="relative aspect-[4/3] w-full lg:order-last lg:aspect-auto">
-          <Img className="absolute inset-0 h-full w-full object-cover" src={image} alt={imageAlt || ''} sizes="(min-width: 1024px) 70vw, 130vw" eager />
+        {/* On a phone the frame takes the photo's own shape (a tall one capped), so a person standing at its edge is never
+            cut by the frame; from lg up the photo fills its column to the screen's edge, never set small over a blurred copy
+            of itself, which reads as strips baked into the photo down its sides. */}
+        <div className="relative w-full lg:order-last">
+          <Img
+            className="block h-auto max-h-[64svh] w-full object-cover lg:absolute lg:inset-0 lg:h-full lg:max-h-none"
+            src={image}
+            alt={imageAlt || ''}
+            sizes="(min-width: 1024px) 70vw, 100vw"
+            eager
+          />
         </div>
         <div className={`min-w-0 self-center px-gutter py-12 sm:py-16 lg:py-20 lg:pr-14 xl:pr-20 ${edge}`}>
           <Crumbs crumbs={crumbs} />
