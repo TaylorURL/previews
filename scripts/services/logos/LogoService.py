@@ -667,8 +667,10 @@ def mono(arr, ground):
             # (red letters ringed in yellow on a blue badge), the fill is cut through with it, so
             # the letters show whole and the badge is not left a blank block with hairlines in it.
             # A ground under letters (a white disc behind navy words) is more than what it holds.
+            # The inks are weighed, not the masks: each mask is grown past its shape's soft edge,
+            # which makes a thin outline weigh more than the bold letters it rings.
             ringed = _held(dark, bright_in_dark) & _filled(bright_in_dark)
-            if ringed.sum() > bright_in_dark.sum():
+            if (ringed & dark).sum() > (bright_in_dark & bright).sum():
                 keep = np.where(ringed, 0.0, keep)
                 bright_in_dark = bright_in_dark | ringed
             # A fill that fades toward the ground (red letters washing to white) is cut through
