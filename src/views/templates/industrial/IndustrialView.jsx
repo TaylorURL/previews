@@ -319,9 +319,9 @@ function Header({ b, g, groups, tel, current }) {
   const item = 'flex h-[92px] items-center font-heading text-[14px] font-bold uppercase tracking-[0.08em] text-ink no-underline transition hover:text-[color:var(--pt)]';
   return (
     <header className={`sticky ${b.preview ? 'top-11' : 'top-0'} z-40 border-b border-line bg-white`}>
-      <div className={`${wrap} flex h-[76px] items-center gap-6 lg:h-[92px]`}>
+      <div className={`${wrap} flex min-h-[76px] items-center gap-6 py-3 lg:h-[92px] lg:py-0`}>
         <a href="/" className="flex min-h-[44px] min-w-0 flex-initial items-center lg:flex-none" aria-label={`${b.name} home`}>
-          <BrandLogo b={b} textClass={`${display} text-ink`} />
+          <BrandLogo b={b} textClass={`${display} text-ink ${b.shortName.length > 24 ? 'max-lg:!text-[17px] max-lg:!leading-[1.15]' : ''}`} />
         </a>
         <nav aria-label="Main" className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-8 xl:gap-10">
