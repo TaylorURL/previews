@@ -422,7 +422,7 @@ function SpecBar({ specs }) {
         {specs.map((s, i) => (
           <div
             key={s.label}
-            className={`min-w-0 border-white/10 py-5 lg:py-6 ${i % 2 ? 'border-l pl-5' : 'pr-5'} ${i > 1 ? 'border-t lg:border-t-0' : ''} ${
+            className={`min-w-0 border-white/10 py-5 lg:py-6 lg:pr-7 ${i % 2 ? 'border-l pl-5' : 'pr-5'} ${i > 1 ? 'border-t lg:border-t-0' : ''} ${
               i > 0 ? 'lg:border-l lg:pl-7' : 'lg:pl-0'
             } ${specs.length % 2 && i === specs.length - 1 && specs.length > 1 ? 'col-span-2 border-l-0 pl-0 lg:col-span-1 lg:border-l lg:pl-7' : ''}`}
           >
@@ -1217,7 +1217,7 @@ function DirectLines({ b, g, tel, dark = true }) {
           <span key="h" className={`grid gap-0.5 text-[15.5px] ${strong}`}>
             {hours.map(([d, h]) => (
               <span key={d}>
-                <span className={dark ? 'text-white/80' : 'text-muted'}>{d}</span> {h}
+                {d} {h}
               </span>
             ))}
           </span>,
@@ -1362,10 +1362,10 @@ function Footer({ b, g, groups, tel, night }) {
             {b.town}, {b.state} {b.zip}
           </a>
           {list(b.hours).length > 0 && (
-            <dl className="mt-3 grid gap-1 text-[14px]">
+            <dl className="mt-1 grid gap-1 leading-[1.6]">
               {list(b.hours).map(([d, h]) => (
                 <div key={d} className="flex flex-wrap gap-x-2">
-                  <dt className="font-medium text-white/90">{d}</dt>
+                  <dt>{d}</dt>
                   <dd className="m-0">{h}</dd>
                 </div>
               ))}
@@ -1652,6 +1652,19 @@ function AboutPage({ b, g, groups, tel }) {
   const story = list(b.about.text).slice(1);
   const values = list(b.about.values).filter((v) => v?.title);
   const storied = story.length > 0 || values.length > 0 || b.since || b.owner?.name;
+  const side = values.length > 0 || b.since;
+  // The owner's card sits under the story beside the year and values, or takes
+  // the side column itself when there are none, so that column is never left bare.
+  const ownerCard = b.owner?.name && (
+    <div className={`${side ? 'mt-8 ' : ''}flex items-start gap-5 border border-line p-5`}>
+      {b.owner.image && <Img className="h-24 w-24 flex-none object-cover" src={b.owner.image} alt={b.owner.name} sizes="96px" />}
+      <div className="min-w-0">
+        <p className="font-heading text-[19px] font-bold text-ink">{b.owner.name}</p>
+        {b.owner.role && <p className={`${mono} mt-1 text-[11px] text-muted`}>{b.owner.role}</p>}
+        {b.owner.text && <p className="mt-2 text-[16px] leading-[1.6] text-muted">{b.owner.text}</p>}
+      </div>
+    </div>
+  );
   return (
     <>
       <PageHero
@@ -1674,7 +1687,7 @@ function AboutPage({ b, g, groups, tel }) {
       {storied && (
         <section className={`${pad} bg-white`}>
           <div className={`${wrap} grid gap-12 lg:grid-cols-12 lg:gap-16`}>
-            <div className={`min-w-0 ${values.length || b.since ? 'lg:col-span-7' : 'lg:col-span-9'}`}>
+            <div className={`min-w-0 ${side || ownerCard ? 'lg:col-span-7' : 'lg:col-span-9'}`}>
               <Label>Our story</Label>
               {story.length > 0 ? (
                 story.map((p) => (
@@ -1685,18 +1698,10 @@ function AboutPage({ b, g, groups, tel }) {
               ) : (
                 <p className={`${lead} text-ink/85`}>{b.summary}</p>
               )}
-              {b.owner?.name && (
-                <div className="mt-8 flex items-start gap-5 border border-line p-5">
-                  {b.owner.image && <Img className="h-24 w-24 flex-none object-cover" src={b.owner.image} alt={b.owner.name} sizes="96px" />}
-                  <div className="min-w-0">
-                    <p className="font-heading text-[19px] font-bold text-ink">{b.owner.name}</p>
-                    {b.owner.role && <p className={`${mono} mt-1 text-[11px] text-muted`}>{b.owner.role}</p>}
-                    {b.owner.text && <p className="mt-2 text-[16px] leading-[1.6] text-muted">{b.owner.text}</p>}
-                  </div>
-                </div>
-              )}
+              {side && ownerCard}
             </div>
-            {(values.length > 0 || b.since) && (
+            {!side && ownerCard && <aside className="min-w-0 lg:col-span-5 lg:pt-10">{ownerCard}</aside>}
+            {side && (
               <aside className="grid min-w-0 content-start gap-8 lg:col-span-5">
                 {b.since && (
                   <div className="border-t-2 border-ink pt-5">
