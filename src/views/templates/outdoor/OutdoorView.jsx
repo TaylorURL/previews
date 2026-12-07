@@ -153,6 +153,12 @@ function lowered(title, b) {
   return out;
 }
 
+/** The name and town for a small eyebrow; the name alone where it already says the town ('… Georgetown'). */
+function nameTown(b) {
+  const town = b.town && new RegExp(`\\b${b.town.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+  return !b.town || town.test(b.shortName) ? b.shortName : `${b.shortName} · ${b.town}`;
+}
+
 function Home({ b, groups }) {
   const { photos, spare } = galleryOf(b);
   const ask = askOf(b);
@@ -203,7 +209,7 @@ function GroupPage({ b, groups, group }) {
       <PageHero
         b={b}
         crumbs={[group.title]}
-        eyebrow={`${b.shortName} · ${b.town}`}
+        eyebrow={nameTown(b)}
         title={group.title}
         text={group.intro}
         image={group.image}
