@@ -1,0 +1,322 @@
+{
+  "template": "industrial",
+  "preview": true,
+  "name": "Deer Park Construction",
+  "shortName": "DPC Industrial",
+  "summary": "DPC Industrial designs, manufactures, inspects and re-certifies ASME pressure vessels and fabricates structural steel and pipe from our shop in Baytown, Texas.",
+  "phone": "(281) 839-0020",
+  "email": "sales@dpcindustrial.com",
+  "address": "5300 Barkaloo Rd",
+  "town": "Baytown",
+  "state": "TX",
+  "zip": "77521",
+  "since": 1984,
+  "hours": [
+    [
+      "Mon – Thu",
+      "7 AM – 4:30 PM"
+    ],
+    [
+      "Fri – Sun",
+      "Closed"
+    ]
+  ],
+  "rating": 4.7,
+  "reviewCount": 14,
+  "brand": {
+    "primary": "#a41e22",
+    "primaryDeep": "#731518",
+    "accent": "#df4f53",
+    "ink": "#211a20",
+    "surface": "#faf2f2",
+    "muted": "#5b6470",
+    "line": "#e0dfe0",
+    "heading": "'Poppins', system-ui, sans-serif",
+    "body": "'Montserrat', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap",
+    "logo": "/brands/deerparkconstruction/logo.webp",
+    "logoMono": "/brands/deerparkconstruction/logo-mono.webp",
+    "logoWidth": 166,
+    "logoHeight": 61,
+    "logoRatio": 2.731,
+    "logoGround": "#ffffff",
+    "logoReads": [
+      0.469,
+      0.37,
+      0.295,
+      0.066,
+      0.013,
+      0.346,
+      0.46,
+      0.583,
+      0.717,
+      0.859,
+      0.994
+    ]
+  },
+  "heroStyle": "split",
+  "tone": "bold",
+  "hero": {
+    "eyebrow": "ASME pressure vessels and fabrication · Baytown",
+    "title": "Pressure vessels designed and built in Baytown",
+    "titleAccent": "to ASME code.",
+    "lead": "We design and manufacture custom pressure vessels, API tanks, structural steel and pipe in our 22,000 square foot shop, and we have served the industrial community since 1984.",
+    "image": "/brands/deerparkconstruction/skid",
+    "imageAlt": "Kinder Morgan filtration skid fabricated by DPC Industrial"
+  },
+  "highlights": [
+    {
+      "title": "ASME U, R and NB",
+      "text": "We hold ASME certifications U, R and NB.",
+      "icon": "badge"
+    },
+    {
+      "title": "22,000 Square Foot Shop",
+      "text": "Our shop has the latest equipment for tank and vessel work, piping, welding and specialty fabrication.",
+      "icon": "building"
+    },
+    {
+      "title": "Vessels to 240 Inches",
+      "text": "We fabricate vessels from 1/2 inch through 240 inches in diameter, with walls up to 2 inches thick.",
+      "icon": "ruler"
+    },
+    {
+      "title": "PE Stamped Designs",
+      "text": "Our ASME designs carry a Texas Professional Engineer stamp.",
+      "icon": "shield"
+    }
+  ],
+  "groups": [
+    {
+      "slug": "pressure-vessels",
+      "title": "Pressure Vessels",
+      "icon": "gauge",
+      "summary": "We design, manufacture, inspect, repair and re-certify custom ASME pressure vessels built to the client's specifications.",
+      "intro": "All of our custom ASME pressure vessels are built to the specifications the client sets and are designed for durability and top performance. Every vessel is inspected with pressure, ultrasonic and x-ray testing so it can be used safely. Send us a request for a quote on ASME pressure vessels, structural steel, piping or other work, or call (281) 839-0020 to learn more.",
+      "image": "/brands/deerparkconstruction/tower",
+      "imageAlt": "DPC Tower 2304 on a flatbed truck leaving the DPC Industrial yard",
+      "services": [
+        {
+          "slug": "custom-asme-pressure-vessel-design",
+          "title": "Custom ASME Pressure Vessel Design",
+          "icon": "compass",
+          "text": "Our engineering team designs pressure vessels for petroleum and chemical industries around the globe, to ASME Section VIII, Division 1. Each vessel is customized to its application, horizontal or vertical, with high or low pressure ratings, accessory valves, heating and cooling options, and ladders and platforms. We model every vessel in AutoCAD before it is built.",
+          "points": [
+            "Small and large-diameter vessels, columns and towers",
+            "Codeware COMPRESS calculations",
+            "Texas Professional Engineer stamp"
+          ]
+        },
+        {
+          "slug": "asme-pressure-vessel-manufacture",
+          "title": "ASME Pressure Vessel Manufacture",
+          "icon": "factory",
+          "text": "We fabricate every pressure vessel in-house to ASME Section VIII, Division 1, using many different welding processes, and we design and attach internals and structural steel. Vessels can be built from standard and low-temperature carbon steels, stainless steels, titanium, nickel alloys and specialty alloys. Every vessel is painted and tested with pressure testing, ultrasonic tests and x-ray imaging.",
+          "points": [
+            "Built to ASME, ANSI and AWS standards",
+            "Pressure, ultrasonic and x-ray testing",
+            "Fabricated in our own facility"
+          ]
+        },
+        {
+          "slug": "api-tanks",
+          "title": "API Tank Design and Fabrication",
+          "icon": "boxes",
+          "text": "We custom design above-ground storage tanks to meet API standards, and we shop fabricate them for volumes up to 20,000 gallons. Our API tanks get the same quality testing as our pressure vessels.",
+          "points": [
+            "Shop fabricated tanks up to 20,000 gallons",
+            "Built to American Petroleum Institute standards"
+          ]
+        },
+        {
+          "slug": "asme-pressure-vessel-inspection-maintenance",
+          "title": "Inspection, Repair and Alteration",
+          "icon": "wrench",
+          "text": "We perform repairs and alterations to NBIC R stamp requirements, and we offer alteration design services so your ASME pressure vessels stay within code. Our team is trained to repair and rehabilitate pressure vessels made of stainless steel, carbon steel and alloys, and we test every repaired vessel before it goes back in service.",
+          "points": [
+            "National Board R stamp on every vessel we repair",
+            "Hydro and pneumatic testing",
+            "Dye penetrant, magnetic particle and radiographic examination"
+          ]
+        },
+        {
+          "slug": "asme-pressure-vessel-re-certification",
+          "title": "ASME Pressure Vessel Re-certification",
+          "icon": "clipboard",
+          "text": "A pressure vessel needs re-certification after it is repaired following a failed inspection, or when the ASME code itself changes. We are accredited by ASME to inspect pressure vessels and licensed to re-certify them, and we can do the work on site, modifying vessels in the field to meet certification requirements.",
+          "points": [
+            "On-site re-certification",
+            "Field modifications to meet code"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "fabrication",
+      "title": "Fabrication",
+      "icon": "flame",
+      "summary": "We do custom, structural and pipe fabrication in our QC-controlled shop.",
+      "intro": "We fabricate structural steel and piping in our QC-controlled shop, which aids accuracy, reduces the risk of delays and keeps clients' projects on schedule. All work is performed to standards set by ANSI, AWS and ASME.",
+      "image": "/brands/deerparkconstruction/platforms",
+      "imageAlt": "Steel platform and stairs fabricated in the DPC Industrial shop",
+      "services": [
+        {
+          "slug": "custom-fabrication",
+          "title": "Custom Fabrication",
+          "icon": "settings",
+          "text": "Our designers and fabricators build custom equipment and vessels for clients in many industries. We design to each client's specific requirements and to process industry standards.",
+          "points": [
+            "Shop fabricated tanks",
+            "Specialty fabrication"
+          ]
+        },
+        {
+          "slug": "structural-fabrication",
+          "title": "Structural Fabrication",
+          "icon": "building",
+          "text": "We fabricate skids and structural steel of any size to the latest codes and standards. Our designers and fabricators turn structural projects around efficiently for any industry or application.",
+          "points": [
+            "Skid manufacturing",
+            "Light structural steel"
+          ]
+        },
+        {
+          "slug": "pipe-fabrication",
+          "title": "Pipe Fabrication",
+          "icon": "settings",
+          "text": "We offer custom pipe fabrication and process piping with modern fabrication equipment. Our skilled craftsmen and pipe fabricators work to high safety and quality standards to keep your project on schedule and within budget.",
+          "points": [
+            "Process piping",
+            "Pipe to the latest codes and standards"
+          ]
+        }
+      ]
+    }
+  ],
+  "industries": [
+    "Petroleum",
+    "Chemical"
+  ],
+  "credentials": [
+    {
+      "label": "ASME U Certification",
+      "detail": "Guarantees our pressure vessels are designed and fabricated to ASME engineering and safety standards for a long, useful service life"
+    },
+    {
+      "label": "National Board R Stamp",
+      "detail": "Authorizes our metallic repairs and alterations to certified pressure vessels"
+    },
+    {
+      "label": "ASME NB Certification"
+    },
+    {
+      "label": "ASME Accredited",
+      "detail": "Accredited by ASME to inspect pressure vessels"
+    },
+    {
+      "label": "Texas Professional Engineer Stamp",
+      "detail": "On our ASME pressure vessel designs"
+    },
+    {
+      "label": "ANSI, AWS and ASME Standards",
+      "detail": "All of our work is performed to these standards"
+    }
+  ],
+  "about": {
+    "eyebrow": "About us",
+    "title": "Serving the industrial community since 1984",
+    "text": [
+      "Deer Park Construction & Associates Inc., doing business as DPC Industrial, is an ASME-accredited fabrication company with 40 years of experience. Our focus is designing and manufacturing custom pressure vessels that comply with ASME safety regulations for clients nationwide and worldwide.",
+      "We also cover civil and structural disciplines, grass roots projects, pre-engineered metal buildings, and architectural and mechanical work.",
+      "Our full-time QA/QC personnel average 25 years of vessel and pipe fabrication experience and 20 years of welding experience."
+    ],
+    "image": "/brands/deerparkconstruction/pig-launcher",
+    "imageAlt": "Pig launcher fabricated by DPC Industrial",
+    "values": [
+      {
+        "title": "Our Mission",
+        "text": "We are committed to serving the families, employees and customers across the nation with a safe working environment and quality craftsmanship in every project."
+      },
+      {
+        "title": "Quality, Service and Value",
+        "text": "We give our customers superior quality, service and value while maintaining the highest degree of safety."
+      }
+    ]
+  },
+  "facts": [
+    {
+      "heading": "Industry Leading Equipment & Technology",
+      "text": "Our shop has the latest equipment for tank and vessel repairs, fabrication and alterations, as well as piping, welding and specialty fabrication work.",
+      "items": [
+        "22,000 square feet",
+        "1/2 inch through 240 inch diameter capability",
+        "Wall thicknesses up to 2 inches",
+        "Stainless steel, carbon, chrome alloys and specialty alloys",
+        "Lincoln STT, MIG, FCAW, GTAW, wirefeed GTAW and SubArc weld machines",
+        "MG 4 station plasma table",
+        "2 plasma tables up to 2 inches thick",
+        "Turning rolls and rotation equipment",
+        "Onsite 22,000 gallon water storage tank and well for hydrotesting",
+        "Overhead crane to 50 tons with 32 foot hook height"
+      ]
+    },
+    {
+      "heading": "What We Serve",
+      "items": [
+        "Civil",
+        "Concrete",
+        "Structural Fabrication",
+        "Metal Buildings",
+        "Interiors",
+        "Specialty Fabrication",
+        "Process Piping",
+        "ASME Code Shop",
+        "ASME Code Vessel Design & Fabrication"
+      ]
+    },
+    {
+      "heading": "Highlighted Fabrication",
+      "items": [
+        "Amine storage tank",
+        "Lean amine tank",
+        "Process water slop tank",
+        "Bulk oil storage tank",
+        "Oxygen scavenger storage tank",
+        "BFW phosphate storage tank",
+        "2 and 3 phase separators",
+        "Debutanizer reflux accumulator",
+        "Depropanizer compressor suction KO drum",
+        "Refrigerant suction drums",
+        "Refrigerant economizers",
+        "Refrigerant accumulators",
+        "Hot oil surge drums",
+        "Flash drums"
+      ]
+    },
+    {
+      "heading": "QA/QC Services",
+      "items": [
+        "All fabricated items 100% visually inspected",
+        "Hydro and pneumatic testing",
+        "Dye penetration, liquid penetration and magnetic particle testing",
+        "Radiographic examination",
+        "Photos of every fabrication delivery before it leaves our facility, on request"
+      ]
+    },
+    {
+      "heading": "We Are Hiring",
+      "text": "DPC is always looking for experienced people in this industry, and we give you the chance to grow under highly experienced supervisors. We offer competitive pay and other perks. Call or email us to ask about openings and send your resume."
+    },
+    {
+      "heading": "Text Messages",
+      "text": "With your consent on our forms, Deer Park Construction & Associates Inc DBA DPC Industrial may send service reminders and marketing messages by text. Consent is not a condition of purchase, message and data rates may apply, and message frequency varies. Text HELP to (832) 780-3168 for assistance, or reply STOP or OUT to unsubscribe at any time."
+    },
+    {
+      "heading": "Follow Us",
+      "items": [
+        "Facebook: https://www.facebook.com/DeerParkConstruction/",
+        "LinkedIn: https://www.linkedin.com/company/dpcindustrial"
+      ]
+    }
+  ]
+}

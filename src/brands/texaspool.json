@@ -1,0 +1,323 @@
+{
+  "template": "hvac",
+  "preview": true,
+  "ask": "quote",
+  "name": "Texas Pool Services LLC",
+  "shortName": "Texas Pool Services",
+  "summary": "Texas Pool Services builds new pools, renovates old ones and keeps them running with weekly service across Buda, Austin and the surrounding towns.",
+  "phone": "(512) 461-4276",
+  "email": "info@texaspoolservices.com",
+  "address": "5291 Industrial Way Dr",
+  "town": "Buda",
+  "state": "TX",
+  "zip": "78610",
+  "rating": 4.4,
+  "reviewCount": 7,
+  "hours": [
+    [
+      "Mon – Fri",
+      "9 AM – 5 PM"
+    ],
+    [
+      "Saturday",
+      "Closed"
+    ],
+    [
+      "Sunday",
+      "Closed"
+    ]
+  ],
+  "brand": {
+    "primary": "#313479",
+    "primaryDeep": "#222455",
+    "accent": "#ee3647",
+    "ink": "#181c27",
+    "surface": "#f3f3f7",
+    "muted": "#5b6470",
+    "line": "#dfdfe1",
+    "heading": "'Poppins', system-ui, sans-serif",
+    "body": "'Poppins', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap",
+    "logo": "/brands/texaspool/logo.webp",
+    "logoMono": "/brands/texaspool/logo-mono.webp",
+    "logoWidth": 171,
+    "logoHeight": 74,
+    "logoRatio": 2.309,
+    "logoGround": "#14181f",
+    "logoReads": [
+      0.984,
+      0.88,
+      0.876,
+      0.79,
+      0.693,
+      0.598,
+      0.51,
+      0.419,
+      0.158,
+      0.163,
+      0.132
+    ]
+  },
+  "heroStyle": "photo",
+  "tone": "classic",
+  "hero": {
+    "eyebrow": "Pool builder serving Buda and Austin",
+    "title": "We design, build and care for custom pools",
+    "titleAccent": "across the Austin area.",
+    "lead": "Texas Pool Services turns ordinary backyards into personal retreats, from intimate plunge pools to infinity-edge designs. Request a free consultation to talk through your pool.",
+    "image": "/brands/texaspool/photo1",
+    "imageAlt": "A bright backyard pool beside a modern home"
+  },
+  "highlights": [
+    {
+      "title": "Free Consultation",
+      "text": "We meet with you, listen to your vision and assess your backyard at no charge.",
+      "icon": "check"
+    },
+    {
+      "title": "Over 20 Years",
+      "text": "We bring more than 20 years of experience in the pool industry to every project.",
+      "icon": "award"
+    },
+    {
+      "title": "Up to 20-Year Warranty",
+      "text": "We offer a warranty of up to 20 years on select pool installations.",
+      "icon": "shield"
+    },
+    {
+      "title": "We Teach As We Work",
+      "text": "We focus on education, not only ours but yours too, so your money lasts longer.",
+      "icon": "star"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Consultation",
+      "text": "We listen to your vision, assess your backyard and offer our recommendations, then build a plan around your style, budget and timeline."
+    },
+    {
+      "title": "3D Modeling",
+      "text": "We create a lifelike 3D design of your pool so you can explore features and layouts and see what it will look like before construction starts."
+    },
+    {
+      "title": "Pool Construction",
+      "text": "We handle the permits and approvals, and our team oversees every part of the project from excavation to the final touches."
+    }
+  ],
+  "promo": {
+    "eyebrow": "Weekly pool service",
+    "title": "Weekly maintenance that keeps your water clear.",
+    "text": "Each visit covers chemical testing and adjustment, brushing, vacuuming, skimming, basket and filter care, an equipment check and a service report.",
+    "price": "$55",
+    "priceNote": "per visit and up, chemicals not included"
+  },
+  "groups": [
+    {
+      "slug": "new-pool-construction",
+      "title": "New Pool Construction",
+      "icon": "waves",
+      "summary": "We build custom pools and a series of pre-designed pools to fit every budget.",
+      "intro": "Texas Pool Services offers custom pool construction or a series of pre-designed builds to fit all budgetary needs. Our team of seasoned pool builders brings modern design, careful craftsmanship and personal attention to every pool we deliver.",
+      "image": "/brands/texaspool/photo4",
+      "imageAlt": "A modern rectangular pool under a blue sky",
+      "services": [
+        {
+          "slug": "custom-pool-construction",
+          "title": "Custom Pool Construction",
+          "icon": "ruler",
+          "text": "We design and build your pool around your yard and your style, and we handle the permits and approvals before we break ground.",
+          "points": [
+            "Every pool comes standard with 12\" gunite/shotcrete walls",
+            "1/2\" rebar on 10\" centers",
+            "Waterproofed with micro-crystalline technology and a bond coat",
+            "A 3D model of your pool before construction"
+          ]
+        },
+        {
+          "slug": "geometric-pools",
+          "title": "Geometric Pools",
+          "icon": "compass",
+          "text": "Geometric pools add character and a modern touch to your backyard. They are usually square, rectangular or triangular, with sharp, clean lines."
+        },
+        {
+          "slug": "freeform-pools",
+          "title": "Freeform Pools",
+          "icon": "waves",
+          "text": "Freeform pools are more natural in design and flow freely with the space. They suit homes with limited space or a more natural setting."
+        },
+        {
+          "slug": "negative-edge-pools",
+          "title": "Negative Edge Pools",
+          "icon": "droplets",
+          "text": "Negative edge pools, also known as infinity edge pools, give the look of a vanishing edge. They add character and keep the view open on properties that sit out of grade."
+        }
+      ]
+    },
+    {
+      "slug": "pool-services",
+      "title": "Pool Service and Repair",
+      "icon": "wrench",
+      "summary": "We offer weekly pool maintenance from $55 per visit, plus equipment repair, replacement and upgrades.",
+      "intro": "Our pool maintenance packages start at $55 per visit, not including chemicals. We serve Austin, Round Rock, Pflugerville, Cedar Park, Leander and Georgetown, and we know how to deal with Austin's hard water and algae in hot Texas summers.",
+      "image": "/brands/texaspool/photo3",
+      "imageAlt": "A clear backyard pool with natural stone edging",
+      "services": [
+        {
+          "slug": "weekly-pool-service",
+          "title": "Weekly Pool Service",
+          "icon": "droplets",
+          "text": "We balance your chemicals, prevent algae and keep your pH where it belongs, then skim, vacuum and brush so your water stays clear.",
+          "points": [
+            "Chemical testing and adjustment",
+            "Skimmer and pump baskets cleaned",
+            "Filters backwashed as needed",
+            "Pool and equipment inspection",
+            "Walls, tile and steps brushed",
+            "Vacuuming and surface skimming",
+            "Salt level maintenance (salt is an additional charge)",
+            "A service report after each visit"
+          ]
+        },
+        {
+          "slug": "pool-equipment-repair",
+          "title": "Pool Equipment Repair and Replacement",
+          "icon": "settings",
+          "text": "Our technicians repair and replace pool equipment, from pumps to filters, using top-grade parts and modern techniques."
+        },
+        {
+          "slug": "pool-equipment-enhancements",
+          "title": "Pool Equipment Enhancements",
+          "icon": "gauge",
+          "text": "We install equipment upgrades such as energy-efficient pumps, advanced filtration and automation, and we recommend what fits your pool.",
+          "points": [
+            "Efficient pool heating for year-round swimming",
+            "Water conservation techniques"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pool-renovation",
+      "title": "Pool Renovation",
+      "icon": "sun",
+      "summary": "We renovate pools, from a complete overhaul to a few well-chosen upgrades.",
+      "intro": "Every pool is different, and so are its renovation needs. Whether your pool needs a complete overhaul or a few strategic improvements, our team will bring your vision to life.",
+      "image": "/brands/texaspool/photo6",
+      "imageAlt": "A clean pool with a new ladder and handrail",
+      "services": [
+        {
+          "slug": "design-consultation",
+          "title": "Design Consultation",
+          "icon": "clipboard",
+          "text": "Our pool designers learn your renovation goals, assess the condition of your pool and recommend how to get the most from it."
+        },
+        {
+          "slug": "pool-replaster",
+          "title": "Pool Replaster",
+          "icon": "droplets",
+          "text": "When a pool surface is worn, faded or damaged, we refinish it in plaster, pebble or tile to give it a fresh look."
+        },
+        {
+          "slug": "equipment-upgrades",
+          "title": "Equipment Upgrades",
+          "icon": "settings",
+          "text": "We upgrade pools with energy-efficient pumps and filters and automated control systems, and recommend the best options for your needs."
+        },
+        {
+          "slug": "lighting-and-water-features",
+          "title": "Lighting and Water Features",
+          "icon": "lightbulb",
+          "text": "We add modern pool lighting and water features such as waterfalls, fountains and cascades."
+        },
+        {
+          "slug": "deck-and-coping-renovation",
+          "title": "Deck and Coping Renovation",
+          "icon": "home",
+          "text": "We renovate decks and coping in a range of materials and designs to improve the look and safety of your pool area."
+        },
+        {
+          "slug": "customization-options",
+          "title": "Customization Options",
+          "icon": "star",
+          "text": "We add custom features such as tanning ledges, swim-up bars, built-in seating and fire pits, and work with you to fit them into the design."
+        }
+      ]
+    }
+  ],
+  "about": {
+    "eyebrow": "About us",
+    "title": "We created Texas Pool Services to do it all.",
+    "text": [
+      "Texas Pool Services was created to fill a void among Austin-area pool companies. Most companies focus on one area of excellence, but we believe doing it all sets us apart, so we specialize in all of it.",
+      "We also believe education in this market has been lacking. Most pool guys will tell you their opinion instead of following the proven science your pool needs, so we focus on education, not only ours but yours too. The more we all know, the longer your hard-earned money will last.",
+      "With over 20 years in the pool industry, we use premium materials and proven techniques so each pool lasts. Call today to learn the Texas Pool Services way."
+    ],
+    "image": "/brands/texaspool/photo2",
+    "imageAlt": "A custom backyard pool lit up at dusk",
+    "values": [
+      {
+        "title": "Design and Quality",
+        "text": "We use premium materials and modern techniques for pools that last and look good."
+      },
+      {
+        "title": "Years of Experience",
+        "text": "We have spent over 20 years refining our craft in the pool industry."
+      },
+      {
+        "title": "Our Guarantee",
+        "text": "We stand behind our work with a warranty of up to 20 years on select pool installations."
+      }
+    ]
+  },
+  "credentials": [
+    {
+      "label": "Google Guaranteed service provider"
+    },
+    {
+      "label": "Certified pool and spa builder"
+    }
+  ],
+  "serviceArea": [
+    "Buda",
+    "Austin",
+    "Round Rock",
+    "Pflugerville",
+    "Cedar Park",
+    "Leander",
+    "Georgetown"
+  ],
+  "facts": [
+    {
+      "heading": "Our Partners",
+      "items": [
+        "Pentair",
+        "Hayward",
+        "Jandy",
+        "National Plasters Council",
+        "NPT",
+        "Finest Finish"
+      ]
+    },
+    {
+      "heading": "Water Levels We Recommend",
+      "items": [
+        "Chlorine: 1.0 – 3.0 ppm",
+        "pH: 7.2 – 7.8",
+        "Total alkalinity: 80 – 120 ppm",
+        "Calcium hardness: 200 – 400",
+        "Cyanuric acid: 30 – 100 ppm",
+        "Total dissolved solids: 0 – 5000 ppm, 1500 or less ideal for chlorine only",
+        "LSI range: -0.10 to +0.20"
+      ]
+    },
+    {
+      "heading": "Local Pool Know-How",
+      "items": [
+        "Dealing with Austin's hard water",
+        "Managing algae growth in hot Texas summers",
+        "Efficient pool heating for year-round enjoyment",
+        "Water conservation techniques"
+      ]
+    }
+  ]
+}
