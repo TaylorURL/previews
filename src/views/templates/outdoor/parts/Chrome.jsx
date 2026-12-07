@@ -289,10 +289,13 @@ export function Footer({ b, groups, deep, hasWork }) {
             </li>
           </ul>
           {area.length > 0 && (
-            // Flush with the links above, as light as they are, on their row and padding, so it
-            // keeps the column's rhythm.
-            <p className="flex min-h-[44px] items-center py-1.5 leading-snug text-white/80">
-              Serving {area.slice(0, 8).join(', ')}{area.length > 8 ? ' and more' : ''}
+            // Set apart from the links above as a note, marked and spaced like the address in the
+            // Contact column, so a long list of towns never reads as one more link.
+            <p className="mt-4 flex gap-2 border-t border-white/10 pt-4 leading-[1.6] text-white/70">
+              <MapPin size={16} className="mt-[4px] flex-none" aria-hidden="true" />
+              <span>
+                Serving {area.slice(0, 8).join(', ')}{area.length > 8 ? ' and more' : ''}
+              </span>
             </p>
           )}
         </div>
