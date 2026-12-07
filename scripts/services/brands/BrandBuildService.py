@@ -1004,7 +1004,8 @@ def _facts_fields(brand, sheet, copy, google, phone, template, state):
                     break
                 told.append(sentence)
             if told:
-                block["text"] = " ".join(told)
+                # A space their markup leaves before a stop ("his father, Joe , at Pelco") is no word.
+                block["text"] = compose.unemoji(" ".join(told))
         brand["owner"] = block
     # Industries served matter for industrial firms, not for landscapers. A sector name drops
     # "industry", and two sectors said as one are split; "Oil and gas" stays.
