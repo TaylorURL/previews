@@ -1164,6 +1164,9 @@ BONDER = re.compile(r"\b(?:payment and performance bonds?|performance and paymen
 # Nor is a count of awards with none of them named ("10+ awards", "Over 20
 # awards won"): it is a claim for the highlights, and names nothing held.
 AWARD_COUNT = re.compile(r"^\s*(?:over |more than )?\d+\+?\s+(?:industry )?awards?(?:\s+won)?\s*$", re.I)
+# Nor is where their materials come from ("Pool equipment comes from Jandy", "Tile supplied by
+# Noble Tile"): a supplier is a brand they use, not a licence or certification held.
+SUPPLIER = re.compile(r"\b(?:comes?|came|sourced|bought|purchased) from\b|\bsupplie[ds] by\b|\bsuppliers?\b|\bvendors?\b", re.I)
 
 
 def unsited(text):

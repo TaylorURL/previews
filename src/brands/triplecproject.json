@@ -1,0 +1,571 @@
+{
+  "template": "hvac",
+  "preview": true,
+  "name": "Triple C Project Services",
+  "shortName": "Triple C Project Services",
+  "phone": "(281) 385-6102",
+  "email": "info@triplecprojects.com",
+  "address": "10908 TX-146",
+  "town": "Mont Belvieu",
+  "state": "TX",
+  "zip": "77580",
+  "rating": 4.3,
+  "reviewCount": 8,
+  "brand": {
+    "primary": "#26408f",
+    "primaryDeep": "#1b2d64",
+    "accent": "#6f85d5",
+    "ink": "#171d29",
+    "surface": "#f2f4f8",
+    "muted": "#5b6470",
+    "line": "#dfdfe1",
+    "heading": "'Poppins', system-ui, sans-serif",
+    "body": "'Josefin Sans', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Josefin+Sans:wght@400;600;700&display=swap",
+    "logo": "/brands/triplecproject/logo.webp",
+    "logoMono": "/brands/triplecproject/logo-mono.webp",
+    "logoWidth": 260,
+    "logoHeight": 43,
+    "logoRatio": 6.071,
+    "logoGround": "#14181f",
+    "logoReads": [
+      1.0,
+      0.991,
+      0.883,
+      0.775,
+      0.662,
+      0.551,
+      0.442,
+      0.333,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "heroStyle": "split",
+  "tone": "bold",
+  "hero": {
+    "eyebrow": "Engineering and construction in Mont Belvieu",
+    "title": "Industrial engineering and construction",
+    "titleAccent": "focused on right-first-time results.",
+    "lead": "Triple C Project Services is a family-owned engineering and construction firm in Mont Belvieu. We serve the chemical, oil and gas, refining and manufacturing sectors across the Gulf Coast Region.",
+    "image": "/brands/triplecproject/photo1",
+    "imageAlt": "Pipes and steel at an industrial plant under a blue sky"
+  },
+  "serviceArea": [
+    "Mont Belvieu",
+    "Gulf Coast Region"
+  ],
+  "highlights": [
+    {
+      "title": "Safety and Quality First",
+      "text": "Our goal is professional engineering and construction focused on safety excellence, quality workmanship and right-first-time results.",
+      "icon": "shield"
+    },
+    {
+      "title": "Family Owned",
+      "text": "We are a family-owned firm with competitive rates and minimal top-end loading.",
+      "icon": "family"
+    },
+    {
+      "title": "25+ Years of Experience",
+      "text": "We offer complete engineering, procurement and construction services to the petrochemical refining, midstream and process industry.",
+      "icon": "calendar"
+    },
+    {
+      "title": "Quick to Mobilize",
+      "text": "Our clients appreciate how quickly we can mobilize on site and provide quality work safely and efficiently.",
+      "icon": "map"
+    }
+  ],
+  "summary": "Triple C Project Services provides engineering, design and construction for the chemical, oil and gas, refining and manufacturing sectors from Mont Belvieu across the Gulf Coast Region.",
+  "groups": [
+    {
+      "slug": "engineering-design",
+      "title": "Engineering / Design",
+      "icon": "ruler",
+      "summary": "Our Engineering Group handles mechanical, piping, electrical and civil/structural engineering and design.",
+      "intro": "Triple C's Engineering Group offers project management, procurement, civil/structural, mechanical and instrumentation/electrical work. We also provide survey and laser scanning and on-site design services, with construction support and a fast response time.",
+      "services": [
+        {
+          "slug": "mechanical-engineering",
+          "title": "Mechanical Engineering",
+          "text": "Our mechanical engineers have a vast knowledge of ASME Codes. We execute stress analysis, nozzle loads and construction support for ASME Code requirements.",
+          "icon": "settings"
+        },
+        {
+          "slug": "piping-design",
+          "title": "Piping Design",
+          "text": "We have extensive knowledge in petrochemical, refinery, pipeline and construction piping design, with construction support and a fast response time.",
+          "points": [
+            "Field verification, pipe routing and layout",
+            "Man hour estimates, man loading and project coordination",
+            "Material take-off and equipment layout",
+            "3D modeling, piping isometrics, plans, sections and details",
+            "P&IDs, spec creation and CAD administration"
+          ]
+        },
+        {
+          "slug": "electrical-engineering-and-design",
+          "title": "Electrical Engineering and Design",
+          "text": "We have a vast knowledge of the NEC and OSHA Standards and experience in all aspects of medium and low-voltage systems, including power distribution, arc flash studies, pump motors and sizing of electrical equipment and cables. We provide construction support with troubleshooting and a fast response time.",
+          "points": [
+            "Field verification, I/E design layout and bill of materials",
+            "3D modeling of lighting and cable tray",
+            "Motor and MOV controls, motor protection relays and MCCs",
+            "Lighting, grounding and heat tracing",
+            "Instrument data sheets with procurement and electrical equipment procurement",
+            "Point-to-point wiring"
+          ],
+          "icon": "zap"
+        },
+        {
+          "slug": "civil-structural-engineering",
+          "title": "Civil/Structural Engineering",
+          "text": "Our civil/structural engineers have a vast knowledge of AISC, ACI and PIP Standards and 20+ years of civil/structural engineering experience in oil and gas.",
+          "points": [
+            "Licensed professional engineers",
+            "Extensive retrofit and brownfield experience",
+            "FEED, FEL, detailed engineering and support at all levels of development",
+            "Heavy lift experience and consulting",
+            "Marine/dock engineering experience",
+            "Railroad engineering, rail car loading and truck loading experience",
+            "Blast engineering experience"
+          ],
+          "icon": "building"
+        },
+        {
+          "slug": "civil-structural-design",
+          "title": "Civil/Structural Design",
+          "text": "We have extensive knowledge in petrochemical, refinery, pipeline and construction design, with engineering and design construction support and a fast response time.",
+          "points": [
+            "Field verification and laser scan/survey capabilities",
+            "Steel structures, pipe racks and pipe support systems",
+            "Pipe support and heavy equipment foundation systems",
+            "Site layout and drainage plans, cable tray support systems",
+            "Tank and truck loading facilities, railroad systems and marine/dock facilities",
+            "Underground test trenching plans to identify obstructions before construction",
+            "3D modeling, 2D drawing layouts and CAD administration"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "civil-structural-construction",
+      "title": "Civil / Structural Construction",
+      "icon": "building",
+      "summary": "We handle site work, foundations and structural steel for industrial and commercial clients.",
+      "intro": "Triple C specializes in civil and structural construction for the industrial and commercial industry. Our team plans and executes site work for new construction and drainage correction, slab and pier foundations for buildings and heavy steel installations, and tank foundations. Our clients appreciate how quickly we can mobilize on site and provide quality work safely and efficiently.",
+      "services": [
+        {
+          "slug": "structural-steel-shop-fabrication",
+          "title": "Structural Steel Shop Fabrication",
+          "text": "We fabricate and install structural steel for industrial infrastructure and commercial buildings."
+        },
+        {
+          "slug": "renovations-and-build-out",
+          "title": "Renovations & Build-Out",
+          "text": "We take on renovations and build-outs for industrial and commercial clients."
+        },
+        {
+          "slug": "exploratory-excavations",
+          "title": "Exploratory Excavations",
+          "text": "We carry out exploratory excavations for locating obstructions."
+        },
+        {
+          "slug": "earthwork-and-site-preparation",
+          "title": "Earthwork & Site Preparation",
+          "text": "We handle earthwork, site preparation, general excavation and backfill for new construction and drainage correction.",
+          "points": [
+            "Earthwork and site preparation",
+            "General excavation and backfill"
+          ]
+        },
+        {
+          "slug": "foundations",
+          "title": "Foundations",
+          "text": "We install drilled piers and foundations for buildings, equipment, pipe racks and containment.",
+          "points": [
+            "Drilled piers",
+            "Pipe rack foundations",
+            "Equipment foundations",
+            "Containment foundations",
+            "Building foundations",
+            "Tank foundations"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cathodic-protection",
+      "title": "Cathodic Protection",
+      "icon": "shield",
+      "summary": "Our Cathodic Protection Services Team helps manage corrosion within pipeline systems.",
+      "intro": "We now offer cathodic protection to help manage corrosion within pipeline systems. Our Cathodic Protection Services Team brings more than a decade of expertise in pipeline maintenance, monitoring and protective services. We use digital data capture and deliver complete reports, reviewing them with your personnel for productivity and compliance.",
+      "services": [
+        {
+          "slug": "cathodic-protection-services",
+          "title": "Cathodic Protection Services",
+          "text": "We provide field testing, evaluation, materials procurement and design drawing packages, along with cathodic protection design, installation, testing and maintenance.",
+          "points": [
+            "Field testing",
+            "Evaluation",
+            "Materials procurement",
+            "Design drawing packages",
+            "Cathodic protection design, installation, testing and maintenance"
+          ]
+        },
+        {
+          "slug": "compliance-documentation",
+          "title": "Compliance Documentation",
+          "text": "Our services include ongoing maintenance, annual compliance surveys and data management.",
+          "points": [
+            "Ongoing maintenance",
+            "Annual compliance surveys",
+            "Data management"
+          ],
+          "icon": "clipboard"
+        },
+        {
+          "slug": "ac-interference",
+          "title": "AC Interference",
+          "text": "We test, model and design mitigation for AC interference and AC corrosion.",
+          "points": [
+            "Soil resistivity testing",
+            "Multi-layer soil resistivity measurements and computer modeling",
+            "Electrical ground resistance-to-earth measurements",
+            "Electric circuit transmission system analysis",
+            "Computer modeling of induced AC interference effects and fault currents",
+            "AC interference mitigation design",
+            "Touch and step voltages analysis and mitigation design",
+            "AC corrosion mitigation design"
+          ],
+          "icon": "zap"
+        },
+        {
+          "slug": "dc-interference",
+          "title": "DC Interference",
+          "text": "We analyze and design mitigation for DC interference, including stray current.",
+          "points": [
+            "Transit system current analysis",
+            "Field testing for foreign pipeline influence",
+            "HVDC analysis",
+            "Computer modeling of stray current interference",
+            "Interference mitigation design",
+            "Telluric current analysis and mitigation system design"
+          ],
+          "icon": "zap"
+        },
+        {
+          "slug": "field-services",
+          "title": "Field Services",
+          "text": "We offer turnkey installation of mitigation, cathodic protection and grounding systems.",
+          "points": [
+            "Turnkey installation services",
+            "AC mitigation systems",
+            "Cathodic protection systems",
+            "Deepwell C.P. and AC grounding systems",
+            "Electrical grounding and lightning protection systems"
+          ],
+          "icon": "wrench"
+        }
+      ]
+    },
+    {
+      "slug": "mechanical-construction",
+      "title": "Mechanical Construction",
+      "icon": "wrench",
+      "summary": "We build, weld, test and maintain pipelines, facilities and industrial piping.",
+      "intro": "Triple C has more than two decades of expertise in piping and mechanical services. We deliver installations and maintenance that minimize downtime, reduce operational risks and keep industrial operations reliable.",
+      "services": [
+        {
+          "slug": "pipeline-and-facility-construction",
+          "title": "Pipeline and Facility Construction",
+          "text": "We build pipeline and facility projects, including new pipeline infrastructure and directional bore installation.",
+          "points": [
+            "New construction of pipeline infrastructure",
+            "Directional bore installation"
+          ]
+        },
+        {
+          "slug": "welding-and-fabrication",
+          "title": "Welding and Fabrication",
+          "text": "We handle pipe and structural welding, spool fabrication and installation, and custom pipe fabrication.",
+          "points": [
+            "Pipe/structural welding",
+            "Spool fabrication and installation",
+            "Custom pipe fabrication",
+            "Pipe spool demo, replacement and installation"
+          ]
+        },
+        {
+          "slug": "tie-ins-and-testing",
+          "title": "Tie-Ins and Testing",
+          "text": "We perform tie-ins and recommissioning, torquing and hydrostatic testing.",
+          "points": [
+            "Tie-ins and recommissioning",
+            "Torquing",
+            "Hydrostatic testing"
+          ]
+        },
+        {
+          "slug": "pipe-and-valve-work",
+          "title": "Pipe and Valve Work",
+          "text": "We reroute and lower pipe, remove and install valves, and coat and paint pipe.",
+          "points": [
+            "Pipe rerouting and lowering",
+            "Valve removal and installation",
+            "Pipe coating and painting"
+          ]
+        },
+        {
+          "slug": "equipment-and-maintenance",
+          "title": "Equipment and Maintenance",
+          "text": "We set, assemble, erect and repair equipment and provide preventative maintenance.",
+          "points": [
+            "Equipment setting",
+            "Equipment assembly, erection and repair",
+            "Preventative maintenance"
+          ],
+          "icon": "settings"
+        },
+        {
+          "slug": "quality-control-and-inspection",
+          "title": "Quality Control and Inspection",
+          "text": "We provide quality control (QC) and inspection on mechanical work.",
+          "icon": "clipboard"
+        }
+      ]
+    },
+    {
+      "slug": "pipeline-integrity",
+      "title": "Pipeline Integrity",
+      "icon": "gauge",
+      "summary": "We provide turnkey anomaly dig support, from planning and excavation to repair and close-out.",
+      "intro": "Our fully trained and highly experienced teams provide turnkey anomaly dig support for pipeline operators. We bring more than two decades of expertise in piping and mechanical services to every dig.",
+      "services": [
+        {
+          "slug": "anomaly-dig-support",
+          "title": "Turnkey Anomaly Dig Support",
+          "text": "We handle anomaly digs from pre-excavation planning and right-of-way coordination through excavation and exposure of the pipeline.",
+          "points": [
+            "Pre-excavation planning and ROW coordination",
+            "Pipeline excavation and exposure",
+            "Cleaning and surface preparation"
+          ]
+        },
+        {
+          "slug": "inspection-and-evaluation",
+          "title": "Inspection and Evaluation",
+          "text": "We support NDE and inspection work and evaluate and document defects.",
+          "points": [
+            "NDE/inspection support",
+            "Defect evaluation and documentation"
+          ],
+          "icon": "clipboard"
+        },
+        {
+          "slug": "pipeline-repair",
+          "title": "Pipeline Repair",
+          "text": "We install composite and steel reinforcement sleeves, make welded repairs and restore coatings.",
+          "points": [
+            "Composite and steel reinforcement sleeve installation",
+            "Welded repairs, grinding and blending",
+            "Coating repair and restoration"
+          ],
+          "icon": "wrench"
+        },
+        {
+          "slug": "restoration-and-close-out",
+          "title": "Restoration and Close-Out",
+          "text": "We backfill and restore the right-of-way and complete dig documentation and project close-out.",
+          "points": [
+            "Backfill and ROW restoration",
+            "Dig documentation and project close-out"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "commercial-design-build",
+      "title": "Commercial Design / Build",
+      "icon": "building",
+      "summary": "We deliver turnkey design and build projects for industrial and commercial clients.",
+      "intro": "Triple C Project Services offers Commercial Design / Build, delivering turnkey projects for industrial and commercial clients. Our in-house team of designers, engineers and construction professionals handles new construction, expansions and renovations, from site planning and structural design to construction and final inspections. We have been trusted by industry leaders like Amazon for high-profile projects.",
+      "services": [
+        {
+          "slug": "conceptual-design-and-planning",
+          "title": "Conceptual Design and Planning",
+          "text": "We develop designs tailored to your operational needs and aesthetic preferences."
+        },
+        {
+          "slug": "permitting-and-compliance",
+          "title": "Permitting and Compliance",
+          "text": "We navigate regulatory requirements so your build is code compliant and sustainable.",
+          "icon": "clipboard"
+        },
+        {
+          "slug": "site-preparation-and-earthwork",
+          "title": "Site Preparation and Earthwork",
+          "text": "We handle grading, excavation and site setup to prepare the ground for your project's foundations."
+        },
+        {
+          "slug": "structural-and-architectural-construction",
+          "title": "Structural and Architectural Construction",
+          "text": "We build durable structures with in-house steel fabrication and installation."
+        },
+        {
+          "slug": "electrical-and-mechanical-systems",
+          "title": "Electrical and Mechanical Systems",
+          "text": "We install electrical and mechanical systems that support commercial and industrial operations.",
+          "icon": "zap"
+        },
+        {
+          "slug": "project-management",
+          "title": "Project Management",
+          "text": "We coordinate all phases to meet deadlines and budgets with minimal disruption.",
+          "icon": "clipboard"
+        },
+        {
+          "slug": "renovations-and-build-outs",
+          "title": "Renovations and Build-Outs",
+          "text": "We transform existing spaces to meet modern commercial and industrial standards."
+        }
+      ]
+    }
+  ],
+  "about": {
+    "eyebrow": "About us",
+    "title": "A family-owned engineering firm on the Gulf Coast",
+    "text": [
+      "Triple C works in heavy industrial engineering, design and construction for the chemical, oil and gas, refining and manufacturing sectors. Since our start, we have worked on grassroot facilities, plant expansions, revamps, retrofits and in-plant maintenance.",
+      "We are privately held and operated with a straight-line offering, and centrally located for immediate response to midstream and petrochemical facilities in the Gulf Coast Region. We bring the infrastructure and technology of a Tier One firm with a competitive rate structure.",
+      "Our history includes work with Targa, Enterprise, Energy Transfer, Stolthaven, Air Liquide, Oneok and Chevron, delivered within budget."
+    ],
+    "image": "/brands/triplecproject/photo2",
+    "imageAlt": "A crew pouring concrete on a Triple C civil construction job",
+    "values": [
+      {
+        "title": "Benefit",
+        "text": "We are centrally located for immediate response to midstream and petrochemical facilities in the Gulf Coast Region."
+      },
+      {
+        "title": "Value",
+        "text": "We offer the infrastructure and technology of a Tier One firm with a competitive rate structure."
+      },
+      {
+        "title": "Success",
+        "text": "Our history with major operators shows successful execution within budget."
+      }
+    ]
+  },
+  "ask": "quote",
+  "credentials": [
+    {
+      "label": "Mont Belvieu Area Chamber of Commerce"
+    },
+    {
+      "label": "Texas Board of Professional Engineers and Land Surveyors"
+    },
+    {
+      "label": "Texas Oil & Gas Association (TXOGA)"
+    },
+    {
+      "label": "HUB Certified 2022"
+    }
+  ],
+  "facts": [
+    {
+      "heading": "Our Customers",
+      "items": [
+        "Air Liquide",
+        "Amazon",
+        "Buckeye Partners",
+        "Chevron",
+        "Covestro",
+        "Enbridge",
+        "Energy Transfer Partners",
+        "Enterprise",
+        "Kinder Morgan",
+        "LCY",
+        "ONEOK",
+        "Targa",
+        "Whitewater Midstream",
+        "Stolthaven"
+      ]
+    },
+    {
+      "heading": "Safety Partners",
+      "items": [
+        "Avetta",
+        "HASC",
+        "ISNetworld",
+        "ISTC",
+        "NCMS",
+        "TXOGA",
+        "Veriforce"
+      ]
+    },
+    {
+      "heading": "Our Safety Program",
+      "items": [
+        "Risk assessment and management: we identify, evaluate and address safety risks and emerging trends with regular, objective assessments.",
+        "Leadership commitment: health and safety are built into our business plans, performance reviews and annual goals.",
+        "Engaged and capable employees: clearly defined roles, training, communication and participation at every level.",
+        "Safety culture: senior leadership at each worksite sets the example, and employee feedback shapes the safety program.",
+        "Objectives and performance tracking: we set and regularly track health and safety performance goals."
+      ]
+    },
+    {
+      "heading": "Executive Team",
+      "items": [
+        "Carl Manchaca, CEO (LinkedIn: https://www.linkedin.com/in/carl-manchaca-14042a36/)",
+        "Margie Grimes, CFO",
+        "Scott Willingham, Director of Operations (LinkedIn: https://www.linkedin.com/in/scott-willingham-a8372a216/)",
+        "Sarah Wright, Director of Administration (LinkedIn: https://www.linkedin.com/in/sarah-wright-988962b3/)",
+        "Mike Woerner, Business Development"
+      ]
+    },
+    {
+      "heading": "Engineering & Design Team",
+      "items": [
+        "Kirk Smith, Project Manager (LinkedIn: https://www.linkedin.com/in/kirk-smith-a320508a/)",
+        "Gabe Lucas, Procurement/Asset Manager",
+        "Tiffany McCain, Project Coordinator (LinkedIn: https://www.linkedin.com/in/tiffany-mccain-75a08464/)",
+        "Les Bright, Piping Design Lead",
+        "Jason Stoerner, C/S Design Lead (LinkedIn: https://www.linkedin.com/in/jason-stoerner-5a938989/)"
+      ]
+    },
+    {
+      "heading": "Construction Team",
+      "items": [
+        "Jennifer Longstreet, Project Manager (LinkedIn: https://www.linkedin.com/in/jennifer-longstreet-0118741aa/)",
+        "Eduardo Andana, Civil Construction Manager",
+        "Ted Snider, Mechanical Construction Manager",
+        "Julio Caceres, Construction Manager"
+      ]
+    },
+    {
+      "heading": "Administrative Team",
+      "items": [
+        "Katy Brittain, Office Manager",
+        "Bianka Sauceda, Administrative Support/AR (LinkedIn: https://www.linkedin.com/in/bianka-sauceda-834382303/)",
+        "Celbi Lucas, Special Projects",
+        "Abbey Joines, Administrative Support/AP (LinkedIn: https://www.linkedin.com/in/abigail-joines-354384303/)",
+        "Maggie, Chief Morale Officer"
+      ]
+    },
+    {
+      "heading": "Join Our Team",
+      "text": "We are focused on growth and always looking to add experience, value and energy to our team. Qualified candidates can send a resume, and someone will reach out if a position is available."
+    },
+    {
+      "heading": "Socials",
+      "items": [
+        "Facebook: https://www.facebook.com/people/Triple-C-Project-Services-LLC/100069416979898/",
+        "Instagram: https://www.instagram.com/triplecprojectservices/",
+        "LinkedIn: https://www.linkedin.com/company/triple-c-project-services-llc/"
+      ]
+    }
+  ]
+}
