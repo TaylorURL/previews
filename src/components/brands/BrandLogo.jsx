@@ -4,6 +4,10 @@ import { hexOr, luminance } from '../../utils/colors/ColorUtility.js';
 // How much of a mark has to survive on a ground for it to be drawn there in its
 // own colors; below this it is drawn as its one-color cut.
 const READS = 0.75;
+// On its own ground a mark has to read nearly whole: one that loses more even there is a faint
+// hairline (grey outlines round letters whose white fill was cut away with the ground), and its
+// one-color cut in the page's ink reads better.
+const OWN_READS = 0.85;
 
 /** The logo sized by its shape, never boxed. `ground` is the color behind it; where too little
  * of the mark stands out there, its one-color cut is painted in `ink` (white on dark). */
@@ -16,7 +20,7 @@ export function BrandLogo({ b, className = '', textClass = '', scale = 1, ground
   const backdrop = hexOr(ground, '#ffffff');
   // A mark that does not stand even on its own ground is in mid tones that sink everywhere: always
   // draw its cut.
-  const own = logoStands(brand, backdrop) >= READS && logoStands(brand, hexOr(brand.logoGround, '#ffffff')) >= READS;
+  const own = logoStands(brand, backdrop) >= READS && logoStands(brand, hexOr(brand.logoGround, '#ffffff')) >= OWN_READS;
   if (!own && !brand.logoMono) return name;
   const src = own ? brand.logo : brand.logoMono;
   // On a pale tint, multiply the mark so the white at its rim does not stand off the ground as a

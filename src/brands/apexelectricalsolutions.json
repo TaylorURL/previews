@@ -1,0 +1,477 @@
+{
+  "template": "hvac",
+  "preview": true,
+  "ask": "quote",
+  "name": "Apex Electrical Solutions Inc.",
+  "shortName": "Apex Electrical Solutions",
+  "summary": "Licensed electricians in League City, TX, installing standby generators, upgrading panels, adding EV chargers and making repairs for homes and businesses from Friendswood to Clear Lake.",
+  "phone": "(409) 996-2739",
+  "email": "info@aes-hou.com",
+  "address": "2297 Ashley Falls Ln",
+  "town": "League City",
+  "state": "TX",
+  "zip": "77573",
+  "rating": 5.0,
+  "reviewCount": 235,
+  "since": 1995,
+  "hours": [
+    [
+      "Mon – Sun",
+      "8 AM – 5 PM"
+    ]
+  ],
+  "brand": {
+    "primary": "#357a24",
+    "primaryDeep": "#14181f",
+    "accent": "#6abe52",
+    "ink": "#14181f",
+    "muted": "#5b6672",
+    "heading": "'Archivo', system-ui, sans-serif",
+    "body": "'Manrope', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Manrope:wght@400;600;700&display=swap",
+    "logo": "/brands/apexelectricalsolutions/logo.webp",
+    "logoMono": "/brands/apexelectricalsolutions/logo-mono.webp",
+    "logoWidth": 125,
+    "logoHeight": 74,
+    "logoRatio": 1.689,
+    "logoGround": "#14181f",
+    "logoReads": [
+      0.997,
+      0.991,
+      0.88,
+      0.777,
+      0.692,
+      0.479,
+      0.473,
+      0.367,
+      0.296,
+      0.426,
+      0.386
+    ]
+  },
+  "heroStyle": "split",
+  "tone": "classic",
+  "licenses": [
+    {
+      "label": "Texas Electrical Contractor",
+      "number": "TECL 37045"
+    },
+    {
+      "label": "Texas Master Electrician",
+      "number": "TMEL 566066"
+    }
+  ],
+  "financing": {
+    "text": "Financing is available, so you don't have to pay for a generator or a big electrical project all at once."
+  },
+  "hero": {
+    "eyebrow": "Licensed electricians in League City, TX",
+    "title": "The electricians League City calls",
+    "titleAccent": "before the next storm.",
+    "lead": "We install standby generators, upgrade panels, add EV chargers and fix what's not working, for homes and businesses from Friendswood to Clear Lake.",
+    "image": "/brands/apexelectricalsolutions/hero",
+    "imageAlt": "New standby generator beside a brick home in League City"
+  },
+  "highlights": [
+    {
+      "title": "Licensed in Texas",
+      "text": "Electrical contractor license TECL 37045 and master electrician license TMEL 566066, both on record with TDLR.",
+      "icon": "shield"
+    },
+    {
+      "title": "Generac and Kohler Dealer",
+      "text": "We sell, install and service both brands, so we recommend what fits your home instead of whatever we stock.",
+      "icon": "badge"
+    },
+    {
+      "title": "Free Estimates and Financing",
+      "text": "We come out, look at the job and tell you what it will take at no charge, and financing is available.",
+      "icon": "calendar"
+    },
+    {
+      "title": "After-Hours Emergencies",
+      "text": "We're open 8am to 5pm, seven days a week, and emergency services are available after hours.",
+      "icon": "clock"
+    }
+  ],
+  "phones": [
+    {
+      "label": "League City",
+      "number": "(409) 996-2739"
+    },
+    {
+      "label": "Houston",
+      "number": "(346) 559-2377"
+    }
+  ],
+  "credentials": [
+    {
+      "label": "Texas Electrical Contractor License",
+      "detail": "TECL 37045, regulated by the Texas Department of Licensing and Regulation."
+    },
+    {
+      "label": "Texas Master Electrician License",
+      "detail": "TMEL 566066, which our team works under."
+    },
+    {
+      "label": "Generac and Kohler Dealer",
+      "detail": "We sell, install and service standby generators from both brands."
+    },
+    {
+      "label": "Licensed and Insured"
+    }
+  ],
+  "serviceArea": [
+    "League City",
+    "Friendswood",
+    "Dickinson",
+    "Clear Lake",
+    "Webster",
+    "Pearland",
+    "Galveston",
+    "Texas City",
+    "Kemah",
+    "Seabrook",
+    "Houston"
+  ],
+  "groups": [
+    {
+      "slug": "generators",
+      "title": "Generators",
+      "icon": "power",
+      "summary": "We size, permit, install and repair Generac and Kohler standby generators, then keep them ready on our maintenance plan.",
+      "intro": "When the grid goes down, a standby generator turns your power back on by itself, with no cords, no gas cans and no one standing in the rain. We size, permit and install Generac and Kohler standby generators across the south side of the Houston area, and then we keep them running. The estimate is free, and financing is available.",
+      "image": "/brands/apexelectricalsolutions/photo2",
+      "imageAlt": "Meter, disconnect and automatic transfer switch installed on a wall",
+      "services": [
+        {
+          "slug": "generator-installation",
+          "title": "Generator Installation",
+          "icon": "power",
+          "text": "We install Generac and Kohler standby generators sized to your home, wired to an automatic transfer switch that starts the generator and moves your home over when the utility power drops. Most installs take 2 to 4 weeks from signing to running.",
+          "points": [
+            "Free estimate: we check your panel and gas service and talk through what you want powered",
+            "A recommended size, brand options and a clear price, with no pressure to decide that day",
+            "We pull the electrical permit with your city and meet the inspector",
+            "We set the pad and generator, run the gas line and install the transfer switch",
+            "Startup, a full transfer test and a walkthrough of the controls"
+          ]
+        },
+        {
+          "slug": "generator-cost",
+          "title": "Generator Sizing and Pricing",
+          "icon": "gauge",
+          "text": "Two houses on the same street can need very different generators, so we price every job on a free estimate visit. Most homes land between air-cooled units of about 14 to 26 kW and larger liquid-cooled units of 20 kW and up.",
+          "points": [
+            "Generator size: a whole home unit that runs central AC is larger than one for essentials",
+            "Fuel type: a tie-in to your natural gas line, sometimes with a larger meter, or a propane tank",
+            "Transfer switch: whole-home or selected circuits",
+            "Panel work if your panel is old, full or undersized",
+            "Install site: distance to the gas meter and panel, the pad and clearances"
+          ]
+        },
+        {
+          "slug": "generator-repair",
+          "title": "Generator Repair",
+          "icon": "wrench",
+          "text": "We troubleshoot and repair standby generators that won't start, won't transfer or show a fault, including units another company installed. We check the battery, fuel supply, controller, transfer switch and wiring, then explain what failed and give you the price before we start.",
+          "points": [
+            "It skips its weekly exercise run",
+            "A red light or fault code on the controller",
+            "It starts but doesn't take over the house",
+            "It runs rough, surges or shuts down early",
+            "A low battery warning"
+          ]
+        },
+        {
+          "slug": "generator-maintenance",
+          "title": "Generator Maintenance Plan",
+          "icon": "settings",
+          "text": "Our plan brings a licensed technician to your generator twice a year, so it's ready for hurricane season and you have the service records most warranties ask for. It covers Generac and Kohler units from 14 to 100 kW."
+        }
+      ]
+    },
+    {
+      "slug": "residential",
+      "title": "Residential",
+      "icon": "home",
+      "summary": "From a dead outlet to a new panel, we handle the electrical work in your home and explain what we find in plain English.",
+      "intro": "From a dead outlet to a new panel, we handle the electrical work in your home. We're licensed and insured, based in League City, and we explain what we find in plain English before we start. Estimates are free, we pull a permit when the work needs one, and we test everything and clean up.",
+      "image": "/brands/apexelectricalsolutions/panel",
+      "imageAlt": "Electrical panel with labeled breakers",
+      "services": [
+        {
+          "slug": "electrical-repair",
+          "title": "Electrical Repair",
+          "icon": "wrench",
+          "text": "Dead outlets, flickering lights and breakers that keep tripping are what we fix most often. We trace the problem back to its source and fix that, so it doesn't come back next month.",
+          "points": [
+            "Outlets and switches that don't work or feel warm",
+            "GFCI outlets that won't reset",
+            "Breakers that keep tripping",
+            "Flickering or dimming lights",
+            "Damaged or loose wiring",
+            "Ceiling fans and fixtures"
+          ]
+        },
+        {
+          "slug": "panel-upgrades-rewiring",
+          "title": "Panel Upgrades and Rewiring",
+          "icon": "circuit",
+          "text": "An old or undersized panel holds everything else back, from the AC to an EV charger to a standby generator. We replace panels and rewire whole homes or just the circuits that need it, with permits, inspection and a firm price after a free look.",
+          "points": [
+            "Breakers that trip often, or no room for new ones",
+            "A fuse box, or a panel that's decades old",
+            "Rust or moisture inside the panel",
+            "Warm spots, buzzing or a burning smell",
+            "Adding an EV charger, generator or more AC"
+          ]
+        },
+        {
+          "slug": "surge-protection",
+          "title": "Whole-Home Surge Protection",
+          "icon": "shield",
+          "text": "A whole-home surge protector mounts at your panel and stops surges from lightning, the grid and power coming back after an outage before they reach your AC, fridge, TV and computer. It works best alongside plug-in surge strips on sensitive electronics."
+        },
+        {
+          "slug": "ev-chargers",
+          "title": "EV Charger Installation",
+          "icon": "ev",
+          "text": "We install Level 2 chargers for any make and model, including the Tesla Wall Connector, or a 240-volt outlet if you'd rather plug in. We check your panel and load, pull the permit, install the circuit, breaker and charger, and test it with your car before we leave."
+        },
+        {
+          "slug": "lighting",
+          "title": "Lighting",
+          "icon": "lightbulb",
+          "text": "We install security lighting, patio lighting and indoor fixtures, with outdoor fixtures and connections rated for rain, heat and humidity. That includes floodlights, motion and driveway lights, recessed lights, ceiling fans and dimmers, and timers, photocells or smart controls that turn lights on at dusk."
+        },
+        {
+          "slug": "electrical-inspections",
+          "title": "Electrical Inspections",
+          "icon": "clipboard",
+          "text": "Buying a home, living in an older one or coming through a storm, we check the panel and what's behind the walls, explain what we find and price anything that needs fixing, with no pressure to hire us for the repairs.",
+          "points": [
+            "Panel condition, breakers and labeling",
+            "Grounding and bonding",
+            "Outlets, switches and GFCI and AFCI protection",
+            "Visible wiring in the attic, garage and crawl spaces",
+            "Signs of overheating, moisture or past damage"
+          ]
+        },
+        {
+          "slug": "emergency-electrical",
+          "title": "Emergency Electrical",
+          "icon": "zap",
+          "text": "A burning smell, sparks, a breaker that won't reset, half the house dark or water near the wiring can't wait. If it's safe, shut off that breaker or the main and call us at 409-996-2739 or 346-559-2377; if you see smoke or fire, or someone is hurt by a shock, call 911 first. Emergency services are available after hours."
+        }
+      ]
+    },
+    {
+      "slug": "commercial",
+      "title": "Commercial",
+      "icon": "building",
+      "summary": "We handle build-outs, lighting, service upgrades, network cabling and standby power for offices, retail, dealerships and shops, planned around your hours.",
+      "intro": "Our team of licensed electricians handles commercial work for offices, retail stores, car dealerships, studios, salons and shops, plus schools and institutional buildings, from League City to Clear Lake. We work directly for owners and property managers, and as the electrical subcontractor for general contractors. We plan the job around your hours, pull the permits and meet the inspector.",
+      "image": "/brands/apexelectricalsolutions/lot-lights",
+      "imageAlt": "LED parking lot pole lights at night",
+      "services": [
+        {
+          "slug": "installs-build-outs",
+          "title": "Installs and Build-Outs",
+          "icon": "building",
+          "text": "We take on new commercial installations, tenant and retail build-outs, design-build projects, industrial construction, and school and institutional wiring, such as the retail lighting build-out for iFlex Stretch Studios."
+        },
+        {
+          "slug": "power-distribution",
+          "title": "Power and Distribution",
+          "icon": "power",
+          "text": "We handle service upgrades and conversions, power distribution, new circuits for equipment and signage, control wiring and UPS systems."
+        },
+        {
+          "slug": "commercial-lighting",
+          "title": "Commercial Lighting",
+          "icon": "lightbulb",
+          "text": "We do LED retrofits and upgrades, parking lot, pole and site lighting, bulb replacement, and interior lighting for storefronts and offices, like the LED lot lighting upgrade and illuminated sign at Honda of Clear Lake."
+        },
+        {
+          "slug": "network-cabling",
+          "title": "Network Cabling",
+          "icon": "cable",
+          "text": "We run structured network cabling for offices and storefronts with the same crew doing your electrical."
+        },
+        {
+          "slug": "repairs-code-work",
+          "title": "Repairs and Code Work",
+          "icon": "wrench",
+          "text": "We do troubleshooting, circuit tracing, code corrections and electrical system inspections, with emergency service available after hours."
+        },
+        {
+          "slug": "commercial-standby-power",
+          "title": "Commercial Standby Power",
+          "icon": "battery",
+          "text": "We install Generac and Kohler standby generators sized for commercial loads, including liquid-cooled units from 20 to 100 kW, and keep them ready on our maintenance plan."
+        }
+      ]
+    },
+    {
+      "slug": "remodel-electrical",
+      "title": "Remodel Electrical",
+      "icon": "ruler",
+      "summary": "We handle the electrical side of your renovation, from rewiring and new circuits to lighting and panel capacity.",
+      "intro": "Opening walls is the best time to fix the wiring behind them. We're electricians, not remodelers: we don't do countertops, cabinets, flooring or plumbing, and we work alongside you or your general contractor on rough-in, inspection and trim-out. We pull the electrical permit and meet the inspector.",
+      "services": [
+        {
+          "slug": "remodel-rewiring",
+          "title": "Rewiring and New Circuits",
+          "icon": "cable",
+          "text": "We replace old or damaged wiring while the drywall is off, add grounding where it's missing and bring remodeled rooms up to current code. We plan new circuits and outlets with you before the walls close, and check your panel early so it doesn't hold up the project."
+        },
+        {
+          "slug": "kitchen-remodel-electrical",
+          "title": "Kitchen Remodel Electrical",
+          "icon": "plug",
+          "text": "We size and run the circuits a new kitchen needs, including 240-volt circuits for electric and induction ranges, and place countertop outlets on 20-amp circuits with GFCI protection near water.",
+          "points": [
+            "Under-cabinet lighting for prep work",
+            "Recessed lights for even overall light",
+            "Pendants over the island",
+            "Island and drawer outlets where your design calls for them"
+          ]
+        },
+        {
+          "slug": "bath-remodel-electrical",
+          "title": "Bath Remodel Electrical",
+          "icon": "droplets",
+          "text": "We install GFCI protection on every bathroom outlet, wire new or upgraded exhaust fans, and add vanity lights, damp-rated recessed lights, night lights and dimmers. Heated floors and hardwired towel warmers get their own protected circuit, and we coordinate with your tile installer."
+        }
+      ]
+    }
+  ],
+  "promo": {
+    "eyebrow": "Hurricane Season, Handled",
+    "title": "Beryl took the grid down. A standby generator keeps you on.",
+    "text": "In July 2024, Hurricane Beryl left much of the Houston area without power, some homes for days. A standby generator notices the outage and starts on its own, even when nobody is home."
+  },
+  "plan": {
+    "name": "Generator Maintenance Plan",
+    "intro": "Two in-person visits a year from a licensed technician keep your Generac or Kohler generator ready for hurricane season and give you the service records most warranties ask for.",
+    "tiers": [
+      {
+        "name": "Air-Cooled",
+        "price": "$550",
+        "period": "per year",
+        "features": [
+          "Units from 14 to 26 kW",
+          "Two in-person visits a year",
+          "Valve adjustment",
+          "Oil and filter change",
+          "Spark plug change",
+          "Fuel connections and engine oil system",
+          "40-point inspection and written report"
+        ]
+      },
+      {
+        "name": "Liquid-Cooled",
+        "price": "$895",
+        "period": "per year",
+        "features": [
+          "Units from 20 to 100 kW",
+          "Two in-person visits a year",
+          "Valve adjustment",
+          "Oil and filter change",
+          "Spark plug change",
+          "Fuel connections and engine oil system",
+          "40-point inspection and written report"
+        ]
+      }
+    ],
+    "note": "Optional add-ons, per year: remote monitoring $100, propane fluid monitor $175, and an extra maintenance visit outside the schedule $375."
+  },
+  "about": {
+    "eyebrow": "About Us",
+    "title": "A team of licensed electricians based in League City",
+    "text": [
+      "Apex is a team of licensed electricians based in League City, not a one-man shop. Our experience in the electrical trade goes back to 1995, on homes, businesses and standby power across the Houston area.",
+      "We've been through the same storms, the same summers and the same freeze in 2021 as our customers. We're licensed in Texas under electrical contractor license TECL 37045 and master electrician license TMEL 566066, and you can look both up with TDLR.",
+      "Our maintenance plan brings us back twice a year, so your generator stays ready and you keep the records your warranty needs. Not sure you're in range? Call and ask, and if we can't help, we'll say so."
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Do you charge for estimates?",
+      "a": "No. Estimates are free, everywhere we work."
+    },
+    {
+      "q": "Do you offer financing?",
+      "a": "Yes. Financing is available, so you don't have to pay for a generator or a big electrical project all at once. Ask about it at your free estimate."
+    },
+    {
+      "q": "How long does a generator install take?",
+      "a": "Most installs take 2 to 4 weeks from signing to running. That covers sizing, city permits, the install itself and the final inspection."
+    },
+    {
+      "q": "Do you service generators you didn't install?",
+      "a": "Yes. We service and repair standby generators even if another company installed them, and our maintenance plan covers Generac and Kohler units from 14 to 100 kW."
+    },
+    {
+      "q": "Can you give me a price over the phone?",
+      "a": "We can talk through what affects the price, but a real number needs a look at your panel, gas service and yard. The estimate visit is free."
+    },
+    {
+      "q": "Do you pull permits?",
+      "a": "Yes, whenever the work requires one, and we're there for the inspection."
+    },
+    {
+      "q": "Do you do remodels?",
+      "a": "We do the electrical for remodels, not the countertops. We handle rewiring, new circuits, outlets, lighting and panel upgrades, and cabinets, counters, flooring and plumbing are for your remodeler or general contractor."
+    },
+    {
+      "q": "Do you work as a subcontractor for general contractors?",
+      "a": "Yes. We handle the electrical on commercial build-outs and remodels for general contractors, and we also work directly for business owners and property managers."
+    },
+    {
+      "q": "The whole street is dark. Should I call you?",
+      "a": "Call your utility first. If your neighbors have power and you don't, the problem may be on your side, at the meter, panel or service line, and that's when to call us."
+    },
+    {
+      "q": "My home flooded. Is it safe to turn the power back on?",
+      "a": "Not until it's checked. Leave the affected circuits off and call us to inspect first."
+    },
+    {
+      "q": "Will a surge protector protect my house from a direct lightning strike?",
+      "a": "No device can promise that. A whole-home surge protector greatly reduces damage from the much more common surges that come in through the power lines."
+    },
+    {
+      "q": "My city isn't listed. Will you come?",
+      "a": "Call and ask. We'll tell you straight whether you're in range."
+    }
+  ],
+  "facts": [
+    {
+      "heading": "Hours",
+      "text": "Open 7 days, 8am to 5pm. Emergency services are available after hours."
+    },
+    {
+      "heading": "Where We Work",
+      "text": "We're based in League City and work in Friendswood (both the Galveston County and Harris County sides), Dickinson, Clear Lake, Webster, Kemah, Seabrook, Pearland, Galveston, Texas City and the south Houston area."
+    },
+    {
+      "heading": "Recent Work",
+      "items": [
+        "Honda of Clear Lake: LED parking lot pole lighting upgrade and illuminated sign",
+        "iFlex Stretch Studios: retail lighting build-out",
+        "Barbershop interior: lighting and power for a new commercial space",
+        "Commercial lighting jobs: lift work and exterior lighting for local businesses",
+        "Generac and Kohler standby generator installs",
+        "Meter, disconnect and automatic transfer switch install",
+        "Covered patio fan and recessed lighting"
+      ]
+    },
+    {
+      "heading": "Reviews",
+      "items": [
+        "Read our reviews on Housecall Pro: https://client.housecallpro.com/reviews/Apex-Electrical-Solutions,-Inc./2fc9865d-8d24-4721-a069-3b2e96bdb0fe"
+      ]
+    }
+  ]
+}

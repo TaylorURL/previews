@@ -11,8 +11,17 @@ function pageOf(item) {
   const m = String(item).match(/^(?:([^:]{1,80}):\s*)?((?:https?:\/\/)?(?:www\.)?([\w-]+)(?:\.[\w-]+)+\/\S*)$/i);
   if (!m) return null;
   const site = m[3].toLowerCase();
-  const label = m[1]?.trim() || SITE_NAMES[site] || site[0].toUpperCase() + site.slice(1);
-  return { label, href: /^https?:\/\//i.test(m[2]) ? m[2] : `https://${m[2]}` };
+  let label = m[1]?.trim();
+  let address = m[2];
+  // A page named in brackets after whom it belongs to ('Carl Manchaca, CEO (LinkedIn: …)') links
+  // the name, so the bracket is not left open.
+  const aside = label?.match(/^(.+?)\s*\([^()]*$/);
+  if (aside && address.endsWith(')')) {
+    label = aside[1];
+    address = address.slice(0, -1);
+  }
+  label = label || SITE_NAMES[site] || site[0].toUpperCase() + site.slice(1);
+  return { label, href: /^https?:\/\//i.test(address) ? address : `https://${address}` };
 }
 
 /** About how many lines a fact's card stands in a third of the page: its heading, its text and each item. */
