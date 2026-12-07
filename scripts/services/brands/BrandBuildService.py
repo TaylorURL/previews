@@ -700,9 +700,16 @@ def _build(prospect, root, slug, known):
     # The about section takes the first spare photo that is not the hero's scene. On roofing,
     # hvac and professional it is also the About page hero, so it must be hero-sharp.
     pictures = dict(names)
-    about_image = next((n for n in spare if not (hero_pick and images.same_scene(pictures[n]["image"], hero_pick["image"]))
-                        and (shape not in ("roofing", "hvac") or _fits(pictures[n], "hero"))
-                        and (shape not in ("roofing", "hvac", "professional") or not any(re.search(w, ((pictures[n]["look"] or {}).get("why") or "").lower()) for w in OFF_HERO))), None)
+    about_fits = [n for n in spare if not (hero_pick and images.same_scene(pictures[n]["image"], hero_pick["image"]))
+                  and (shape not in ("roofing", "hvac") or _fits(pictures[n], "hero"))
+                  and (shape not in ("roofing", "hvac", "professional") or not any(re.search(w, ((pictures[n]["look"] or {}).get("why") or "").lower()) for w in OFF_HERO))]
+    if shape == "professional":
+        # An office's site often carries a blog's stock shots of other trades (a bakery stand on a
+        # tax firm's), so a photo the look sees their own work in (a tax form, a law book) goes first.
+        own = "|".join(p for p in (compose.TRADE_WORDS.get(kind), compose.VOCAB.get(kind)) if p)
+        if own:
+            about_fits.sort(key=lambda n: not re.search(own, ((pictures[n]["look"] or {}).get("why") or "").lower()))
+    about_image = next(iter(about_fits), None)
     about_title = ((copy or {}).get("about") or {}).get("title") or f"About {short}"
 
     def about_block(**extra):
@@ -800,6 +807,12 @@ def _build(prospect, root, slug, known):
             # The intro is the full description, with its case and punctuation fixed the same way as
             # the summary's.
             intro = compose.trim(s["text"], 2 * len(s["text"])) or s["text"]
+            # A card's tagline set before a detail that opens on the same words ("Ornamental iron
+            # and aluminum fences... Ornamental iron and aluminum picket fencing...") says its
+            # subject twice, so only the detail is kept.
+            said = compose.sentences(intro)
+            opening = [" ".join(x.lower().split()[:4]) for x in said]
+            intro = " ".join(x for i, x in enumerate(said) if not (i + 1 < len(said) and len(x.split()) > 4 and opening[i] == opening[i + 1])) or intro
             # A description with no card line short enough is the card's whole,
             # put right too ("installation , routine" closes up).
             summary = compose.card_line(s["text"], 140) or intro
