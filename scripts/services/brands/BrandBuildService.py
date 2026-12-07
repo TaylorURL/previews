@@ -673,8 +673,10 @@ def _build(prospect, root, slug, known):
         brand["hero"]["imageAlt"] = f"A photo of {short}"
     if written.get("title"):
         # A written headline says a benefit or their story; the name and town
-        # lead above it in small type.
-        brand["hero"]["eyebrow"] = f"{short} · {town}"
+        # lead above it in small type, the town only where the name does not
+        # already say it ('Tree Scouts Tree Service Georgetown').
+        named = town and re.search(rf"\b{re.escape(town)}\b", short, re.I)
+        brand["hero"]["eyebrow"] = short if named or not town else f"{short} · {town}"
         brand["hero"]["title"] = written["title"]
         if written.get("titleAccent") and shape in ("roofing", "hvac"):
             brand["hero"]["titleAccent"] = written["titleAccent"]

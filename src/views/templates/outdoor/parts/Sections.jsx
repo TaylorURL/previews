@@ -366,12 +366,16 @@ export function Reviews({ b, max = 3, ground = 'white' }) {
               <blockquote className={`m-0 mb-7 mt-4 text-ink ${reviews.length === 1 ? 'text-[clamp(1.25rem,1rem+0.8vw,1.6rem)] leading-[1.5]' : 'text-[17px] leading-[1.65]'}`}>
                 {r.text}
               </blockquote>
-              <figcaption className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-5">
+              {/* The name always over its source, so the footers line up across a row; a review
+                  from their own site names no source, since the page it is on is that site. */}
+              <figcaption className="mt-auto flex flex-col items-start gap-1.5 border-t border-ink/10 pt-5">
                 <span className="font-heading text-[16px] font-bold text-ink">{r.author}</span>
-                <span className="flex items-center gap-2 text-[14px] text-muted">
-                  {r.rating ? <Stars value={r.rating} size={14} /> : null}
-                  {r.source ? `on ${r.source === 'their site' ? 'our site' : r.source}` : 'on Google'}
-                </span>
+                {(r.rating || r.source !== 'their site') && (
+                  <span className="flex items-center gap-2 text-[14px] text-muted">
+                    {r.rating ? <Stars value={r.rating} size={14} /> : null}
+                    {r.source === 'their site' ? null : r.source ? `on ${r.source}` : 'on Google'}
+                  </span>
+                )}
               </figcaption>
             </figure>
           ))}
