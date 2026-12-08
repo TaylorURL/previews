@@ -188,6 +188,15 @@ def due():
     return [row for row in rows if row["industry"] in ready]
 
 
+def parked_ids():
+    """Every business the build has parked, by prospect id: the backlog the morning run
+    drains. Wider than due(), which holds back the ones whose template this checkout
+    cannot draw and the texts over their own backlog, so a draft is not thrown away
+    for a business that is still waiting but not on this run's list."""
+    rows = rest("GET", "outreach_prospects?select=id&preview_parked_at=not.is.null&limit=20000") or []
+    return [row["id"] for row in rows]
+
+
 def candidates(limit):
     rows = due()
     print(json.dumps(rows if limit is None else rows[:limit], indent=2))

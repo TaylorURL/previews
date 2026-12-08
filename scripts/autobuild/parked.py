@@ -49,6 +49,12 @@ EXAMPLES = {"plumbing": "wedgeworthplumbing", "barber": "houranisbarbershop", "r
 # A business parked for not beating its own site waits this long before it is rebuilt. A
 # fail restarts the wait. The reason text comes from versus.problem() so they match.
 VERSUS_HOLD_DAYS = 30
+# Where each run files the size of the parked backlog, so the next run can say whether
+# it is falling. Outside the checkout, which is wiped between runs.
+BACKLOG_FILE = os.environ.get("PREVIEW_BACKLOG_FILE") or os.path.expanduser("~/work/preview-backlog.json")
+# Runs the backlog may go without falling before the run says so out loud. Three
+# weekday runs is a week, long enough that one broken or held run is not an alarm.
+BACKLOG_STUCK_RUNS = 3
 VERSUS_FAIL = versus.problem({"verdict": "fail", "ours": {"overall": 0}, "theirs": {"loaded": False},
                               "reasons": []}).split(" (")[0]
 
@@ -493,11 +499,60 @@ def finish(items, n, stamp, report):
     send_waiting(report)
 
 
+def backlog_trend(parked, drained, record=True):
+    """Counts the parked backlog against what the last run found and says how it is moving:
+    {"parked", "was", "fell", "drained", "stuck_runs", "flat"}.
+
+    This is the only thing that counts it. A run reports what it finished, which reads as
+    a run working however big the queue behind it is, so a backlog standing still for a
+    month shows up nowhere - the businesses in it simply wait. `flat` is true once the
+    backlog has gone BACKLOG_STUCK_RUNS runs without falling, and status() turns that
+    into the run's own attention line.
+    """
+    try:
+        with open(BACKLOG_FILE) as handle:
+            before = json.load(handle)
+    except (OSError, ValueError):
+        before = {}
+    was = before.get("parked")
+    fell = None if not isinstance(was, int) else was - parked
+    stuck = 0 if (fell or 0) > 0 else int(before.get("stuck_runs") or 0) + 1
+    trend = {"parked": parked, "was": was, "fell": fell, "drained": drained, "stuck_runs": stuck,
+             "flat": stuck >= BACKLOG_STUCK_RUNS, "at": datetime.now(timezone.utc).isoformat()}
+    if record:
+        try:
+            with open(BACKLOG_FILE, "w") as handle:
+                json.dump(trend, handle, indent=2)
+                handle.write("\n")
+        except OSError as error:
+            trend["note"] = f"this run's count could not be filed at {BACKLOG_FILE}: {error}"
+    return trend
+
+
+def backlog_line(trend):
+    """The line of the summary that says whether the backlog is falling."""
+    if trend["fell"] is None:
+        return (f"{trend['parked']} businesses are parked; this is the first count kept, "
+                "so the next run is the first that can say whether the backlog is falling.")
+    moved = "unchanged from"
+    if trend["fell"] > 0:
+        moved = f"down {trend['fell']} from"
+    elif trend["fell"] < 0:
+        moved = f"up {-trend['fell']} from"
+    line = (f"{trend['parked']} businesses are parked, {moved} the {trend['was']} the last run found; "
+            f"{trend['drained']} were finished here.")
+    if trend["flat"]:
+        line += f" The backlog has not fallen for {trend['stuck_runs']} runs."
+    return line
+
+
 def status(report, found):
     if report.get("broke"):
         return "attention The morning preview run broke before it finished. The details are in its log."
     if found and not report["paused"] and not report["built"] and not report["dropped"]:
         return "attention The morning preview run finished none of the previews the script set aside."
+    if (report.get("backlog") or {}).get("flat"):
+        return "attention The list of businesses waiting for a preview site has stopped going down."
     return "ok"
 
 
@@ -515,7 +570,10 @@ def main(argv):
 
     report = {"found": 0, "versus_held": 0, "built": [], "dropped": [], "parked": [], "sent": [], "not_sent": [],
               "not_live": [], "notes": [], "paused": False, "cost_usd": 0.0, "versus": {}}
-    drafts.prune()
+    # The whole backlog, before anything is filtered: what the drafts are kept for and
+    # the stock this run is here to draw down.
+    parked = routine.parked_ids()
+    drafts.prune(parked)
     rows = [r for r in routine.due() if r.get("parked_at") and (not args.prospect or r["id"] in args.prospect)]
     # A business named with --prospect is built whatever its hold.
     report["versus_held"] = 0 if args.prospect else sum(map(versus_hold, rows))
@@ -547,6 +605,10 @@ def main(argv):
     if not args.dry:
         send_waiting(report)
     report["left"] = len(rows)
+    # A trial run, or a run told to build named businesses, is not the weekday run the
+    # count is a series of, so it reads the record without writing to it.
+    report["backlog"] = backlog_trend(len(parked), len(report["built"]) + len(report["dropped"]),
+                                      record=not (DRY or args.prospect or args.limit))
     report["cost_usd"] = round(report["cost_usd"], 2)
     report["versus_lowest"] = versus.lowest(report["versus"])
     print("<parked_report>" + json.dumps(report) + "</parked_report>")
@@ -557,6 +619,7 @@ def main(argv):
               f"{'ready to land (a trial lands nothing)' if DRY else 'built and registered'}, "
               f"{len(report['dropped'])} were dropped and {len(report['parked'])} stay parked; "
               f"the builders' turns came to ${report['cost_usd']:.2f} at API prices.")
+    print(backlog_line(report["backlog"]))
     print(letter_count_line())
     print("ROUTINE-STATUS: " + status(report, report["found"]))
 

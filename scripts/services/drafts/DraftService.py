@@ -36,8 +36,12 @@ import time
 from datetime import datetime, timezone
 
 DRAFTS = os.environ.get("PREVIEW_DRAFTS") or os.path.expanduser("~/work/preview-drafts")
-# A draft nobody has finished in this long is of a business the due list has
-# moved past; it is cleared rather than kept for ever.
+# A draft of a business the due list has moved past is cleared rather than kept
+# for ever, once it has gone this long untouched. It never applies to a business
+# that is still parked: the backlog takes months to come round, and a draft
+# thrown away while its business still waits is work the next run has to do
+# again from nothing, which is what put the backlog months out in the first
+# place.
 KEEP_DAYS = 45
 
 
@@ -149,14 +153,26 @@ def remove(prospect_id):
     shutil.rmtree(folder(prospect_id), ignore_errors=True)
 
 
-def prune():
-    """Clears drafts older than KEEP_DAYS, and any half-written one."""
+def prune(keep):
+    """Clears any half-written draft, and the drafts of businesses the due list has moved past.
+
+    `keep` is every business still parked, by prospect id - the queue this draft
+    store exists to serve. Their drafts are kept however long they wait, because
+    the morning run finishes a few businesses a day and the oldest draft in the
+    store is already past KEEP_DAYS' reach of the run that would use it. Only a
+    draft whose business is no longer parked ages out. Saying what is still
+    parked is the caller's job rather than this module's, so there is no way to
+    prune without it.
+    """
     if not os.path.isdir(DRAFTS):
         return
+    parked = {str(prospect_id) for prospect_id in keep}
     cutoff = time.time() - KEEP_DAYS * 86400
     for name in os.listdir(DRAFTS):
         path = os.path.join(DRAFTS, name)
-        if name.endswith(".new") or os.path.getmtime(path) < cutoff:
+        if name.endswith(".new"):
+            shutil.rmtree(path, ignore_errors=True)
+        elif name not in parked and os.path.getmtime(path) < cutoff:
             shutil.rmtree(path, ignore_errors=True)
 
 
