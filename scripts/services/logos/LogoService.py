@@ -617,6 +617,26 @@ def _held(inner, outer):
     return full
 
 
+# A cut whose ink is one shape this near the whole mark across and down, and at least
+# BLOCK_FILL of its bounds, is the badge's own ground (a dark disc with the name knocked out of
+# it): painted in one color it is a patch of that color on any ground, so no cut is made.
+BLOCK_SPAN = 0.9
+
+
+def _block(solid):
+    """Whether the cut's ink is one block spanning the mark, its words only holes in it."""
+    step = max(1, int(np.ceil(solid.shape[1] / READ_WIDTH)))
+    small = solid[::step, ::step]
+    h, w = small.shape
+    labels = _regions(small)
+    for label in np.unique(labels[labels > 0]):
+        ys, xs = np.nonzero(labels == label)
+        tall, wide = ys.max() - ys.min() + 1, xs.max() - xs.min() + 1
+        if tall >= BLOCK_SPAN * h and wide >= BLOCK_SPAN * w and len(ys) / (tall * wide) >= BLOCK_FILL:
+            return True
+    return False
+
+
 def _split(level, weight):
     """The lightness that best splits the mark's ink in two, the light and dark averages, and the
     share of light ink: Otsu's threshold over a weighted histogram."""
@@ -685,6 +705,8 @@ def mono(arr, ground):
     opacity = alpha * stands * keep
     marked = alpha > 0.5
     if (opacity[marked] > 0.5).mean() < MONO_KEEPS * (1 if keep.min() == 1 else 0.5):
+        return None
+    if _block(opacity > 0.5):
         return None
     out = np.full(arr.shape, 255, dtype=np.uint8)
     out[..., 3] = np.clip(opacity * 255, 0, 255).astype(np.uint8)

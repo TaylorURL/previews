@@ -1,0 +1,501 @@
+{
+  "template": "hvac",
+  "preview": true,
+  "name": "RWB Electrical Services - Electrical & Breaker Panels",
+  "shortName": "RWB Electrical Services",
+  "phone": "(936) 224-5926",
+  "email": "service@rwbelectricalservices.com",
+  "address": "8708 Technology Forest Pl #175",
+  "town": "The Woodlands",
+  "state": "TX",
+  "zip": "77381",
+  "rating": 5.0,
+  "reviewCount": 230,
+  "since": 2006,
+  "license": "TECL #23563",
+  "brand": {
+    "primary": "#db2e2e",
+    "primaryDeep": "#9e1b1b",
+    "accent": "#e46262",
+    "ink": "#261c21",
+    "surface": "#fdf2f2",
+    "muted": "#5b6470",
+    "line": "#e1dfe0",
+    "heading": "'Open Sans', system-ui, sans-serif",
+    "body": "'Nunito', system-ui, sans-serif",
+    "fonts": "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap",
+    "logo": "/brands/rwbelectricalelectricalbreakerpanels/logo.webp",
+    "logoMono": "/brands/rwbelectricalelectricalbreakerpanels/logo-mono.webp",
+    "logoWidth": 179,
+    "logoHeight": 48,
+    "logoRatio": 3.736,
+    "logoGround": "#ffffff",
+    "logoReads": [
+      0.673,
+      0.665,
+      0.675,
+      0.695,
+      0.62,
+      0.429,
+      0.358,
+      0.473,
+      0.412,
+      0.501,
+      0.635
+    ]
+  },
+  "heroStyle": "split",
+  "tone": "bold",
+  "hero": {
+    "eyebrow": "Veteran family owned and operated since 2006",
+    "title": "Electrical repairs, upgrades and installs",
+    "titleAccent": "from a veteran family-owned team.",
+    "lead": "RWB Electrical Services is a licensed and insured electrical contractor serving homes and businesses in The Woodlands, Montgomery and the rest of Montgomery County. Our work is backed by a 5-year labor and parts warranty.",
+    "image": "/brands/rwbelectricalelectricalbreakerpanels/hero",
+    "imageAlt": "An RWB electrician in a company uniform installing a chandelier from a ladder"
+  },
+  "serviceArea": [
+    "The Woodlands",
+    "Conroe",
+    "Magnolia",
+    "Montgomery",
+    "North Houston",
+    "Spring",
+    "Tomball",
+    "Willis"
+  ],
+  "highlights": [
+    {
+      "title": "Veteran Family Owned",
+      "text": "RWB was founded in 2006 by a U.S. Army veteran and is run by his family.",
+      "icon": "shield"
+    },
+    {
+      "title": "5-Year Warranty",
+      "text": "Our work is protected by a 5-year labor and parts warranty.",
+      "icon": "check"
+    },
+    {
+      "title": "Generac Certified Installer",
+      "text": "We handle turnkey generator installations and routine maintenance.",
+      "icon": "award"
+    },
+    {
+      "title": "What We Quote Is What You Pay",
+      "text": "We explain the scope of work in detail before we start, and everything the job takes is included in the price.",
+      "icon": "badge"
+    }
+  ],
+  "credentials": [
+    {
+      "label": "Texas Electrical Contractor License",
+      "detail": "TECL #23563"
+    },
+    {
+      "label": "Master Electrical License",
+      "detail": "#247558"
+    },
+    {
+      "label": "Generac Certified Installer",
+      "detail": "Turnkey whole-home generator installations and routine maintenance"
+    },
+    {
+      "label": "JellyFish Lighting Authorized Dealer",
+      "detail": "Permanent outdoor lighting for homes and businesses"
+    },
+    {
+      "label": "San Jacinto River Authority (SJRA)",
+      "detail": "Certified for electrical installations over the water of Lake Conroe"
+    },
+    {
+      "label": "BBB Accredited",
+      "detail": "RWB Electrical Services is BBB accredited"
+    },
+    {
+      "label": "Fully Insured",
+      "detail": "Commercial-grade limits on auto, general liability and workers' compensation insurance"
+    }
+  ],
+  "owner": {
+    "name": "Robert W Biehle Jr",
+    "role": "Founder, U.S. Army veteran",
+    "text": "RWB was founded by Robert W Biehle Jr, a United States Army veteran who gained his strong work ethic through his time serving the country."
+  },
+  "summary": "RWB Electrical Services handles residential and commercial electrical repair, installation, upgrade and maintenance across Montgomery County, from The Woodlands and Conroe to Magnolia and Spring.",
+  "groups": [
+    {
+      "slug": "panels-breakers-surge-protection",
+      "title": "Breakers, Panels & Surge Protectors",
+      "icon": "circuit",
+      "summary": "We repair, replace and upgrade breaker panels, circuit breakers, meter poles and whole-home surge protection.",
+      "intro": "Electrical panels, breakers and surge protection are the backbone of a safe, reliable electrical system. We help owners understand how they work, spot problems early and make smart decisions about repairs, upgrades and maintenance. If you notice nuisance trips, buzzing sounds, burning smells, visible corrosion or frequent equipment damage, contact us for an inspection.",
+      "services": [
+        {
+          "slug": "electrical-panels",
+          "title": "Electrical Panels",
+          "text": "Your panel distributes power from the utility to every circuit, and we repair, replace and upgrade panels that are undersized, crowded, corroded or outdated.",
+          "points": [
+            "Main and sub panels",
+            "Upgrades when you add a generator, EV charger, HVAC or workshop tools",
+            "Clear circuit labeling"
+          ]
+        },
+        {
+          "slug": "circuit-breakers",
+          "title": "Circuit Breakers",
+          "text": "We replace breakers that trip repeatedly, fail to trip, have loose connections or are the wrong type or rating.",
+          "points": [
+            "Standard, GFCI and AFCI breakers",
+            "AFCI and GFCI protection where code requires it"
+          ]
+        },
+        {
+          "slug": "surge-protection",
+          "title": "Whole-Home Surge Protection",
+          "text": "We install surge protection devices at the service panel to protect every connected circuit, and we test and replace devices that are spent after a major surge."
+        },
+        {
+          "slug": "meter-poles",
+          "title": "Meter Poles & Grounding",
+          "text": "We install meter poles and grounding systems as part of a safe, code-compliant electrical service."
+        },
+        {
+          "slug": "electrical-system-inspection",
+          "title": "Electrical System Inspection",
+          "text": "A yearly inspection finds current and potential problems before they become malfunctions or hazards, so repairs can be made in time and costly replacements avoided."
+        }
+      ]
+    },
+    {
+      "slug": "backup-power-generators",
+      "title": "Backup Power Generators",
+      "icon": "battery",
+      "summary": "As a Generac certified installer, we install whole-home standby generators, connect portable generators safely and maintain them every year.",
+      "intro": "Whole-home and portable generators both provide backup power, but they serve different needs, and we help you choose the right one and use it safely. RWB is a Generac certified installer offering turnkey installations and routine maintenance. We partner with licensed plumbers for the gas connection.",
+      "services": [
+        {
+          "slug": "standby-generators",
+          "title": "Whole-Home Standby Generators",
+          "text": "We size and install permanently mounted Generac generators with an automatic transfer switch, so your whole home has power when the utility fails.",
+          "points": [
+            "Generac certified installer",
+            "Turnkey installation",
+            "Gas connection by our licensed plumbing partners"
+          ]
+        },
+        {
+          "slug": "portable-generator-power",
+          "title": "Portable Generator Power",
+          "text": "We install a transfer switch or an approved interlock device so a portable generator can power your panel without back feeding the utility lines."
+        },
+        {
+          "slug": "generator-maintenance",
+          "title": "Generator Maintenance",
+          "text": "Our once-a-year maintenance and safety inspection keeps your whole-home generator running properly and keeps the manufacturer's warranty intact.",
+          "points": [
+            "Visual inspection and debris removal",
+            "Electrical connection inspection",
+            "Check and log of run hours",
+            "Oil and oil filter replacement",
+            "Air filter and spark plug inspection",
+            "Battery test"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "outlets-switches-lights-fans",
+      "title": "Outlets, Switches, Lights & Fans",
+      "icon": "lightbulb",
+      "summary": "We install and repair outlets, switches, light fixtures, ceiling fans and smoke and carbon monoxide detectors.",
+      "intro": "Outlets, switches, light fixtures, fans and detectors are the everyday parts of your home's electrical system. We handle new installations, inspections, repairs and upgrades to code. Call us if you notice loose, warm or scorched devices, flickering lights, wobbling fans or expired detectors.",
+      "services": [
+        {
+          "slug": "outlets-receptacles",
+          "title": "Outlets & GFCI Receptacles",
+          "text": "We install and replace standard, 240V, GFCI, AFCI, tamper-resistant, USB and weatherproof outlets, and we add dedicated circuits for high-draw appliances."
+        },
+        {
+          "slug": "switches-smart-controls",
+          "title": "Switches, Dimmers & Smart Controls",
+          "text": "We install single-pole, three-way and four-way switches, LED-compatible dimmers, occupancy sensors, timers, smart switches and doorbells."
+        },
+        {
+          "slug": "light-fixtures",
+          "title": "Light Fixtures",
+          "text": "We install chandeliers, sconces, recessed cans, pendants and cabinet lighting inside, and security, soffit, landscape and pathway lighting outside."
+        },
+        {
+          "slug": "ceiling-fans",
+          "title": "Ceiling Fans",
+          "text": "We mount ceiling fans to fan-rated boxes, balance them and wire their lights and controls correctly."
+        },
+        {
+          "slug": "smoke-co-detectors",
+          "title": "Smoke & CO Detectors",
+          "text": "We install, replace and interconnect hardwired smoke and carbon monoxide detectors to code."
+        }
+      ]
+    },
+    {
+      "slug": "ev-rv-exterior-power",
+      "title": "EV, RV & Exterior Power",
+      "icon": "plug",
+      "summary": "We wire EV chargers, RV receptacles, shops and outbuildings, pools and spas, boat docks and JellyFish permanent lighting.",
+      "intro": "EV chargers, RV receptacles and outdoor structures need high-power, weather-rated connections that are sized and installed to code. We design the feeders, subpanels and circuits for each one. RWB is certified by the San Jacinto River Authority (SJRA) for electrical installations over the water of Lake Conroe.",
+      "image": "/brands/rwbelectricalelectricalbreakerpanels/exterior",
+      "imageAlt": "A metal garage building with its overhead lights on",
+      "services": [
+        {
+          "slug": "ev-chargers",
+          "title": "EV Chargers",
+          "text": "We size and install Level 2 chargers on a dedicated 240V circuit and check that your panel has the capacity for them."
+        },
+        {
+          "slug": "rv-receptacles",
+          "title": "RV Receptacles",
+          "text": "We install code-compliant RV receptacles and pedestals with GFCI protection, weatherproof covers and correctly sized breakers."
+        },
+        {
+          "slug": "outbuildings",
+          "title": "Shops, Sheds & Outbuildings",
+          "text": "We bring power and lighting to shops, sheds, barns, garages, carports, pool houses and living quarters with feeders and subpanels sized for the run."
+        },
+        {
+          "slug": "pools-outdoor-living",
+          "title": "Pools, Spas & Outdoor Living",
+          "text": "We wire pumps, heaters, lighting and outdoor kitchens with the bonding and GFCI protection that work around water requires."
+        },
+        {
+          "slug": "boat-docks",
+          "title": "Boat Docks & Lifts",
+          "text": "We install dock power, boat lifts and shore-power pedestals with corrosion-resistant materials, and we are SJRA certified for work over Lake Conroe."
+        },
+        {
+          "slug": "underground-power",
+          "title": "Underground Power",
+          "text": "We trench long distances and bore under sod or concrete to run underground power to outbuildings and equipment."
+        },
+        {
+          "slug": "jellyfish-lighting",
+          "title": "JellyFish Permanent Lighting",
+          "text": "As a JellyFish Lighting authorized dealer, we install permanent color-changing LED lighting for accents, security, holidays and game days.",
+          "points": [
+            "Over 100 presets or your own custom designs",
+            "Schedule displays by season",
+            "Nearly invisible when turned off"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "commercial-electrical",
+      "title": "Commercial Electrical",
+      "icon": "building",
+      "summary": "We handle electrical maintenance, repairs and upgrades for existing commercial facilities.",
+      "intro": "RWB has over a decade of experience providing electrical systems for new construction and remodels, and in 2021 we redirected our focus from serving general contractors to serving owners directly. We serve assisted and senior living facilities, childcare facilities, condos, country clubs and golf courses, financial institutions, industrial and warehouse facilities, marinas and recreational parks, POAs and property management companies, professional and medical offices, restaurants and retail, and tenant lease spaces.",
+      "image": "/brands/rwbelectricalelectricalbreakerpanels/commercial",
+      "imageAlt": "A dedicated power disconnect box installed for commercial equipment",
+      "services": [
+        {
+          "slug": "commercial-lighting",
+          "title": "Interior & Exterior Lighting",
+          "text": "We retrofit legacy lighting to LED in large spaces with high ceilings, and we install wall pack lighting and parking lot poles."
+        },
+        {
+          "slug": "switches-receptacles-dedicated-power",
+          "title": "Switches, Receptacles & Dedicated Power",
+          "text": "We install switches, receptacles and dedicated power for new devices and specialized equipment."
+        },
+        {
+          "slug": "breakers-circuits-temp-poles",
+          "title": "Breakers, Circuits, Temp Poles & Panels",
+          "text": "We fix malfunctioning breakers and circuits, and we set temporary power poles for businesses under construction."
+        },
+        {
+          "slug": "overhead-underground-wiring",
+          "title": "Overhead & Underground Wiring",
+          "text": "We build, repair and maintain overhead and underground power wiring, including trenching and boring under sod or concrete."
+        },
+        {
+          "slug": "maintenance-troubleshooting-repair",
+          "title": "Maintenance, Troubleshooting & Repair",
+          "text": "We troubleshoot current electrical issues, work through repair lists and set up maintenance contracts for businesses."
+        },
+        {
+          "slug": "switchgear-transformers-motors",
+          "title": "Switchgear, Transformers & Motor Loads",
+          "text": "We install main switchgear, transformers, conduit and racking systems, and we wire motor loads, power and controls."
+        }
+      ]
+    }
+  ],
+  "about": {
+    "eyebrow": "Our story",
+    "title": "We stand for red, white and blue.",
+    "text": [
+      "Since 2006 RWB Electrical Services has provided residential and commercial electrical installation, troubleshooting, repairs and upgrades in Harris, Montgomery and Chambers Counties. We are a family-owned business, fully insured and state licensed, with 50 years of combined experience on the team.",
+      "Our work is done with a military mindset of attention to detail. Our uniformed team listens to your needs, explains issues in plain language and keeps you updated, and we respect your property and leave no debris behind. We pride ourselves on meeting budgets and deadlines through communication, dedication and teamwork.",
+      "We proudly serve active military, veterans, first responders and senior citizens. It is our way to honor those who sacrifice for our freedom and safety."
+    ],
+    "image": "/brands/rwbelectricalelectricalbreakerpanels/team-outlet",
+    "imageAlt": "An RWB electrician in a company uniform and cap testing a wall outlet",
+    "values": [
+      {
+        "title": "Educate and Inform",
+        "text": "We explain issues in plain language and guide you toward the choice that best meets your needs."
+      },
+      {
+        "title": "Detailed Estimates",
+        "text": "We explain the scope of work before we start, and what we quote is what you pay after the work is complete."
+      },
+      {
+        "title": "Clean, Meticulous Work",
+        "text": "Our motto is to be neat and orderly, and we leave no debris behind."
+      }
+    ]
+  },
+  "hours": [
+    [
+      "Mon – Fri",
+      "8 AM – 5 PM"
+    ],
+    [
+      "Sat – Sun",
+      "Closed"
+    ]
+  ],
+  "phones": [
+    {
+      "label": "The Woodlands",
+      "number": "(936) 224-5926"
+    },
+    {
+      "label": "Montgomery",
+      "number": "(832) 307-7967"
+    }
+  ],
+  "sameDay": "We provide same-day electrical repairs, one-day installations and turnkey generator installations.",
+  "licenses": [
+    {
+      "label": "Texas Electrical Contractor",
+      "number": "TECL #23563"
+    },
+    {
+      "label": "Master Electrical License",
+      "number": "#247558"
+    }
+  ],
+  "financing": {
+    "text": "We offer third-party financing for electrical projects and whole-home generators."
+  },
+  "promo": {
+    "eyebrow": "Allegiance Membership",
+    "title": "Preferred scheduling and 10% off labor and parts.",
+    "text": "Members get unlimited access to all our services at the membership address, preferred scheduling, one yearly system inspection, a 10% discount on labor and parts and a 5-year warranty.",
+    "image": "/brands/rwbelectricalelectricalbreakerpanels/inspection",
+    "imageAlt": "An electrician in work gloves testing a breaker panel with a multimeter"
+  },
+  "faqs": [
+    {
+      "q": "Do you hire subcontractors or employees?",
+      "a": "All of our commercial and residential electricians are background checked, drug-screened and have safe motor vehicle records. Our employees go through mandatory on-site safety training and meet all OSHA standards."
+    },
+    {
+      "q": "What hours do you offer?",
+      "a": "Our business hours are Monday through Friday, 8 AM to 5 PM. Our licensed electricians can complete your job after hours on a case-by-case basis if necessary, so give us a call to learn more."
+    },
+    {
+      "q": "What sets RWB Electrical Services apart?",
+      "a": "We are fully insured and licensed electricians, trusted since 2006, with 50 years of combined experience, and our business is veteran-owned and family-operated. We carry commercial-grade limits on our auto, general liability and workers' compensation insurance."
+    },
+    {
+      "q": "Do you offer any guarantees for your work?",
+      "a": "We fully stand behind all of our work, and it is protected by a 5-year labor and parts warranty."
+    },
+    {
+      "q": "What work don't you take on?",
+      "a": "We do residential and commercial repair, installation, upgrade and maintenance. We do not offer services for new construction, large-scale remodels or whole-home rewires."
+    }
+  ],
+  "facts": [
+    {
+      "heading": "The RWB Pledge",
+      "text": "We pledge to serve customers through allegiance, fidelity and integrity. All work we install is completed to the current National Electrical Code and local standards, using high-quality name-brand parts and materials, and is protected by a 5-year labor and parts warranty."
+    },
+    {
+      "heading": "Projects Made Easier",
+      "items": [
+        "A vetted network of trades that we coordinate with",
+        "Procurement of city permits and inspections",
+        "Disconnects and reconnects handled with your power provider"
+      ]
+    },
+    {
+      "heading": "Safety Standards",
+      "items": [
+        "Mandatory drug testing",
+        "Background checks",
+        "Meets all OSHA standards",
+        "Workers' compensation coverage",
+        "On-site safety training",
+        "Regular job site safety inspections",
+        "Safety orientation for new employees"
+      ]
+    },
+    {
+      "heading": "Memberships",
+      "text": "Besides the Allegiance Membership, we offer an Electrical System Inspection membership and a Generator Maintenance membership. Contact us for details."
+    },
+    {
+      "heading": "Two Locations",
+      "items": [
+        "The Woodlands: 8708 Technology Forest Pl #175, The Woodlands, TX 77381, (936) 224-5926",
+        "Montgomery: 110 Ebner Lake Dr, Montgomery, TX 77316, (832) 307-7967"
+      ]
+    },
+    {
+      "heading": "Booking",
+      "text": "Contact us for a free estimate, or book online by choosing your service, your city and the times you are available. Our team calls Monday through Friday, 8 to 5, to confirm every booking, and after-hours calls may be returned the next business day. If you are outside our service area, call (832) 307-7967 and we may be able to help on a case-by-case basis."
+    },
+    {
+      "heading": "Join Our Team",
+      "text": "We are always looking for dependable electricians with residential service experience. Field employees get a well-maintained, fully stocked company vehicle. Email your resume to service@rwbelectricalservices.com."
+    },
+    {
+      "heading": "Follow Us",
+      "items": [
+        "https://www.facebook.com/rwbelectricalservices",
+        "https://www.instagram.com/rwbelectricalservices",
+        "https://www.tiktok.com/@rwb.electrical",
+        "https://www.youtube.com/@RWBElectricalServices"
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Jonathan Melquist",
+      "text": "Upgrade service from 200a - 400a, installed (3) EV chargers, and dedicated circuits for Sauna, Freezer & Dryer. This was a major project, and it was completed professionally and on time. Great communication!"
+    },
+    {
+      "author": "Kimberly Kepler",
+      "text": "We had Ryan come out today and he did a great job. He was courteous and professional, answered all of our questions, and worked quickly. Everything is cleanly done and he gave time to think about the best way to set things up for our EV charger for the best set up and installation location."
+    },
+    {
+      "author": "Brandon Dickenson",
+      "text": "Ryan, Gerrit, and Dalton were timely attentive and did quality work for a recent RV plug we had installed. They came by on Tuesday for an estimate, and on Friday to complete the job. I would recommend and will use again."
+    },
+    {
+      "author": "Traci Breaux",
+      "text": "Ryan and Dalton addressed the situation and explained everything along the way. I’m so glad to finally have an electrician I can count on."
+    },
+    {
+      "author": "Brian Gollner",
+      "text": "Saw Ryan and Dalton on my street doing work and asked them what I thought were a couple difficult problems I was having at my house. They walked me through it super simple. Great honest individuals and I will certainly use them in the future for all of my electrical issues. Highly recommend these gentlemen. A+++"
+    },
+    {
+      "author": "Mauricio Perillo",
+      "text": "RWB Electrical Services were exceptional. I was traveling for work while closing on my new home, and their team made the entire process seamless. They coordinated with me entirely via email and text to arrange the inspection, delivered a quote quickly to keep our closing timeline on track, and executed the work promptly. When parts I had ordered were delayed, they were completely accommodating and worked around my schedule to finish the installations once everything arrived. Clear communication, top-tier service, and overall a great experience from start to finish. Highly recommended!"
+    }
+  ]
+}
