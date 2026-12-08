@@ -54,7 +54,7 @@
  *                      of the way to a near-black
  *     accent           The headline's second half, and the main button on the
  *                      dark ground when the primary does not stand out there
- *                      and it does; else white
+ *                      and it does, with words that read on it; else white
  *     ink, muted, line, surface   As Hvac.jsx; derived when absent
  *     heading    (req) CSS font stack for headings, set large in the hero
  *     body       (req) CSS font stack for body text

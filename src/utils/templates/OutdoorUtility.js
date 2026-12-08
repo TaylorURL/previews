@@ -75,10 +75,13 @@ export function contrast(a, b) {
 }
 
 /** The main button on the dark ground: the brand's main color if it stands out there, else the
- * accent, else white. Main color first, so the hero's button matches the header's. */
+ * accent, else white. Main color first, so the hero's button matches the header's. A mid-tone
+ * that neither white nor the ink reads on looks faded and disabled, so it is passed over. */
 export function darkActionOf(brand, deep) {
+  const ink = hexOr(brand.ink, '#141a16');
   for (const c of [brand.primary, brand.accent].map((v) => hexOr(v, null)).filter(Boolean)) {
-    if (contrast(c, deep) >= 3) return c;
+    const label = onColor(c) === '#fff' ? '#ffffff' : ink;
+    if (contrast(c, deep) >= 3 && contrast(c, label) >= 4.5) return c;
   }
   return '#ffffff';
 }
