@@ -8,7 +8,7 @@ import { Actions, Eyebrow, Unbroken, display, wrap } from './UI.jsx';
 
 // The left edge of the page's own column, for a column that bleeds to the right edge of the screen.
 const edge = 'lg:pl-[max(clamp(16px,4vw,64px),calc((100vw-1320px)/2+clamp(16px,4vw,64px)))]';
-const heroTitle = `${display} leading-[1.03]`;
+const heroTitle = `${display} leading-[var(--h-lead)]`;
 
 /** The headline's size by its length, so a long one stays at four lines or fewer and the
  * buttons stay on the first screen. */
@@ -236,7 +236,7 @@ export function PageHero({ b, crumbs, eyebrow, title, text, image, imageAlt, asi
         <div className={`min-w-0 self-center px-gutter py-12 sm:py-16 lg:py-20 lg:pr-14 xl:pr-20 ${edge}`}>
           <Crumbs crumbs={crumbs} />
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className={`${display} text-[clamp(2.3rem,1.5rem+3vw,4rem)] leading-[1.03] text-ink`}>
+          <h1 className={`${display} text-[clamp(2.3rem,1.5rem+3vw,4rem)] leading-[var(--h-lead)] text-ink`}>
             <Unbroken>{title}</Unbroken>
           </h1>
           {text && <p className="mt-6 max-w-[38rem] text-[17px] leading-[1.7] text-muted sm:text-[18px]">{text}</p>}
@@ -252,7 +252,7 @@ export function PageHero({ b, crumbs, eyebrow, title, text, image, imageAlt, asi
         <div className="min-w-0">
           <Crumbs crumbs={crumbs} dark />
           {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
-          <h1 className={`${display} text-[clamp(2.3rem,1.5rem+3vw,4.2rem)] leading-[1.03] text-white`}>
+          <h1 className={`${display} text-[clamp(2.3rem,1.5rem+3vw,4.2rem)] leading-[var(--h-lead)] text-white`}>
             <Unbroken>{title}</Unbroken>
           </h1>
           {text && <p className="mt-6 max-w-[40rem] text-[17px] leading-[1.7] text-white/80 sm:text-[18px]">{text}</p>}

@@ -178,7 +178,7 @@ export function Promo({ b, ground = 'white' }) {
                 {p.eyebrow}
               </p>
             )}
-            <h2 className={`${display} text-[clamp(1.9rem,1.35rem+2.1vw,3rem)] leading-[1.06]`}>{p.title}</h2>
+            <h2 className={`${display} text-[clamp(1.9rem,1.35rem+2.1vw,3rem)] leading-[var(--h-lead)]`}>{p.title}</h2>
             {p.text && <p className="mt-4 max-w-xl text-[17px] leading-[1.65] opacity-85 sm:text-[18px]">{p.text}</p>}
             <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
               {p.price && (
@@ -516,7 +516,7 @@ export function ClosingBand({ b, title, text }) {
       <Topo name={`${b.name} close`} className="-z-10" strength={0.16} />
       <div className={`${wrap} grid gap-10 py-[clamp(4rem,8vw,6.5rem)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end lg:gap-16`}>
         <div className="min-w-0">
-          <h2 className={`${display} text-[clamp(2.2rem,1.4rem+3vw,4rem)] leading-[1.03]`}>
+          <h2 className={`${display} text-[clamp(2.2rem,1.4rem+3vw,4rem)] leading-[var(--h-lead)]`}>
             <Unbroken>{title || `${ask.get} from ${b.shortName}`}</Unbroken>
           </h2>
           <p className="mt-5 max-w-xl text-[17px] leading-[1.65] opacity-85 sm:text-[19px]">{text || 'Send the details or call, and we will get back to you about the job.'}</p>

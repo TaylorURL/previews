@@ -124,14 +124,14 @@ export function Header({ b, groups, current, hasWork }) {
   return (
     <header className={`sticky ${stick} z-40 border-b border-line bg-white`}>
       <div className={`${wrap} flex h-[76px] items-center gap-6 lg:h-[88px]`}>
-        <a href="/" className="flex min-h-[44px] min-w-0 flex-initial items-center lg:flex-none" aria-label={`${b.name} home`}>
+        <a href="/" className="flex min-h-[44px] min-w-0 flex-initial items-center" aria-label={`${b.name} home`}>
           <BrandLogo b={b} textClass="font-extrabold tracking-[-0.02em] text-ink" />
         </a>
         <nav aria-label="Main" className="ml-4 hidden lg:block xl:ml-8">
           <ul className="flex items-center gap-7 xl:gap-9">
             {hasWork && (
               <li>
-                <a href="/#work" className="flex h-[88px] items-center px-1 text-[16px] font-semibold text-ink no-underline hover:text-[color:var(--pt)]">
+                <a href="/#work" className="flex h-[88px] items-center whitespace-nowrap px-1 text-[16px] font-semibold text-ink no-underline hover:text-[color:var(--pt)]">
                   Our Work
                 </a>
               </li>
@@ -142,7 +142,7 @@ export function Header({ b, groups, current, hasWork }) {
                 <a
                   href={href}
                   aria-current={href.slice(1) === current ? 'page' : undefined}
-                  className={`flex h-[88px] items-center px-1 text-[16px] font-semibold no-underline hover:text-[color:var(--pt)] ${
+                  className={`flex h-[88px] items-center whitespace-nowrap px-1 text-[16px] font-semibold no-underline hover:text-[color:var(--pt)] ${
                     href.slice(1) === current ? 'text-[color:var(--pt)]' : 'text-ink'
                   }`}
                 >
