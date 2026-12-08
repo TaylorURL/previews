@@ -735,12 +735,14 @@ function Industries({ g, n, b }) {
   );
 }
 
-/** The pictures the gallery draws: the business's projects, else its capability groups' photos. */
+/** The pictures the gallery draws: the business's projects, else its capability groups' photos.
+    The hero's photo is left out, so the home page never shows one picture twice. */
 function galleryOf(b, g, groups) {
-  const own = g.projects.filter((p) => p.image);
+  const fresh = (image) => image && image !== b.hero?.image;
+  const own = g.projects.filter((p) => fresh(p.image));
   if (own.length >= 2) return { kind: 'projects', items: own.slice(0, 5).map((p) => ({ ...p, alt: p.imageAlt || p.title })) };
   const shots = groups
-    .filter((gr) => gr.image)
+    .filter((gr) => fresh(gr.image))
     .map((gr) => ({ title: gr.title, image: gr.image, alt: gr.imageAlt || gr.title, href: `/${gr.slug}` }));
   return { kind: 'groups', items: shots.slice(0, 5) };
 }
