@@ -327,6 +327,24 @@ def ceiling(row):
 CLOSED = {"replied", "unsubscribed", "bounced", "undeliverable"}
 
 
+# Gmail turning a sending address away at the door, which api/outreach/send.js in
+# taylorurl-com records in words rather than in codes: "<address> was refused by Gmail
+# (login), shut for this run". That is a spent app password and not a problem with the
+# letter, so every letter behind it waits, run after run, until the password is replaced.
+# A kind this has not been taught is still Gmail shutting a mailbox, so it counts too,
+# the way refusal_of() in ~/bin/outreach-mail-watch.py reads the same sentence.
+REFUSED_AT_SIGN_IN = re.compile(r"refused by Gmail \(([a-z0-9-]+)\)", re.I)
+# The kinds that are the mailbox resting rather than its login being refused: those
+# clear on their own by the next run and are no reason to raise the run.
+RESTING_KINDS = {"throttled", "daily-limit"}
+
+
+def refused_at_sign_in(out):
+    """Whether this send was refused because the mailbox would not let the run sign in."""
+    found = REFUSED_AT_SIGN_IN.search(out or "")
+    return bool(found) and found.group(1).lower() not in RESTING_KINDS
+
+
 def unsent():
     """Registered, live sites whose letter or text has not gone, oldest first. Numbers the text
     line refused and bounced, replied or unsubscribed businesses are left out."""
@@ -386,7 +404,8 @@ def send_texts(report, row, sites):
             report["sent"].append(site["slug"])
             room -= 1
             continue
-        report["not_sent"].append({"slug": site["slug"], "why": out[-200:]})
+        report["not_sent"].append({"slug": site["slug"], "why": out[-200:],
+                                   "refused_sign_in": refused_at_sign_in(out)})
         # A 503 is the line itself shut, which no later site would find open.
         if re.search(r": 503 ", out):
             break
@@ -422,7 +441,8 @@ def send_letters(report, row, sites, held_only):
             if not back:
                 room -= 1
         else:
-            report["not_sent"].append({"slug": site["slug"], "why": out[-200:]})
+            report["not_sent"].append({"slug": site["slug"], "why": out[-200:],
+                                       "refused_sign_in": refused_at_sign_in(out)})
             # A 502 means the mail path refused, not a problem with this letter. In a catch-up that
             # closes the catch-up, and nothing more is sent this run.
             if active and re.search(r": 502 ", out):
