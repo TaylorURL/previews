@@ -763,9 +763,10 @@ def _build(prospect, root, slug, known):
              **({"body": [rest]} if rest and not lone(rest) else {})}
             for s in services
         ]
-        # When most services have descriptions, a name-only service would be a nearly empty page,
-        # so it is left out, as on professional.
-        if sum(1 for item in items if not item["text"]) * 2 < len(items):
+        # A name-only service would be a nearly empty page and a bare row among described ones,
+        # so it is left out whenever two described services are left to show; roofing has no
+        # links-only list to fall back on, as professional does.
+        if sum(1 for item in items if item["text"]) >= 2:
             items = [item for item in items if item["text"]]
         brand["services"] = items
         if not about:

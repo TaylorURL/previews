@@ -4,9 +4,9 @@ import { askOf, unbrokenWords } from '../../../../utils/templates/OutdoorUtility
 
 export const wrap = 'mx-auto w-full max-w-page px-gutter';
 export const pad = 'py-[clamp(4.5rem,9vw,7.5rem)]';
-// Heading weight and tracking come from the tone and the face (set on the root).
+// Heading weight, tracking and line spacing come from the tone and the face (set on the root).
 export const display = 'font-heading [font-weight:var(--h-weight)] tracking-[var(--h-track)] [text-wrap:balance] break-words';
-export const h2 = `${display} text-[clamp(2.1rem,1.35rem+2.7vw,3.5rem)] leading-[1.04] text-ink`;
+export const h2 = `${display} text-[clamp(2.1rem,1.35rem+2.7vw,3.5rem)] leading-[var(--h-lead)] text-ink`;
 export const lead = 'text-[17px] leading-[1.7] text-muted sm:text-[18px]';
 
 const btn =

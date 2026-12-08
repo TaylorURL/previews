@@ -1701,8 +1701,9 @@ function ServicePage({ b, tel, s }) {
   const steps = list(b.claim?.steps);
   const promises = list(b.promises);
   const group = groupOf(s) === 'general' ? `Roofing in ${b.town}` : GROUPS.find(([key]) => key === groupOf(s))[1];
-  // A service with no words, or only a sentence or two or one to three points, gets the
-  // inspection card across the page instead of beside a mostly empty column.
+  // A service with no words gets the inspection card across the page. Only a sentence or two or one
+  // to three points sit level with the card beside them, so neither half of the row is left empty;
+  // longer words run beside the card, which stays in view as they scroll.
   const told = list(s.body).length > 0 || list(s.points).length > 0 || list(s.faqs).length > 0;
   const said = list(s.points).length > 3 || list(s.faqs).length > 0 || list(s.body).join(' ').length > 320;
   // An inspection their own words put a price on is not called free.
@@ -1723,10 +1724,10 @@ function ServicePage({ b, tel, s }) {
         imageAlt={s.image ? s.imageAlt : b.hero.imageAlt}
       />
       <section className={pad}>
-        <div className={`${wrap} grid items-start gap-12 ${said ? 'lg:grid-cols-[minmax(0,1fr)_380px]' : ''} lg:gap-16`}>
+        <div className={`${wrap} grid gap-12 ${said ? 'items-start' : 'items-center'} ${told ? 'lg:grid-cols-[minmax(0,1fr)_380px]' : ''} lg:gap-16`}>
           <div className={told ? 'min-w-0' : 'hidden'}>
             {list(s.body).map((para) => (
-              <p key={para.slice(0, 40)} className="mb-5 max-w-[44rem] text-[17px] leading-[1.7] text-ink/85 sm:text-[19px]">
+              <p key={para.slice(0, 40)} className="mb-5 max-w-[44rem] last:mb-0 text-[17px] leading-[1.7] text-ink/85 sm:text-[19px]">
                 {para}
               </p>
             ))}
@@ -1760,18 +1761,18 @@ function ServicePage({ b, tel, s }) {
           </div>
           <aside
             className={`bg-ink p-7 text-white sm:p-8 ${
-              said ? `lg:sticky ${b.preview ? 'lg:top-[150px]' : 'lg:top-[108px]'}` : 'lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-x-12'
+              said ? `lg:sticky ${b.preview ? 'lg:top-[150px]' : 'lg:top-[108px]'}` : told ? '' : 'lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-x-12'
             }`}
           >
             <p className={`${h3} text-[24px]`}>{priced ? s.title : `Free ${inspected(s.title)}inspection`}</p>
             <a href={tel} className="mt-4 flex min-h-[48px] items-center gap-3 font-heading text-[28px] font-semibold tracking-[0.03em] text-accent no-underline">
               <Phone size={22} aria-hidden="true" /> {b.phone}
             </a>
-            <a href="/contact" className={`${hot} mt-4 w-full ${said ? '' : 'lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:w-auto'}`}>
+            <a href="/contact" className={`${hot} mt-4 w-full ${told ? '' : 'lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:w-auto'}`}>
               Book an Inspection
             </a>
             {promises.length > 0 && (
-              <div className={`mt-7 border-t border-white/15 pt-7 ${said ? '' : 'lg:col-span-2'}`}>
+              <div className={`mt-7 border-t border-white/15 pt-7 ${told ? '' : 'lg:col-span-2'}`}>
                 <Promises items={promises} dark />
               </div>
             )}

@@ -632,6 +632,9 @@ export default function OutdoorView({ b, path = '' }) {
     '--alarm-ink': onColor(alarm),
     '--h-weight': classic ? (serif ? 400 : 600) : serif ? 600 : 800,
     '--h-track': classic ? (serif ? '-0.005em' : '-0.015em') : serif ? '-0.015em' : '-0.035em',
+    // A face with tall ascenders and long descenders (Poppins, Baskerville) needs room for
+    // a p or a y to clear the b or the l on the line below.
+    '--h-lead': 1.12,
   };
 
   return (
