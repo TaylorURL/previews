@@ -189,12 +189,22 @@ def due():
 
 
 def parked_ids():
-    """Every business the build has parked, by prospect id: the backlog the morning run
-    drains. Wider than due(), which holds back the ones whose template this checkout
-    cannot draw and the texts over their own backlog, so a draft is not thrown away
-    for a business that is still waiting but not on this run's list."""
+    """Every business still waiting for a preview site, by prospect id: the backlog the
+    morning run drains. Wider than due(), which holds back the ones whose template this
+    checkout cannot draw and the texts over their own backlog, so a draft is not thrown
+    away for a business that is still waiting but not on this run's list.
+
+    A business whose site has been built has left this backlog, and the only record of
+    that is the preview_sites row: nothing clears `preview_parked_at`, which keeps the
+    stamp of when the business was parked for as long as the row lives. Counting that
+    column alone therefore only ever rises, which would leave the backlog unable to
+    report a fall however many previews a run finished, and would keep every draft ever
+    written past the age its store is meant to clear it at.
+    """
     rows = rest("GET", "outreach_prospects?select=id&preview_parked_at=not.is.null&limit=20000") or []
-    return [row["id"] for row in rows]
+    built = {row["prospect_id"] for row
+             in rest("GET", "preview_sites?select=prospect_id&limit=20000") or []}
+    return [row["id"] for row in rows if row["id"] not in built]
 
 
 def candidates(limit):
