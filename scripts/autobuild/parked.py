@@ -24,7 +24,8 @@ from ..services.brands.BrandBatchService import ROOT
 from ..services.brands.BrandBuildService import Parked, build
 from ..services.brands.BrandCheckService import all_checks
 from ..utils.letters.LetterUtility import letter_for
-from .pipeline import HOUSTON, call, discard, git, land, log, park, routine, send_waiting, wait_live
+from .pipeline import (HOUSTON, call, discard, git, land, log, park, refused_at_sign_in, routine,
+                       send_waiting, wait_live)
 from ..utils.slugs.SlugUtility import slug_for
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -546,9 +547,20 @@ def backlog_line(trend):
     return line
 
 
+def shut_out(report):
+    """Whether a letter or text stayed behind because the mailbox refused the sign-in. Those
+    sites are owed a preview letter and none of them goes until the password is replaced, so
+    the run says so on every run rather than once. A send waiting on its letters being written,
+    or on anything else about the business, is not this."""
+    return any(entry.get("refused_sign_in") or refused_at_sign_in(entry.get("why"))
+               for entry in report.get("not_sent") or [])
+
+
 def status(report, found):
     if report.get("broke"):
         return "attention The morning preview run broke before it finished. The details are in its log."
+    if shut_out(report):
+        return "attention Preview letters are not going out because the mail account is refusing the sign-in."
     if found and not report["paused"] and not report["built"] and not report["dropped"]:
         return "attention The morning preview run finished none of the previews the script set aside."
     if (report.get("backlog") or {}).get("flat"):
