@@ -60,7 +60,7 @@ BACKLOG_STUCK_RUNS = 3
 # count taken the same way: when this changes, every filed number was measured against a
 # different definition, and subtracting the two reports the definition changing as the
 # backlog moving. Change it with any change to what parked_ids() returns.
-BACKLOG_BASIS = "still-waiting"
+BACKLOG_BASIS = "still-waiting-unskipped"
 VERSUS_FAIL = versus.problem({"verdict": "fail", "ours": {"overall": 0}, "theirs": {"loaded": False},
                               "reasons": []}).split(" (")[0]
 
