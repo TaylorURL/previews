@@ -56,6 +56,11 @@ BACKLOG_FILE = os.environ.get("PREVIEW_BACKLOG_FILE") or os.path.expanduser("~/w
 # Runs the backlog may go without falling before the run says so out loud. Three
 # weekday runs is a week, long enough that one broken or held run is not an alarm.
 BACKLOG_STUCK_RUNS = 3
+# What the filed count counts, written beside it. A run compares its count only with a
+# count taken the same way: when this changes, every filed number was measured against a
+# different definition, and subtracting the two reports the definition changing as the
+# backlog moving. Change it with any change to what parked_ids() returns.
+BACKLOG_BASIS = "still-waiting"
 VERSUS_FAIL = versus.problem({"verdict": "fail", "ours": {"overall": 0}, "theirs": {"loaded": False},
                               "reasons": []}).split(" (")[0]
 
@@ -502,24 +507,32 @@ def finish(items, n, stamp, report):
 
 def backlog_trend(parked, drained, record=True):
     """Counts the parked backlog against what the last run found and says how it is moving:
-    {"parked", "was", "fell", "drained", "stuck_runs", "flat"}.
+    {"parked", "was", "fell", "drained", "stuck_runs", "flat", "basis"}.
 
     This is the only thing that counts it. A run reports what it finished, which reads as
     a run working however big the queue behind it is, so a backlog standing still for a
     month shows up nowhere - the businesses in it simply wait. `flat` is true once the
     backlog has gone BACKLOG_STUCK_RUNS runs without falling, and status() turns that
     into the run's own attention line.
+
+    A filed count taken under a different BACKLOG_BASIS is not comparable with this one,
+    so it is read as no count at all: the run says this is the first count kept rather
+    than subtracting two different definitions and reporting the difference as a fall.
+    `stuck_runs` carries over regardless, because a definition changing is not the
+    backlog falling and must not reset the door that says it has stopped falling.
     """
     try:
         with open(BACKLOG_FILE) as handle:
             before = json.load(handle)
     except (OSError, ValueError):
         before = {}
-    was = before.get("parked")
+    comparable = before.get("basis") == BACKLOG_BASIS
+    was = before.get("parked") if comparable else None
     fell = None if not isinstance(was, int) else was - parked
     stuck = 0 if (fell or 0) > 0 else int(before.get("stuck_runs") or 0) + 1
     trend = {"parked": parked, "was": was, "fell": fell, "drained": drained, "stuck_runs": stuck,
-             "flat": stuck >= BACKLOG_STUCK_RUNS, "at": datetime.now(timezone.utc).isoformat()}
+             "flat": stuck >= BACKLOG_STUCK_RUNS, "basis": BACKLOG_BASIS,
+             "at": datetime.now(timezone.utc).isoformat()}
     if record:
         try:
             with open(BACKLOG_FILE, "w") as handle:
